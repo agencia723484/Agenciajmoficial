@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Arma la página publicable (index.html + app.js) a partir del diseño
-fuente/Main.dc.html, que es una copia exacta del diseño hecho en Claude.
+fuente/Main.dc.html, que es el diseño original de la página.
 
 Uso:  python3 scripts/construir.py
 
@@ -13,7 +13,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 FUENTE = RAIZ / "fuente" / "Main.dc.html"
 DOMINIO = "https://agenciajmoficial.com.ar"
 
-# Imágenes subidas al diseño en Claude → archivo dentro de img/
+# Imágenes del diseño original → archivo dentro de img/
 IMAGENES = {
     "1eaa86e4f0958a687ada4d1d8bfbaa74": "img/quiniela.png",
     "1c401ef6e4a330b0b1bf6c9a65bf78e0": "img/quiniela-plus.png",

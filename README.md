@@ -5,7 +5,7 @@ Juan Molina 256, Bahía Blanca. Se publica en **https://agenciajmoficial.com.ar*
 
 ## Cómo está armada
 
-- `fuente/Main.dc.html`: el diseño original, copia exacta del hecho en Claude.
+- `fuente/Main.dc.html`: el diseño original de la página.
 - `scripts/construir.py`: arma `index.html` y `app.js` a partir del diseño.
 - `src/motor.js` + `vendor/preact.min.umd.js`: dibujan la página en el navegador.
 - `img/`: logos y fotos.
