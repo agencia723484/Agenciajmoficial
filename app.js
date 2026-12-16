@@ -450,10 +450,13 @@ borde: vivo ? '#9B1C1C' : (nums.length ? '#1F5135' : '#9AA59E')
 });
 const resSinSorteo = esHoy && !hoySortea;
 const ahoraNav = Date.now();
+const diasQuiniNav = Math.ceil((new Date('2026-12-20T00:00:00-03:00').getTime() - ahoraNav) / 86400000);
 const diasNav = Math.ceil((new Date('2026-12-23T00:00:00-03:00').getTime() - ahoraNav) / 86400000);
 return {
 ...GUIR_VALORES,
 avisoComprobante: AVISO_COMPROBANTE,
+quiniNavVigente: ahoraNav < new Date('2026-12-20T21:00:00-03:00').getTime(),
+quiniNavFaltan: diasQuiniNav > 1 ? ('Faltan ' + diasQuiniNav + ' días') : (diasQuiniNav === 1 ? 'Falta 1 día' : '¡Es hoy a las 21!'),
 navidadVigente: ahoraNav < new Date('2026-12-23T21:00:00-03:00').getTime(),
 navidadFaltan: diasNav > 1 ? ('Faltan ' + diasNav + ' días') : (diasNav === 1 ? 'Falta 1 día' : '¡Es hoy a las 21!'),
 primary: this.props.primary ?? '#1F5135',
