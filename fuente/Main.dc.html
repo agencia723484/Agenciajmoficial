@@ -1441,6 +1441,12 @@ const fuera = nums.length - enRango.length;
 const limite = x.elige || x.cant;
 const copiados = enRango.slice(0, limite);
 const avisos = [];
+// Si la jugada que está armada en pantalla ya está completa y no se agregó, se guarda sola en el carrito
+// antes de cambiar de juego, así "Repetir en…" no la borra.
+if (!subir && modo === 'otros' && !faltaItem && (sel.length || tkAzar)) {
+agregarAlCarrito();
+avisos.push('Tu jugada de ' + otro.nombre + ' quedó guardada en el carrito.');
+}
 if (fuera) { avisos.push((fuera === 1 ? '1 número no existe' : fuera + ' números no existen') + ' en ' + x.nombre + ' (va del ' + dos(x.min) + ' al ' + dos(x.max) + ') y no se ' + (fuera === 1 ? 'copió' : 'copiaron') + '.'); }
 if (enRango.length > limite) { avisos.push('Se copiaron ' + limite + ' de tus ' + nums.length + ' números. Podés cambiarlos antes de agregar.'); }
 // "completar" y "plus" se muestran solo mientras falten; los avisos fijos quedan.
@@ -1738,7 +1744,7 @@ bordeMayor: marcado === 'mayor' ? '3px solid #9B1C1C' : '2px solid transparent',
 mostrarAvisoVacio: !!st.avisoVacio && carritoItems.length === 0,
 tienePlus: !!otro.plus,
 plusAzar: plusAzar,
-repetirActual: repetirEn(otro, sel, false),
+repetirActual: faltaItem ? [] : repetirEn(otro, sel, false),
 plusChips: plusChips,
 plusTexto: plusSel === null ? 'Sin elegir' : 'Plus: ' + plusSel,
 listoItem: !faltaItem,
