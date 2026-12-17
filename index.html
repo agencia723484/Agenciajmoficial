@@ -293,23 +293,23 @@ Armá tu jugada
 Domingo 20 de diciembre · 21 hs
 </div>
 </div>
-<div style="flex: 1 1 280px; position: relative; background: #FFF4D6; color: #17211B; border-radius: 16px; box-shadow: 0 12px 24px rgba(0,0,0,0.3); transform: rotate(-1.5deg)">
+<div style="flex: 1 1 280px; min-width: 0; position: relative; background: #FFF4D6; color: #17211B; border-radius: 16px; box-shadow: 0 12px 24px rgba(0,0,0,0.3); transform: rotate(-1.5deg)">
 <div style="padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
 <span style="min-width: 0; font-size: 17px; font-weight: 700">Tradicional</span>
 <span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 26px; line-height: 1.15; color: #17211B; white-space: nowrap">$2.000</span>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
+<span style="min-width: 0; font-size: 17px; font-weight: 700">+ Revancha</span>
+<span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 26px; line-height: 1.15; color: #17211B; white-space: nowrap">$1.000</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
 <span style="min-width: 0; font-size: 17px; font-weight: 700">+ Siempre Sale <span style="display: block; font-size: 14px; font-weight: 500; color: #4A5650">para entrar al pozo asegurado</span></span>
 <span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 26px; line-height: 1.15; color: #17211B; white-space: nowrap">$5.000</span>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 2px solid #E3D3A4; padding-top: 8px">
-<span style="min-width: 0; font-size: 18px; font-weight: 800; white-space: nowrap">Tu apuesta</span>
-<span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 36px; line-height: 1.1; color: #0F4027; white-space: nowrap">$7.000</span>
-</div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
-<span style="min-width: 0; font-size: 16px; font-weight: 700">Con Revancha <span style="font-weight: 500; color: #4A5650">(opcional, +$1.000)</span></span>
-<span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 26px; line-height: 1.15; color: #0F4027; white-space: nowrap">$8.000</span>
+<span style="min-width: 0; font-size: 18px; font-weight: 800">Total</span>
+<span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 36px; line-height: 1.1; color: #0F4027; white-space: nowrap">$8.000</span>
 </div>
 </div>
 <div aria-hidden="true" style="position: relative; margin: 0 22px; border-top: 3px dashed #C9B98F">
@@ -323,7 +323,7 @@ Domingo 20 de diciembre · 21 hs
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
 Jugalo acá
 </a>
-<span style="font-size: 15px; color: #4A5650">Elegí 6 números del 00 al 45 y mandanos la jugada por WhatsApp. Tomamos jugadas hasta las 20:45.</span>
+<span style="font-size: 15px; color: #4A5650">Elegí 6 números del 00 al 45 y mandanos la jugada por WhatsApp. Por la web tomamos jugadas hasta las 20:30.</span>
 </sc-if>
 <sc-if value="{{q6navCerrado}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 16px; font-weight: 700; color: #4A5650">Ya cerramos las jugadas para este sorteo.</span>
@@ -541,7 +541,7 @@ Pedí tu billete
 <div style="max-width: 1100px; margin: 0 auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 800; color: {{primary}}">Resultados de la Quiniela</h2>
-<p style="margin: 0; color: #4A5650">Quiniela de la Provincia: los 20 números de cada sorteo, tal como figuran en el extracto oficial de la Lotería de la Provincia de Buenos Aires.</p>
+<p style="margin: 0; color: #4A5650">Quiniela de la Provincia: los 20 números de cada sorteo, tal como figuran en el extracto oficial de la Lotería de la Provincia de Buenos Aires. Debajo, como información, las cabezas de Ciudad, Santa Fe, Córdoba, Entre Ríos y Montevideo.</p>
 </div>
 <div role="group" aria-label="Día de los resultados" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{resDias}}" as="item" hint-placeholder-count="2">
@@ -573,7 +573,7 @@ Pedí tu billete
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #E3B341">A la cabeza</span>
 <span style="font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums">{{item.cabeza}}</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-size: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; font-size: 16px">
 <sc-for list="{{item.resto}}" as="n" hint-placeholder-count="19">
 <div style="display: flex; gap: 6px; align-items: baseline; padding: 4px 6px; border-radius: 6px; background: #F6F7F2"><span style="font-size: 12px; color: #4A5650; min-width: 18px">{{n.pos}}</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">{{n.num}}</span></div>
 </sc-for>
@@ -595,9 +595,22 @@ Pedí tu billete
 <sc-if value="{{item.esGris}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 17px; font-weight: 600; color: #4A5650">{{item.aviso}}</span>
 </sc-if>
+<sc-if value="{{item.tieneOtras}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px dashed #DDE2DA; padding-top: 12px">
+<span style="font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">Cabezas de otras loterías</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 6px">
+<sc-for list="{{item.otras}}" as="o" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #F6F7F2"><span style="min-width: 0; font-size: 14px; font-weight: 700; color: #4A5650">{{o.nombre}}</span><span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #17211B">{{o.num}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
 </div>
 </sc-for>
 </div>
+<sc-if value="{{resHayOtras}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; color: #4A5650">Las cabezas de las otras loterías son informativas. Controlá siempre tu ticket con el extracto oficial de cada lotería.</p>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -629,7 +642,7 @@ Pedí tu billete
 </div>
 <div style="max-width: 600px; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; background: #FFF4D6; border: 2px solid #E3B341">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A5410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-<span style="font-size: 18px; font-weight: 700; color: #4A2F06">El cierre de apuestas es 15 minutos antes de cada sorteo.</span>
+<span style="font-size: 18px; font-weight: 700; color: #4A2F06">El cierre de apuestas es 15 minutos antes de cada sorteo en la agencia y media hora antes por la web.</span>
 </div>
 </div>
 </section>
@@ -774,13 +787,18 @@ Agregar otro número
 <span style="font-size: 15px; color: #4A5650">Montevideo sortea solo en la Matutina y la Nocturna.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">3 · Sorteos</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">3 · Día y sorteos</span>
+<div role="group" aria-label="Día de la jugada" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{diasChips}}" as="item" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 999px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Sorteos" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{sorteosChips}}" as="item" hint-placeholder-count="5">
 <button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
 </sc-for>
 </div>
-<span style="font-size: 15px; color: #4A5650">Cada sorteo cierra 15 minutos antes. Los que ya cerraron no se pueden elegir.</span>
+<span style="font-size: 15px; color: #4A5650">{{sorteosAyuda}}</span>
 </div>
 </div>
 </sc-if>
@@ -819,17 +837,17 @@ Agregar otro número
 <span style="display: flex; flex-direction: column"><span>Tradicional · $2.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Va siempre.</span></span>
 </label>
 <label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; font-size: 17px; font-weight: 700; color: #17211B; cursor: pointer">
-<input type="checkbox" checked="{{q6Sale}}" onChange="{{toggleQ6Sale}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: #1F5135">
-<span style="display: flex; flex-direction: column"><span>Siempre Sale · +$5.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Para entrar al pozo asegurado de US$3 millones. Si nadie acierta 6, el premio baja a la mayor cantidad de aciertos.</span></span>
+<input type="checkbox" checked="{{q6Rev}}" onChange="{{toggleQ6Rev}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: #1F5135">
+<span style="display: flex; flex-direction: column"><span>Revancha · +$1.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Si la sacás, también sale Siempre Sale (va con la Revancha).</span></span>
 </label>
 <label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; font-size: 17px; font-weight: 700; color: #17211B; cursor: pointer">
-<input type="checkbox" checked="{{q6Rev}}" onChange="{{toggleQ6Rev}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: #1F5135">
-<span style="display: flex; flex-direction: column"><span>Revancha · +$1.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Opcional.</span></span>
+<input type="checkbox" checked="{{q6Sale}}" onChange="{{toggleQ6Sale}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: #1F5135">
+<span style="display: flex; flex-direction: column"><span>Siempre Sale · +$5.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Para entrar al pozo asegurado de US$3 millones. Si nadie acierta 6, el premio baja a la mayor cantidad de aciertos.</span></span>
 </label>
 <sc-if value="{{q6navSinSale}}" hint-placeholder-val="{{ false }}">
 <span role="status" style="display: block; padding: 10px 12px; border-radius: 10px; background: #FFF4D6; border: 2px solid #E3B341; font-size: 15px; font-weight: 700; line-height: 1.4; color: #4A2F06">Sin Siempre Sale no entrás al pozo asegurado de US$3 millones.</span>
 </sc-if>
-<span style="font-size: 15px; color: #4A5650">Sorteo extraordinario 3436: domingo 20 de diciembre a las 21 hs. Tomamos jugadas hasta las 20:45.</span>
+<span style="font-size: 15px; color: #4A5650">Sorteo extraordinario 3436: domingo 20 de diciembre a las 21 hs. Por la web tomamos jugadas hasta las 20:30.</span>
 </div>
 </sc-if>
 <sc-if value="{{tienePlus}}" hint-placeholder-val="{{ false }}">
@@ -867,7 +885,7 @@ Agregar otro número
 <div style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #A3101A; color: #FFF4D6">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C14E">Sorteo Extraordinario · Lotería de la Provincia</span>
-<span style="font-size: 18px; font-weight: 700; line-height: 1.4">Gordo de Navidad: miércoles 23 de diciembre a las 21 hs. Premio mayor $1.400 millones y más de $2.900 millones en premios. Tomamos pedidos hasta las 20:45.</span>
+<span style="font-size: 18px; font-weight: 700; line-height: 1.4">Gordo de Navidad: miércoles 23 de diciembre a las 21 hs. Premio mayor $1.400 millones y más de $2.900 millones en premios. Por la web tomamos pedidos hasta las 20:30.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">1 · Billete entero o fracción</span>
@@ -1044,7 +1062,7 @@ Enviar mi jugada por WhatsApp
 <sc-if value="{{pendienteSinAgregar}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 15px; font-weight: 700; color: #7A5410">Ojo: la jugada que estás armando arriba todavía no está en tu carrito. Tocá «Agregar a mi jugada» para sumarla.</span>
 </sc-if>
-<span style="font-size: 14px; line-height: 1.45; color: #4A2F06">El total final lo confirma la agencia al cargar la jugada en el sistema. Tu jugada queda hecha cuando se acredita el pago y te mandamos el ticket. Mandala con tiempo: el cierre es 15 minutos antes de cada sorteo.</span>
+<span style="font-size: 14px; line-height: 1.45; color: #4A2F06">El total final lo confirma la agencia al cargar la jugada en el sistema. Tu jugada queda hecha cuando se acredita el pago y te mandamos el ticket. Mandala con tiempo: el cierre es 15 minutos antes de cada sorteo en la agencia y media hora antes por la web.</span>
 </div>
 </div>
 </div>

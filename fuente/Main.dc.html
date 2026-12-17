@@ -277,23 +277,23 @@ Armá tu jugada
 Domingo 20 de diciembre · 21 hs
 </div>
 </div>
-<div style="flex: 1 1 280px; position: relative; background: #FFF4D6; color: #17211B; border-radius: 16px; box-shadow: 0 12px 24px rgba(0,0,0,0.3); transform: rotate(-1.5deg)">
+<div style="flex: 1 1 280px; min-width: 0; position: relative; background: #FFF4D6; color: #17211B; border-radius: 16px; box-shadow: 0 12px 24px rgba(0,0,0,0.3); transform: rotate(-1.5deg)">
 <div style="padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
 <span style="min-width: 0; font-size: 17px; font-weight: 700">Tradicional</span>
 <span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 26px; line-height: 1.15; color: #17211B; white-space: nowrap">$2.000</span>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
+<span style="min-width: 0; font-size: 17px; font-weight: 700">+ Revancha</span>
+<span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 26px; line-height: 1.15; color: #17211B; white-space: nowrap">$1.000</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
 <span style="min-width: 0; font-size: 17px; font-weight: 700">+ Siempre Sale <span style="display: block; font-size: 14px; font-weight: 500; color: #4A5650">para entrar al pozo asegurado</span></span>
 <span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 26px; line-height: 1.15; color: #17211B; white-space: nowrap">$5.000</span>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 2px solid #E3D3A4; padding-top: 8px">
-<span style="min-width: 0; font-size: 18px; font-weight: 800; white-space: nowrap">Tu apuesta</span>
-<span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 36px; line-height: 1.1; color: #0F4027; white-space: nowrap">$7.000</span>
-</div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
-<span style="min-width: 0; font-size: 16px; font-weight: 700">Con Revancha <span style="font-weight: 500; color: #4A5650">(opcional, +$1.000)</span></span>
-<span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 26px; line-height: 1.15; color: #0F4027; white-space: nowrap">$8.000</span>
+<span style="min-width: 0; font-size: 18px; font-weight: 800">Total</span>
+<span style="font-family: 'Anton', 'Archivo', sans-serif; font-size: 36px; line-height: 1.1; color: #0F4027; white-space: nowrap">$8.000</span>
 </div>
 </div>
 <div aria-hidden="true" style="position: relative; margin: 0 22px; border-top: 3px dashed #C9B98F">
@@ -307,7 +307,7 @@ Domingo 20 de diciembre · 21 hs
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
 Jugalo acá
 </a>
-<span style="font-size: 15px; color: #4A5650">Elegí 6 números del 00 al 45 y mandanos la jugada por WhatsApp. Tomamos jugadas hasta las 20:45.</span>
+<span style="font-size: 15px; color: #4A5650">Elegí 6 números del 00 al 45 y mandanos la jugada por WhatsApp. Por la web tomamos jugadas hasta las 20:30.</span>
 </sc-if>
 <sc-if value="{{q6navCerrado}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 16px; font-weight: 700; color: #4A5650">Ya cerramos las jugadas para este sorteo.</span>
@@ -525,7 +525,7 @@ Pedí tu billete
 <div style="max-width: 1100px; margin: 0 auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 800; color: {{primary}}">Resultados de la Quiniela</h2>
-<p style="margin: 0; color: #4A5650">Quiniela de la Provincia: los 20 números de cada sorteo, tal como figuran en el extracto oficial de la Lotería de la Provincia de Buenos Aires.</p>
+<p style="margin: 0; color: #4A5650">Quiniela de la Provincia: los 20 números de cada sorteo, tal como figuran en el extracto oficial de la Lotería de la Provincia de Buenos Aires. Debajo, como información, las cabezas de Ciudad, Santa Fe, Córdoba, Entre Ríos y Montevideo.</p>
 </div>
 <div role="group" aria-label="Día de los resultados" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{resDias}}" as="item" hint-placeholder-count="2">
@@ -557,7 +557,7 @@ Pedí tu billete
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #E3B341">A la cabeza</span>
 <span style="font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums">{{item.cabeza}}</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; font-size: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; font-size: 16px">
 <sc-for list="{{item.resto}}" as="n" hint-placeholder-count="19">
 <div style="display: flex; gap: 6px; align-items: baseline; padding: 4px 6px; border-radius: 6px; background: #F6F7F2"><span style="font-size: 12px; color: #4A5650; min-width: 18px">{{n.pos}}</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">{{n.num}}</span></div>
 </sc-for>
@@ -579,9 +579,22 @@ Pedí tu billete
 <sc-if value="{{item.esGris}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 17px; font-weight: 600; color: #4A5650">{{item.aviso}}</span>
 </sc-if>
+<sc-if value="{{item.tieneOtras}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px dashed #DDE2DA; padding-top: 12px">
+<span style="font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">Cabezas de otras loterías</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 6px">
+<sc-for list="{{item.otras}}" as="o" hint-placeholder-count="5">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #F6F7F2"><span style="min-width: 0; font-size: 14px; font-weight: 700; color: #4A5650">{{o.nombre}}</span><span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #17211B">{{o.num}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
 </div>
 </sc-for>
 </div>
+<sc-if value="{{resHayOtras}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; color: #4A5650">Las cabezas de las otras loterías son informativas. Controlá siempre tu ticket con el extracto oficial de cada lotería.</p>
+</sc-if>
 </div>
 </div>
 </sc-if>
@@ -613,7 +626,7 @@ Pedí tu billete
 </div>
 <div style="max-width: 600px; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; background: #FFF4D6; border: 2px solid #E3B341">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A5410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-<span style="font-size: 18px; font-weight: 700; color: #4A2F06">El cierre de apuestas es 15 minutos antes de cada sorteo.</span>
+<span style="font-size: 18px; font-weight: 700; color: #4A2F06">El cierre de apuestas es 15 minutos antes de cada sorteo en la agencia y media hora antes por la web.</span>
 </div>
 </div>
 </section>
@@ -758,13 +771,18 @@ Agregar otro número
 <span style="font-size: 15px; color: #4A5650">Montevideo sortea solo en la Matutina y la Nocturna.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">3 · Sorteos</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">3 · Día y sorteos</span>
+<div role="group" aria-label="Día de la jugada" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{diasChips}}" as="item" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 999px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Sorteos" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{sorteosChips}}" as="item" hint-placeholder-count="5">
 <button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
 </sc-for>
 </div>
-<span style="font-size: 15px; color: #4A5650">Cada sorteo cierra 15 minutos antes. Los que ya cerraron no se pueden elegir.</span>
+<span style="font-size: 15px; color: #4A5650">{{sorteosAyuda}}</span>
 </div>
 </div>
 </sc-if>
@@ -803,17 +821,17 @@ Agregar otro número
 <span style="display: flex; flex-direction: column"><span>Tradicional · $2.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Va siempre.</span></span>
 </label>
 <label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; font-size: 17px; font-weight: 700; color: #17211B; cursor: pointer">
-<input type="checkbox" checked="{{q6Sale}}" onChange="{{toggleQ6Sale}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: #1F5135">
-<span style="display: flex; flex-direction: column"><span>Siempre Sale · +$5.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Para entrar al pozo asegurado de US$3 millones. Si nadie acierta 6, el premio baja a la mayor cantidad de aciertos.</span></span>
+<input type="checkbox" checked="{{q6Rev}}" onChange="{{toggleQ6Rev}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: #1F5135">
+<span style="display: flex; flex-direction: column"><span>Revancha · +$1.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Si la sacás, también sale Siempre Sale (va con la Revancha).</span></span>
 </label>
 <label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; font-size: 17px; font-weight: 700; color: #17211B; cursor: pointer">
-<input type="checkbox" checked="{{q6Rev}}" onChange="{{toggleQ6Rev}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: #1F5135">
-<span style="display: flex; flex-direction: column"><span>Revancha · +$1.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Opcional.</span></span>
+<input type="checkbox" checked="{{q6Sale}}" onChange="{{toggleQ6Sale}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: #1F5135">
+<span style="display: flex; flex-direction: column"><span>Siempre Sale · +$5.000</span><span style="font-size: 15px; font-weight: 500; color: #4A5650">Para entrar al pozo asegurado de US$3 millones. Si nadie acierta 6, el premio baja a la mayor cantidad de aciertos.</span></span>
 </label>
 <sc-if value="{{q6navSinSale}}" hint-placeholder-val="{{ false }}">
 <span role="status" style="display: block; padding: 10px 12px; border-radius: 10px; background: #FFF4D6; border: 2px solid #E3B341; font-size: 15px; font-weight: 700; line-height: 1.4; color: #4A2F06">Sin Siempre Sale no entrás al pozo asegurado de US$3 millones.</span>
 </sc-if>
-<span style="font-size: 15px; color: #4A5650">Sorteo extraordinario 3436: domingo 20 de diciembre a las 21 hs. Tomamos jugadas hasta las 20:45.</span>
+<span style="font-size: 15px; color: #4A5650">Sorteo extraordinario 3436: domingo 20 de diciembre a las 21 hs. Por la web tomamos jugadas hasta las 20:30.</span>
 </div>
 </sc-if>
 <sc-if value="{{tienePlus}}" hint-placeholder-val="{{ false }}">
@@ -851,7 +869,7 @@ Agregar otro número
 <div style="display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #A3101A; color: #FFF4D6">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C14E">Sorteo Extraordinario · Lotería de la Provincia</span>
-<span style="font-size: 18px; font-weight: 700; line-height: 1.4">Gordo de Navidad: miércoles 23 de diciembre a las 21 hs. Premio mayor $1.400 millones y más de $2.900 millones en premios. Tomamos pedidos hasta las 20:45.</span>
+<span style="font-size: 18px; font-weight: 700; line-height: 1.4">Gordo de Navidad: miércoles 23 de diciembre a las 21 hs. Premio mayor $1.400 millones y más de $2.900 millones en premios. Por la web tomamos pedidos hasta las 20:30.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">1 · Billete entero o fracción</span>
@@ -1028,7 +1046,7 @@ Enviar mi jugada por WhatsApp
 <sc-if value="{{pendienteSinAgregar}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 15px; font-weight: 700; color: #7A5410">Ojo: la jugada que estás armando arriba todavía no está en tu carrito. Tocá «Agregar a mi jugada» para sumarla.</span>
 </sc-if>
-<span style="font-size: 14px; line-height: 1.45; color: #4A2F06">El total final lo confirma la agencia al cargar la jugada en el sistema. Tu jugada queda hecha cuando se acredita el pago y te mandamos el ticket. Mandala con tiempo: el cierre es 15 minutos antes de cada sorteo.</span>
+<span style="font-size: 14px; line-height: 1.45; color: #4A2F06">El total final lo confirma la agencia al cargar la jugada en el sistema. Tu jugada queda hecha cuando se acredita el pago y te mandamos el ticket. Mandala con tiempo: el cierre es 15 minutos antes de cada sorteo en la agencia y media hora antes por la web.</span>
 </div>
 </div>
 </div>
@@ -1223,13 +1241,15 @@ const suenosAbierta = !!(this.state && this.state.suenos);
 const formasAbierta = !!(this.state && this.state.formas);
 const primaryColor = this.props.primary ?? '#1F5135';
 const juegoAbierto = (this.state && this.state.juego) || null;
+// Esta semana el Quini 6 es el sorteo extraordinario de Navidad (Tradicional + Revancha + Siempre Sale).
+const q6SemanaNavidad = Date.now() < new Date('2026-12-20T21:00:00-03:00').getTime();
 const juegos = [
 { id: 'quiniela', nombre: 'Quiniela', alt: 'Logo de Quiniela Provincia', logo: '/_blob/1eaa86e4f0958a687ada4d1d8bfbaa74', precio: 'Mínimo $100', desc: 'Elegís un número de una a cuatro cifras y en qué ubicación lo jugás. No tiene tope, y el premio lo cobrás acá, sea el monto que sea.' },
-{ id: 'quinielaplus', nombre: 'Quiniela Plus', alt: 'Logo de Quiniela Plus', logo: '/_blob/1c401ef6e4a330b0b1bf6c9a65bf78e0', precio: '$1.000', desc: 'Elegís 8 números del 00 al 99 y con la misma jugada participás en Plus, Súper Plus y Chance Plus. Sale con la Nocturna.' },
-{ id: 'quini6', nombre: 'Quini 6', alt: 'Logo de Quini 6', logo: '/_blob/b20f732583dfe194410f704213ff52f4', precio: '$4.000', desc: 'Elegís 6 números del 00 al 45 y participás en cuatro modalidades. Sortea miércoles y domingos.' },
-{ id: 'telekino', nombre: 'Telekino', alt: 'Logo de Telekino', logo: '/_blob/2d741827ba390ca0d4bd1f272136809e', precio: '$3.000', desc: 'Elegís hasta 3 números del 1 al 25 y el resto sale al azar, o lo jugás todo al azar. Sortea los domingos.' },
+{ id: 'quinielaplus', nombre: 'Quiniela Plus', alt: 'Logo de Quiniela Plus', logo: '/_blob/1c401ef6e4a330b0b1bf6c9a65bf78e0', precio: '$1.000', desc: 'Elegís 8 números del 00 al 99 y con la misma jugada participás en Plus, Súper Plus y Chance Plus. Tiene premio con 5, 6, 7 y 8 aciertos. Sale con la Nocturna.' },
+{ id: 'quini6', nombre: 'Quini 6', alt: 'Logo de Quini 6', logo: '/_blob/b20f732583dfe194410f704213ff52f4', precio: q6SemanaNavidad ? '$8.000' : '$4.000', desc: q6SemanaNavidad ? 'Elegís 6 números del 00 al 45. Esta semana se juega el sorteo extraordinario de Navidad (domingo 20/12): Tradicional $2.000 + Revancha $1.000 + Siempre Sale $5.000 = $8.000.' : 'Elegís 6 números del 00 al 45 y participás en cuatro modalidades. Sortea miércoles y domingos.' },
+{ id: 'telekino', nombre: 'Telekino', alt: 'Logo de Telekino', logo: '/_blob/2d741827ba390ca0d4bd1f272136809e', precio: '$4.000', desc: 'Elegís hasta 3 números del 1 al 25 y el resto sale al azar, o lo jugás todo al azar. Sortea los domingos.' },
 { id: 'loto', nombre: 'Loto Plus', alt: 'Logo de Loto Plus', logo: '/_blob/e8d6929e0267dd31b867c6e64d45ac60', precio: '$4.000', desc: 'Elegís 6 números y además se sortea un Número Plus: si lo acertás, triplica el monto de tu premio. Sortea miércoles y sábados.' },
-{ id: 'loto5', nombre: 'Loto 5', alt: 'Logo de Loto 5 Plus', logo: '/_blob/af293c20bb4201518503264f34c9da9f', precio: '$1.000', desc: 'Elegís 5 números del 0 al 36 y salen con ruleta. Un sorteo por semana.' },
+{ id: 'loto5', nombre: 'Loto 5', alt: 'Logo de Loto 5 Plus', logo: '/_blob/af293c20bb4201518503264f34c9da9f', precio: '$1.200', desc: 'Elegís 5 números del 0 al 36 y salen con ruleta. Sortea los sábados.' },
 { id: 'brinco', nombre: 'Brinco', alt: 'Logo de Brinco', logo: '/_blob/f2fc58adfd7af40eea242bd952abe0ae', precio: '$1.500', desc: 'Elegís 6 números del 00 al 39. Sortea los domingos a las 21 hs.' }
 ].map((j) => {
 const abierto = juegoAbierto === j.id;
@@ -1252,9 +1272,9 @@ const fmt = (n) => '$' + Number(n).toLocaleString('es-AR');
 const dos = (n) => String(n).padStart(2, '0');
 const chip = (on) => ({ on: on, bg: on ? primaryColor : '#FFFFFF', fg: on ? '#FFFFFF' : '#17211B', borde: on ? primaryColor : '#9AA59E' });
 // ===== SORTEOS DE NAVIDAD (inicio) =====
-// Se dejan de ofrecer solos: el aviso se ve hasta la hora del sorteo y las jugadas se toman hasta 15 minutos antes (igual que la Quiniela).
+// Se dejan de ofrecer solos: el aviso se ve hasta la hora del sorteo y por la web las jugadas se toman hasta media hora antes (igual que la Quiniela).
 const ahoraNav = Date.now();
-const CIERRE_PREVIO = 15 * 60000;
+const CIERRE_PREVIO = 30 * 60000;
 const Q6NAV_SORTEO = new Date('2026-12-20T21:00:00-03:00').getTime();
 const GORDO_SORTEO = new Date('2026-12-23T21:00:00-03:00').getTime();
 const q6navVigente = ahoraNav < Q6NAV_SORTEO;
@@ -1265,12 +1285,13 @@ const faltanPara = (fecha) => {
 const d = Math.ceil((new Date(fecha + 'T00:00:00-03:00').getTime() - ahoraNav) / 86400000);
 return d > 1 ? ('Faltan ' + d + ' días') : (d === 1 ? 'Falta 1 día' : '¡Es hoy a las 21!');
 };
-// Quini 6 de Navidad: Tradicional obligatoria; Siempre Sale (pozo asegurado) y Revancha, opcionales.
-const Q6NAV_PRECIOS = { tradicional: 2000, siempreSale: 5000, revancha: 1000 };
-const q6Sale = st.q6Sale !== false;
-const q6Rev = !!st.q6Rev;
-const q6navPrecio = Q6NAV_PRECIOS.tradicional + (q6Sale ? Q6NAV_PRECIOS.siempreSale : 0) + (q6Rev ? Q6NAV_PRECIOS.revancha : 0);
-const q6navModalidades = ['Tradicional ' + fmt(Q6NAV_PRECIOS.tradicional)].concat(q6Sale ? ['Siempre Sale ' + fmt(Q6NAV_PRECIOS.siempreSale)] : [], q6Rev ? ['Revancha ' + fmt(Q6NAV_PRECIOS.revancha)] : []).join(' + ');
+// Quini 6 de Navidad: Tradicional $2.000 + Revancha $1.000 + Siempre Sale $5.000 = $8.000 (la jugada completa, marcada de entrada).
+// Como en el Quini 6 de siempre, Siempre Sale va con Revancha: sacar la Revancha saca también Siempre Sale.
+const Q6NAV_PRECIOS = { tradicional: 2000, revancha: 1000, siempreSale: 5000 };
+const q6Rev = st.q6Rev !== false;
+const q6Sale = q6Rev && st.q6Sale !== false;
+const q6navPrecio = Q6NAV_PRECIOS.tradicional + (q6Rev ? Q6NAV_PRECIOS.revancha : 0) + (q6Sale ? Q6NAV_PRECIOS.siempreSale : 0);
+const q6navModalidades = ['Tradicional ' + fmt(Q6NAV_PRECIOS.tradicional)].concat(q6Rev ? ['Revancha ' + fmt(Q6NAV_PRECIOS.revancha)] : [], q6Sale ? ['Siempre Sale ' + fmt(Q6NAV_PRECIOS.siempreSale)] : []).join(' + ');
 // Gordo de Navidad: billete entero (10 fracciones) o fracciones sueltas, del mismo número.
 const GORDO_PRECIOS = { entero: 80000, fraccion: 8000 };
 const GORDO_MAX = { entero: 5, fraccion: 9 };
@@ -1337,12 +1358,34 @@ new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Argentina/Buenos_Aires', y
 const hoyKey = partes.year + '-' + partes.month + '-' + partes.day;
 const minAhora = (parseInt(partes.hour, 10) % 24) * 60 + parseInt(partes.minute, 10);
 const diaSemana = (k) => new Date(k + 'T12:00:00Z').getUTCDay();
-const hoySortea = diaSemana(hoyKey) !== 0;
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fechaLarga = (k) => { const d = diaSemana(k); const p = k.split('-'); const t = DIAS[d] + ' ' + parseInt(p[2], 10) + ' de ' + MESES[parseInt(p[1], 10) - 1]; return t.charAt(0).toUpperCase() + t.slice(1); };
+const fechaCorta = (k) => { const p = k.split('-'); return DIAS[diaSemana(k)] + ' ' + parseInt(p[2], 10) + '/' + parseInt(p[1], 10); };
+// Días sin sorteos de Quiniela: domingos y estos feriados.
+const SIN_SORTEOS = ['2026-12-25', '2027-01-01'];
+const haySorteos = (k) => diaSemana(k) !== 0 && SIN_SORTEOS.indexOf(k) === -1;
+const sumarDia = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const hoySortea = haySorteos(hoyKey);
+let proxKey = sumarDia(hoyKey, 1);
+while (!haySorteos(proxKey)) { proxKey = sumarDia(proxKey, 1); }
 const chipOff = (label) => ({ label: label, on: false, off: true, cursor: 'not-allowed', bg: '#ECEEE7', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} });
-// Cierre de apuestas: 15 minutos antes de cada sorteo (minutos desde las 00:00).
-const CIERRES = { 'La Previa': 600, 'Primera': 705, 'Matutina': 885, 'Vespertina': 1065, 'Nocturna': 1245 };
+// Cierre por la web: media hora antes de cada sorteo (en la agencia es 15 minutos antes). Minutos desde las 00:00.
+const CIERRES = { 'La Previa': 585, 'Primera': 690, 'Matutina': 870, 'Vespertina': 1050, 'Nocturna': 1230 };
 const sorteosNom = ['La Previa', 'Primera', 'Matutina', 'Vespertina', 'Nocturna'];
-const sorteoAbierto = (n) => hoySortea && minAhora < CIERRES[n];
+// Un sorteo se puede pedir si es de hoy y no cerró, o si es de un día que viene con sorteos.
+const abiertoEn = (k, n) => k > hoyKey ? haySorteos(k) : (k === hoyKey && hoySortea && minAhora < CIERRES[n]);
+const hoyAbiertos = sorteosNom.filter((n) => abiertoEn(hoyKey, n));
+// Día de la jugada: hoy, o el próximo día con sorteos (de noche, o si hoy ya cerró todo, queda solo el próximo).
+const diaQ = st.diaQ === 'prox' || !hoyAbiertos.length ? 'prox' : 'hoy';
+const diaKey = diaQ === 'prox' ? proxKey : hoyKey;
+const proxEsManana = proxKey === sumarDia(hoyKey, 1);
+const diaTexto = (k) => k === hoyKey ? ('hoy, ' + fechaCorta(k)) : (k === sumarDia(hoyKey, 1) ? ('mañana, ' + fechaCorta(k)) : fechaCorta(k));
+const diasChips = [
+!hoyAbiertos.length ? chipOff('Hoy · ' + (hoySortea ? 'ya cerró' : 'no hay sorteos')) : Object.assign({ label: 'Hoy · ' + fechaCorta(hoyKey), off: false, cursor: 'pointer' }, chip(diaQ === 'hoy'), { toggle: () => this.setState({ diaQ: 'hoy' }) }),
+Object.assign({ label: (proxEsManana ? 'Mañana · ' : '') + fechaCorta(proxKey), off: false, cursor: 'pointer' }, chip(diaQ === 'prox'), { toggle: () => this.setState({ diaQ: 'prox' }) })
+];
+const sorteoAbierto = (n) => abiertoEn(diaKey, n);
 const sorteosAbiertos = sorteosNom.filter(sorteoAbierto);
 const sorteosSel = (st.sorteos || []).filter(sorteoAbierto);
 const sorteosChips = sorteosNom.map((n) => !sorteoAbierto(n) ? chipOff(n + ' · cerró') : Object.assign({ label: n, off: false, cursor: 'pointer' }, chip(sorteosSel.indexOf(n) !== -1), {
@@ -1364,13 +1407,13 @@ const jugadasOk = jugadas.filter((x) => x.qs.length);
 const precioDe = (id) => { const j = juegos.find((x) => x.id === id); return j ? (parseInt(String(j.precio).replace(/\D/g, ''), 10) || 0) : 0; };
 const otros = (q6navAbierto ? [{ id: 'quini6nav', nombre: 'Quini 6 de Navidad', cant: 6, min: 0, max: 45, repite: 'seis-00-45', navidad: true }] : []).concat([
 // repite: los juegos con la misma marca usan la misma cantidad y rango de números, y se pueden "repetir" entre sí.
-{ id: 'quini6', nombre: 'Quini 6', cant: 6, min: 0, max: 45, repite: 'seis-00-45' },
+{ id: 'quini6', nombre: 'Quini 6', cant: 6, min: 0, max: 45, repite: 'seis-00-45', oculto: q6navVigente },
 { id: 'loto', nombre: 'Loto Plus', cant: 6, min: 0, max: 45, plus: true, repite: 'seis-00-45' },
 { id: 'telekino', nombre: 'Telekino', cant: 15, elige: 3, min: 1, max: 25 },
 { id: 'brinco', nombre: 'Brinco', cant: 6, min: 0, max: 39 },
 { id: 'loto5', nombre: 'Loto 5', cant: 5, min: 0, max: 36 },
 { id: 'quinielaplus', nombre: 'Quiniela Plus', cant: 8, min: 0, max: 99 }
-]);
+]).filter((o) => !o.oculto);
 const otroId = st.otro || otros[0].id;
 const otro = otros.find((o) => o.id === otroId) || otros[0];
 const esQ6Nav = !!otro.navidad;
@@ -1453,8 +1496,8 @@ const mult = jugadasOk.reduce((a, x) => a + x.qs.length, 0);
 total = validas.reduce((a, l) => a + l.impNum, 0) * mult;
 resumen = validas.map((l) => ({ izq: l.txt, der: fmt(l.impNum) }));
 const porSorteo = jugadasOk.map((x) => x.s + ': ' + x.qs.join(', ')).join('\n');
-detalle = jugadasOk.length ? (porSorteo + (mult > 1 && validas.length ? '\nCada jugada va en ' + mult + ' loterías (una por quiniela y sorteo).' : '')) : ((sorteosSel.length ? '' : 'Sin sorteo elegido\n') + (quinielasSel.length ? '' : 'Sin quiniela elegida'));
-falta = !hoySortea ? 'Los domingos no hay sorteos de Quiniela.' : (!sorteosAbiertos.length ? 'Ya cerraron todos los sorteos de hoy. Mañana podés mandar tu jugada.' : (!validas.length ? 'Cargá al menos un número con su importe.' : (!quinielasSel.length ? 'Elegí al menos una quiniela.' : (!sorteosSel.length ? 'Elegí al menos un sorteo.' : (sorteoVacio ? ('En ' + sorteoVacio.s + ' no sortea ninguna de las quinielas que elegiste. Sacá ese sorteo o sumá otra quiniela.') : '')))));
+detalle = 'Para ' + diaTexto(diaKey) + '\n' + (jugadasOk.length ? (porSorteo + (mult > 1 && validas.length ? '\nCada jugada va en ' + mult + ' loterías (una por quiniela y sorteo).' : '')) : ((sorteosSel.length ? '' : 'Sin sorteo elegido\n') + (quinielasSel.length ? '' : 'Sin quiniela elegida')));
+falta = !sorteosAbiertos.length ? 'No hay sorteos abiertos para ese día.' : (!validas.length ? 'Cargá al menos un número con su importe.' : (!quinielasSel.length ? 'Elegí al menos una quiniela.' : (!sorteosSel.length ? 'Elegí al menos un sorteo.' : (sorteoVacio ? ('En ' + sorteoVacio.s + ' no sortea ninguna de las quinielas que elegiste. Sacá ese sorteo o sumá otra quiniela.') : ''))));
 } else {
 boletaJuego = otro.nombre;
 // Telekino: hasta 3 números elegidos (el resto lo completa la terminal) o todo al azar.
@@ -1465,7 +1508,7 @@ numerosTxtOtro = numerosTxt;
 total = otroCompleto ? otroPrecio : 0;
 if (esQ6Nav) {
 // El desglose de precios se ve siempre, así se entiende cuánto suma cada modalidad.
-resumen = [{ izq: 'Tradicional', der: fmt(Q6NAV_PRECIOS.tradicional) }].concat(q6Sale ? [{ izq: 'Siempre Sale', der: fmt(Q6NAV_PRECIOS.siempreSale) }] : [], q6Rev ? [{ izq: 'Revancha', der: fmt(Q6NAV_PRECIOS.revancha) }] : []);
+resumen = [{ izq: 'Tradicional', der: fmt(Q6NAV_PRECIOS.tradicional) }].concat(q6Rev ? [{ izq: 'Revancha', der: fmt(Q6NAV_PRECIOS.revancha) }] : [], q6Sale ? [{ izq: 'Siempre Sale', der: fmt(Q6NAV_PRECIOS.siempreSale) }] : []);
 detalle = (sel.length ? 'Números: ' + numerosTxt + '\n' : '') + 'Sorteo extraordinario 3436: domingo 20/12 a las 21 hs';
 detalleItem = 'Números: ' + numerosTxt + '\n' + q6navModalidades + '\nSorteo extraordinario 3436: domingo 20/12 a las 21 hs';
 } else {
@@ -1493,7 +1536,7 @@ const id = Date.now() + '-' + Math.floor(Math.random() * 1e6);
 const item = esGordo
 ? { id: id, juego: 'gordo', nombre: 'Gordo de Navidad', detalle: detalleItem, total: total, raw: { modo: 'gordo', gTipo: gTipo, gCant: gCant, gNum: gNum } }
 : (esQuiniela
-? { id: id, juego: 'quiniela', nombre: 'Quiniela', lineas: validas.map((l) => ({ txt: l.txt, imp: l.impNum })), jugadas: jugadasOk.map((x) => ({ s: x.s, qs: x.qs.slice() })), total: total, raw: { modo: 'quiniela', lineas: lineasSt, quinielas: quinielasSel, sorteos: sorteosSel } }
+? { id: id, juego: 'quiniela', nombre: 'Quiniela', fecha: diaKey, lineas: validas.map((l) => ({ txt: l.txt, imp: l.impNum })), jugadas: jugadasOk.map((x) => ({ s: x.s, qs: x.qs.slice() })), total: total, raw: { modo: 'quiniela', lineas: lineasSt, quinielas: quinielasSel, sorteos: sorteosSel } }
 : { id: id, juego: otro.id, nombre: otro.nombre, numeros: numerosTxtOtro, detalle: detalleItem || undefined, total: total, raw: { modo: 'otros', otro: otro.id, sel: sel.slice(), tkAzar: tkAzar, plus: plusSel, q6Sale: esQ6Nav ? q6Sale : undefined, q6Rev: esQ6Nav ? q6Rev : undefined } });
 const limpio = esGordo ? { gNum: '', gCant: 1 } : (esQuiniela ? { lineas: [nuevaLinea()] } : { sel: [], tkAzar: false, plus: null });
 guardarCarrito(carrito.concat([item]), Object.assign(limpio, { agregado: true, avisoRepetir: '' }));
@@ -1504,9 +1547,11 @@ let detalleIt = '', error = '';
 if (it.juego === 'quiniela') {
 const js = Array.isArray(it.jugadas) ? it.jugadas : [];
 const mult = js.reduce((a, j) => a + (j.qs || []).length, 0);
-detalleIt = (it.lineas || []).map((l) => '• ' + l.txt + ' — ' + fmt(l.imp)).join('\n') + '\n' + js.map((j) => j.s + ': ' + (j.qs || []).join(', ')).join('\n') + (mult > 1 ? '\nCada jugada va en ' + mult + ' loterías (una por quiniela y sorteo).' : '');
-const cerrado = js.find((j) => !sorteoAbierto(j.s));
-if (!hoySortea) { error = 'Hoy es domingo: no hay sorteos de Quiniela. Quitá esta jugada.'; }
+const fechaIt = typeof it.fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(it.fecha) ? it.fecha : hoyKey;
+detalleIt = 'Para ' + diaTexto(fechaIt) + '\n' + (it.lineas || []).map((l) => '• ' + l.txt + ' — ' + fmt(l.imp)).join('\n') + '\n' + js.map((j) => j.s + ': ' + (j.qs || []).join(', ')).join('\n') + (mult > 1 ? '\nCada jugada va en ' + mult + ' loterías (una por quiniela y sorteo).' : '');
+const cerrado = js.find((j) => !abiertoEn(fechaIt, j.s));
+if (fechaIt < hoyKey) { error = 'Esta jugada era para el ' + fechaCorta(fechaIt) + ' y ya pasó. Quitala o editala.'; }
+else if (!haySorteos(fechaIt)) { error = 'El ' + fechaCorta(fechaIt) + ' no hay sorteos de Quiniela. Quitá esta jugada o editala.'; }
 else if (cerrado) { error = 'El sorteo ' + cerrado.s + ' ya cerró. Quitá esta jugada o editala.'; }
 } else {
 detalleIt = typeof it.detalle === 'string' && it.detalle ? it.detalle : 'Números: ' + it.numeros;
@@ -1527,7 +1572,7 @@ quitarAria: 'Quitar ' + it.nombre + ' del carrito',
 editarAria: 'Editar ' + it.nombre,
 quitar: () => guardarCarrito(carrito.filter((c) => c.id !== it.id)),
 editar: () => {
-guardarCarrito(carrito.filter((c) => c.id !== it.id), Object.assign({}, it.raw || {}, { agregado: false }));
+guardarCarrito(carrito.filter((c) => c.id !== it.id), Object.assign({}, it.raw || {}, { agregado: false }, it.juego === 'quiniela' ? { diaQ: it.fecha && it.fecha > hoyKey ? 'prox' : 'hoy' } : {}));
 const el = document.getElementById('jugada');
 if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }
@@ -1557,10 +1602,8 @@ if (el.focus && /^jm-/.test(destino)) { try { el.focus({ preventScroll: true });
 msg = 'Hola! Quiero hacer esta jugada:\n\n' + carritoItems.map((x) => x.bloque).join('\n\n') + '\n\nTOTAL: ' + fmt(carritoTotal) + '\nNombre: ' + nombre.trim() + '\nCelular: ' + celDig + '\nEspero que me confirmen el total para transferir.' + '\n\nIMPORTANTE: ' + AVISO_COMPROBANTE.principal + '\n' + AVISO_COMPROBANTE.apoyo;
 // ===== CARRITO (fin) =====
 const ext = this.extractos();
-const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const fechaLarga = (k) => { const d = diaSemana(k); const p = k.split('-'); const t = DIAS[d] + ' ' + parseInt(p[2], 10) + ' de ' + MESES[parseInt(p[1], 10) - 1]; return t.charAt(0).toUpperCase() + t.slice(1); };
-const fechaCorta = (k) => { const p = k.split('-'); return DIAS[diaSemana(k)] + ' ' + parseInt(p[2], 10) + '/' + parseInt(p[1], 10); };
+const cab = (typeof this.cabezas === 'function' ? this.cabezas() : null) || {};
+const OTRAS_LOTERIAS = ['Ciudad', 'Santa Fe', 'Córdoba', 'Entre Ríos', 'Montevideo'];
 const anteriorKey = Object.keys(ext).filter((k) => k < hoyKey).sort().pop() || null;
 const SORTEOS = [{ nombre: 'Previa', largo: 'La Previa', hora: '10:15', min: 615 }, { nombre: 'Primera', largo: 'Primera', hora: '12:00', min: 720 }, { nombre: 'Matutina', largo: 'Matutina', hora: '15:00', min: 900 }, { nombre: 'Vespertina', largo: 'Vespertina', hora: '18:00', min: 1080 }, { nombre: 'Nocturna', largo: 'Nocturna', hora: '21:00', min: 1260 }];
 const resTab = st.resTab || (hoySortea || !anteriorKey ? 'hoy' : 'anterior');
@@ -1584,8 +1627,12 @@ const e = estado(so);
 const d = datosDia[so.nombre];
 const nums = e === 'listo' && Array.isArray(d) ? d : [];
 const vivo = e === 'vivo';
+const cabDia = cab[verKey] || {};
+const otras = OTRAS_LOTERIAS.map((l) => ({ nombre: l, num: cabDia[l] && /^\d{4}$/.test(cabDia[l][so.nombre]) ? cabDia[l][so.nombre] : '' })).filter((x) => x.num);
 return {
 nombre: so.largo, hora: so.hora,
+otras: otras,
+tieneOtras: otras.length > 0,
 tieneNums: nums.length > 0,
 cabeza: nums[0] || '',
 resto: nums.slice(1).map((n, i) => ({ pos: i + 2, num: n })),
@@ -1598,6 +1645,7 @@ borde: vivo ? '#9B1C1C' : (nums.length ? '#1F5135' : '#9AA59E')
 };
 });
 const resSinSorteo = esHoy && !hoySortea;
+const resHayOtras = resCartas.some((c) => c.tieneOtras);
 const irAJugada = (cambios) => {
 this.setState(Object.assign({ agregado: false }, cambios));
 setTimeout(() => { const el = document.getElementById('jugada'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 30);
@@ -1618,8 +1666,8 @@ jugarQ6nav: (e) => { if (e && e.preventDefault) { e.preventDefault(); } irAJugad
 esQ6Nav: esQ6Nav,
 q6Sale: q6Sale,
 q6Rev: q6Rev,
-toggleQ6Sale: () => this.setState({ q6Sale: !q6Sale }),
-toggleQ6Rev: () => this.setState({ q6Rev: !q6Rev }),
+toggleQ6Sale: () => this.setState(q6Sale ? { q6Sale: false } : { q6Sale: true, q6Rev: true }),
+toggleQ6Rev: () => this.setState(q6Rev ? { q6Rev: false, q6Sale: false } : { q6Rev: true }),
 q6navPrecioTexto: fmt(q6navPrecio),
 q6navSinSale: !q6Sale,
 esGordo: esGordo,
@@ -1660,6 +1708,7 @@ resSinSorteo: resSinSorteo,
 resConSorteo: !resSinSorteo,
 resAnteriorLabel: anteriorKey ? 'Anterior · ' + fechaCorta(anteriorKey) : 'Anterior',
 resCartas: resCartas,
+resHayOtras: resHayOtras,
 modos: modos,
 esQuiniela: esQuiniela,
 esOtros: modo === 'otros',
@@ -1667,6 +1716,8 @@ lineas: lineas,
 puedeAgregar: lineasSt.length < 8,
 agregarLinea: () => this.setState({ lineas: lineasSt.concat([nuevaLinea()]) }),
 sorteosChips: sorteosChips,
+diasChips: diasChips,
+sorteosAyuda: diaQ === 'prox' ? ('Tu jugada queda para ' + diaTexto(proxKey) + '. La podés mandar ahora o dejarla en el carrito y mandarla antes del cierre.') : 'Por la web, cada sorteo cierra media hora antes. Los que ya cerraron no se pueden elegir.',
 quinielasChips: quinielasChips,
 otrosChips: otrosChips,
 otroConsigna: otro.elige ? ('Elegí hasta ' + otro.elige + ' números del ' + dos(otro.min) + ' al ' + dos(otro.max) + ' o jugá al azar') : ('Elegí ' + otro.cant + ' números del ' + dos(otro.min) + ' al ' + dos(otro.max)),
