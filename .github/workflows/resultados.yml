@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Leer el extracto oficial
         run: python3 scripts/actualizar_extractos.py
+      - name: Leer las cabezas de las otras loterías
+        run: python3 scripts/actualizar_cabezas.py || true
       - name: Rearmar la página
         run: python3 scripts/construir.py
       - name: Guardar si hay números nuevos
@@ -27,6 +29,6 @@ jobs:
           if git diff --quiet; then echo "Sin cambios"; exit 0; fi
           git config user.name "robot-resultados"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/extractos.json app.js
+          git add data/extractos.json data/cabezas.json app.js
           git commit -m "Resultados de la Quiniela $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
           git push

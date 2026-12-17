@@ -54,6 +54,9 @@ def main():
     datos_path = RAIZ / "data" / "extractos.json"
     iniciales = datos_path.read_text(encoding="utf-8").strip() if datos_path.exists() else "{}"
     json.loads(iniciales)
+    cabezas_path = RAIZ / "data" / "cabezas.json"
+    cabezas = cabezas_path.read_text(encoding="utf-8").strip() if cabezas_path.exists() else "{}"
+    json.loads(cabezas)
 
     app_js = f"""/* Lógica de la página (copiada tal cual del diseño) + carga de resultados. */
 {codigo}
@@ -62,6 +65,11 @@ def main():
 var EXTRACTOS_INICIALES = {iniciales};
 Component.prototype.extractos = function () {{
   return (this.state && this.state._ext) || EXTRACTOS_INICIALES;
+}};
+/* Cabezas de las otras loterías (información): las actualiza el robot en data/cabezas.json */
+var CABEZAS_INICIALES = {cabezas};
+Component.prototype.cabezas = function () {{
+  return (this.state && this.state._cab) || CABEZAS_INICIALES;
 }};
 (function () {{
   var montaje = Component.prototype.componentDidMount;
@@ -73,6 +81,10 @@ Component.prototype.extractos = function () {{
       fetch('data/extractos.json?t=' + Date.now(), {{ cache: 'no-store' }})
         .then(function (r) {{ return r.ok ? r.json() : null; }})
         .then(function (d) {{ if (d) yo.setState({{ _ext: d }}); }})
+        .catch(function () {{}});
+      fetch('data/cabezas.json?t=' + Date.now(), {{ cache: 'no-store' }})
+        .then(function (r) {{ return r.ok ? r.json() : null; }})
+        .then(function (d) {{ if (d) yo.setState({{ _cab: d }}); }})
         .catch(function () {{}});
     }}
     cargar();
