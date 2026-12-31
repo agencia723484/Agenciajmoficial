@@ -101,6 +101,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #E3B341;outline-offset:3p
 .hero-parrafo{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.cta,.cta-brillo::before,.cta-estrella{animation:none;transition:none}.cta::after{animation:none;opacity:.6}.cta-brillo::before{opacity:0}.cta-estrella{opacity:.9}}
+/* Botón flotante de WhatsApp: se mueve con src/whatsapp.js */
+.wa-flota{position:fixed;right:12px;bottom:12px;z-index:60;box-sizing:border-box;width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#1E9E4C;border:2px solid #FFFFFF;box-shadow:0 6px 18px rgba(0,0,0,.35);color:#FFFFFF;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;transition:left .2s ease-out,top .2s ease-out}
+.wa-flota:hover{color:#FFFFFF;background:#178A40}
+.wa-arrastrando{cursor:grabbing;transition:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.wa-cartel{position:absolute;right:68px;top:50%;transform:translateY(-50%);padding:8px 12px;border-radius:8px;background:#17211B;color:#FFFFFF;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;animation:wa-cartel 7s ease 2.5s 1}
+.wa-izq .wa-cartel{right:auto;left:68px}
+.wa-conocido .wa-cartel,.wa-arrastrando .wa-cartel{display:none}
+@keyframes wa-cartel{0%,100%{opacity:0;visibility:hidden}8%,92%{opacity:1;visibility:visible}}
+@media (prefers-reduced-motion: reduce){.wa-flota{transition:none}}
 </style>
 </head>
 <body>
@@ -861,6 +870,10 @@ Enviar mi jugada por WhatsApp
 </div>
 </footer>
 
+<a id="wa-flota" class="wa-flota" href="https://wa.me/5492914357210" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Escribinos por WhatsApp. Podés mover este botón arrastrándolo o con las flechas.">
+<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3A13 13 0 0 0 4.9 22.7L3 29l6.5-1.8A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.8 1 1-3.700-.2-.4A10.700 10.700 0 1 1 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2l-1 1.200c-.2.2-.4.3-.7.1-1.900-.9-3.100-1.700-4.400-3.800-.3-.6.3-.5 1-1.800.1-.2.1-.4 0-.6l-1-2.400c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.100 1.100-1.100 2.700s1.200 3.100 1.300 3.300c.2.2 2.300 3.500 5.600 4.900 2.100.9 2.900 1 3.900.8.6-.1 1.900-.8 2.200-1.500.3-.8.3-1.400.2-1.500-.1-.2-.3-.3-.6-.5z"></path></svg>
+<span class="wa-cartel" aria-hidden="true">¿Te tapa algo? Arrastrame</span>
+</a>
 <sc-if value="{{barraVisible}}" hint-placeholder-val="{{ false }}">
 <div class="barra-espacio" aria-hidden="true"></div>
 </sc-if>
@@ -869,5 +882,6 @@ Enviar mi jugada por WhatsApp
 <script src="vendor/preact.min.umd.js"></script>
 <script src="src/motor.js"></script>
 <script src="app.js"></script>
+<script src="src/whatsapp.js"></script>
 </body>
 </html>
