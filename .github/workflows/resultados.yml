@@ -1,31 +1,44 @@
 name: Actualizar resultados de la Quiniela
-# Lee los resultados y los guarda en data/. Una corrida se queda vigilando y
-# publica cada 5 minutos entre las 9 y las 23 hs (ver scripts/vigilar.sh).
+# Lee los extractos oficiales de la Lotería y los guarda en data/.
+# GitHub atrasa o saltea los horarios programados: por eso hay varios arranques y
+# cada uno queda leyendo cada 5 minutos mientras falten números (ver scripts/robot.py).
 on:
   schedule:
-    # Hora UTC (Argentina = UTC-3). Muchas chances de arranque porque GitHub atrasa
-    # u omite corridas; si ya hay una vigilando, la nueva espera y toma la posta.
-    - cron: '13 8-23 * * 1-6'     # 5:13 a 20:13 hs
-    - cron: '13 0-4 * * 0,2-6'    # 21:13 a 1:13 hs
-  push:                           # al publicar un cambio del robot, corre enseguida
-    branches: [main]
-    paths: ['scripts/**', '.github/workflows/resultados.yml']
+    - cron: '7,22,37,52 12-23 * * 1-6'   # 9:07 a 20:52 hs (Argentina = UTC-3)
+    - cron: '7,22,37,52 0-1 * * 0,2-6'   # 21:07 a 22:52 hs (ya es el día siguiente en UTC)
+    - cron: '17 12,16 * * 0'             # domingo: completa lo que haya faltado del sábado
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Solo probar: una lectura, sin publicar'
+        type: boolean
+        default: false
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: resultados
   cancel-in-progress: false
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-      - name: Preparar el lector de PDF
+          ref: ${{ inputs.prueba && github.ref || 'main' }}
+      - name: Leer y publicar los resultados
+        id: robot
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONUNBUFFERED: '1'
+          PRUEBA: ${{ inputs.prueba && '--prueba' || '' }}
         run: |
-          pip install --quiet pypdf==6.21.4 || echo "AVISO: sin pypdf no se puede repasar con los PDF oficiales"
-      - name: Vigilar los sorteos y publicar
-        run: bash scripts/vigilar.sh
+          git config user.name "robot-resultados"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/robot.py $PRUEBA
+      - name: Pedir relevo si todavía faltan sorteos
+        if: always() && steps.robot.outputs.seguir == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run resultados.yml --repo "$GITHUB_REPOSITORY" --ref main

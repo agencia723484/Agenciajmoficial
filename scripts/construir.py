@@ -136,7 +136,6 @@ MotorJM.montar(Component);
 </template>
 <script src="vendor/preact.min.umd.js"></script>
 <script src="src/motor.js"></script>
-<script src="src/fuegos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

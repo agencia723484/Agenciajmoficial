@@ -4,11 +4,102 @@ const AVISO_COMPROBANTE = {
 principal: 'Sin comprobante, tu jugada NO se carga.',
 apoyo: 'Enviá tu comprobante apenas te confirmemos el monto.'
 };
-// ===== SALUDO DE AÑO NUEVO =====
-// El cartel "¡Feliz 2027!" y los fuegos artificiales se muestran hasta esta fecha y después se van solos.
+// ===== FIESTA DE AÑO NUEVO (inicio) =====
+// El cartel y los fuegos artificiales se ven hasta el 31/1/2027 inclusive (hora de Argentina) y se van solos.
 const FIESTA_HASTA = new Date('2027-02-01T00:00:00-03:00').getTime();
-// Los fuegos se dibujan en src/fuegos.js.
-const encenderFuegos = () => { if (window.FuegosJM) { window.FuegosJM.iniciar(document.getElementById('fuegos')); } };
+const valoresFiesta = () => ({ fiesta: Date.now() < FIESTA_HASTA, relleno: Date.now() < FIESTA_HASTA ? '0' : '28px' });
+// Fuegos artificiales livianos: pocas partículas, frenan cuando no se ven y van siempre detrás del contenido.
+// Con "reducir movimiento" se dibuja una sola imagen quieta.
+const COLORES_FUEGOS = ['#FFE9A8', '#F2C14E', '#FFF6DC', '#FF9E7A', '#8FE0B0', '#9CC7FF'];
+const prenderFuegos = (cv) => {
+const ctx = cv.getContext('2d');
+if (cv._fuegos || !ctx || typeof ResizeObserver === 'undefined' || typeof IntersectionObserver === 'undefined') { return; }
+cv._fuegos = true;
+const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+const chico = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+let ancho = 0, alto = 0, visible = false, cuadro = 0, antes = 0, proximo = 0, cohetes = [], chispas = [];
+const azar = (a, b) => a + Math.random() * (b - a);
+// Los estallidos van en la franja del cartel; en pantallas anchas, también a los costados del contenido.
+const lugar = () => {
+const franja = cv.parentNode.querySelector('.fiesta');
+const h = franja ? franja.offsetHeight : alto;
+const margen = (ancho - 1100) / 2;
+if (margen > 110 && alto > h * 1.5 && Math.random() < 0.4) { return { x: Math.random() < 0.5 ? azar(margen * 0.25, margen * 0.7) : ancho - azar(margen * 0.25, margen * 0.7), y: azar(h, Math.min(alto * 0.7, 560)), r: Math.min(margen * 0.6, 110) }; }
+return { x: azar(0.06, 0.94) * ancho, y: azar(0.2, 0.62) * h, r: azar(0.4, 0.62) * h };
+};
+const estallar = (x, y, radio) => {
+const n = chico ? 32 : 44, c = COLORES_FUEGOS[Math.floor(Math.random() * COLORES_FUEGOS.length)], c2 = Math.random() < 0.4 ? '#FFF6DC' : c;
+for (let i = 0; i < n; i++) {
+const a = (i / n) * Math.PI * 2 + azar(-0.06, 0.06), v = radio * (i % 3 ? azar(1.7, 2) : azar(0.8, 1.2));
+chispas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, vida: azar(1.4, 2.1), c: i % 3 ? c : c2 });
+}
+};
+const mover = (dt) => {
+cohetes = cohetes.filter((k) => {
+k.t += dt / k.dura;
+if (k.t >= 1) { estallar(k.x, k.hasta, k.r); return false; }
+return true;
+});
+const freno = Math.pow(0.22, dt);
+chispas = chispas.filter((p) => {
+p.t += dt; p.vx *= freno; p.vy = p.vy * freno + 26 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+return p.t < p.vida;
+});
+};
+const pintar = () => {
+ctx.clearRect(0, 0, ancho, alto);
+ctx.lineCap = 'round';
+cohetes.forEach((k) => {
+const y = k.desde + (k.hasta - k.desde) * (1 - Math.pow(1 - k.t, 2));
+ctx.globalAlpha = 0.7; ctx.strokeStyle = '#FFE9A8'; ctx.lineWidth = 1.6;
+ctx.beginPath(); ctx.moveTo(k.x, y); ctx.lineTo(k.x, y + 12 * (1 - k.t)); ctx.stroke();
+});
+chispas.forEach((p) => {
+ctx.globalAlpha = Math.max(0, 1 - Math.pow(p.t / p.vida, 2)); ctx.strokeStyle = p.c; ctx.lineWidth = 2.4;
+ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.17, p.y - p.vy * 0.17); ctx.stroke();
+});
+ctx.globalAlpha = 1;
+};
+const fotoFija = () => {
+const h = (cv.parentNode.querySelector('.fiesta') || cv).offsetHeight;
+cohetes = []; chispas = [];
+[[0.1, 0.42], [0.27, 0.2], [0.75, 0.22], [0.9, 0.46]].forEach((q) => estallar(ancho * q[0], h * q[1], h * 0.42));
+for (let i = 0; i < 14; i++) { mover(0.04); }
+pintar();
+};
+const parar = () => { cancelAnimationFrame(cuadro); cuadro = 0; };
+const paso = (t) => {
+cuadro = requestAnimationFrame(paso);
+if (t - antes < (chico ? 30 : 14)) { return; }
+const dt = Math.min((t - antes) / 1000, 0.05);
+antes = t;
+if (t > proximo && cohetes.length < 3 && chispas.length < (chico ? 130 : 260)) {
+const l = lugar();
+cohetes.push({ x: l.x, desde: Math.min(alto, l.y + 130), hasta: l.y, r: l.r, t: 0, dura: azar(0.5, 0.8) });
+proximo = t + (Math.random() < 0.35 ? 180 : azar(450, 1000));
+}
+mover(dt); pintar();
+};
+const revisar = () => {
+parar();
+if (!ancho) { return; }
+if (quieto.matches) { fotoFija(); } else if (visible) { antes = performance.now(); cuadro = requestAnimationFrame(paso); }
+};
+const alCambiar = () => revisar();
+const tam = new ResizeObserver(() => {
+const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, chico ? 1.5 : 2);
+if (w === ancho && h === alto) { return; }
+ancho = w; alto = h;
+cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+revisar();
+});
+const vista = new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; revisar(); });
+tam.observe(cv); vista.observe(cv);
+quieto.addEventListener('change', alCambiar);
+cv._apagar = () => { parar(); tam.disconnect(); vista.disconnect(); quieto.removeEventListener('change', alCambiar); };
+};
+// ===== FIESTA DE AÑO NUEVO (fin) =====
 class Component extends DCLogic {
 roll() {
 return String(Math.floor(Math.random() * 100)).padStart(2, '0');
@@ -26,8 +117,15 @@ this._palTimers.push(setTimeout(() => this.setState({ palGiro: this.roll() }), e
 }
 this._palTimers.push(setTimeout(() => this.setState({ palFase: 'listo', palpito: final }), espera + 250));
 }
+fuegos() {
+const hay = Array.prototype.slice.call(document.querySelectorAll('canvas.fuegos'));
+(this._cvFuegos || []).forEach((c) => { if (hay.indexOf(c) === -1 && c._apagar) { c._apagar(); } });
+hay.forEach(prenderFuegos);
+this._cvFuegos = hay;
+}
+componentDidUpdate() { this.fuegos(); }
 componentDidMount() {
-encenderFuegos();
+this.fuegos();
 this._reloj = setInterval(() => this.forceUpdate(), 30000);
 // Carrito: se recupera del navegador (no se guarda en ningún servidor).
 try {
@@ -82,8 +180,8 @@ return Object.assign({}, j, {
 abierto: abierto,
 tieneLogo: !!j.logo,
 sinLogo: !j.logo,
-borde: abierto ? primaryColor : '#FFFFFF',
-accion: abierto ? 'Cerrar' : 'Ver cómo se juega',
+borde: abierto ? primaryColor : '#E2DCCD',
+accion: abierto ? 'Cerrar' : 'Cómo se juega',
 toggle: () => this.setState({ juego: abierto ? null : j.id })
 });
 });
@@ -95,7 +193,7 @@ const suenosLista = suenos.map((t, i) => ({ num: String(i).padStart(2, '0'), tex
 const st = this.state || {};
 const fmt = (n) => '$' + Number(n).toLocaleString('es-AR');
 const dos = (n) => String(n).padStart(2, '0');
-const chip = (on) => ({ on: on, bg: on ? primaryColor : '#FFFFFF', fg: on ? '#FFFFFF' : '#17211B', borde: on ? primaryColor : '#9AA59E' });
+const chip = (on) => ({ on: on, bg: on ? primaryColor : '#FFFFFF', fg: on ? '#FFFFFF' : '#17211B', borde: on ? primaryColor : '#7F8B84' });
 const modo = st.modo === 'otros' ? 'otros' : 'quiniela';
 const modos = [{ id: 'quiniela', label: 'Quiniela' }, { id: 'otros', label: 'Quini 6, Loto y otros' }].map((m) => Object.assign({}, m, chip(modo === m.id), {
 bg: modo === m.id ? primaryColor : '#FFFFFF', fg: modo === m.id ? '#FFFFFF' : primaryColor,
@@ -127,7 +225,7 @@ tieneError: !!error,
 puedeQuitar: lineasSt.length > 1,
 toggleRedo: () => setCampos(l.id, { redo: !redo, ubic2: ubic2 }),
 setNum2: (e) => setLinea(l.id, 'num2', e.target.value.replace(/\D/g, '').slice(0, 2)),
-ubic2Chips: ['5', '10', '20'].map((u) => parseInt(u, 10) < parseInt(ubic2Min(l.ubic), 10) ? { label: 'A los ' + u, on: false, off: true, cursor: 'not-allowed', bg: '#F3F0E6', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} } : Object.assign({ label: 'A los ' + u, off: false, cursor: 'pointer' }, chip(u === ubic2), {
+ubic2Chips: ['5', '10', '20'].map((u) => parseInt(u, 10) < parseInt(ubic2Min(l.ubic), 10) ? { label: 'A los ' + u, on: false, off: true, cursor: 'not-allowed', bg: '#F3EFE5', fg: '#4A5650', borde: '#E2DCCD', toggle: () => {} } : Object.assign({ label: 'A los ' + u, off: false, cursor: 'pointer' }, chip(u === ubic2), {
 toggle: () => setLinea(l.id, 'ubic2', u)
 })),
 setNum: (e) => setLinea(l.id, 'num', e.target.value.replace(/\D/g, '').slice(0, 4)),
@@ -150,28 +248,26 @@ const fechaLarga = (k) => { const d = diaSemana(k); const p = k.split('-'); cons
 const fechaCorta = (k) => { const p = k.split('-'); return DIAS[diaSemana(k)] + ' ' + parseInt(p[2], 10) + '/' + parseInt(p[1], 10); };
 // Días sin sorteos de Quiniela: domingos y estos feriados.
 const SIN_SORTEOS = ['2026-12-25', '2027-01-01'];
-// Horario de cada sorteo, en minutos desde las 00:00.
-const HORARIO = { 'La Previa': 615, 'Primera': 720, 'Matutina': 900, 'Vespertina': 1080, 'Nocturna': 1260 };
-// El 24 y el 31 de diciembre hay solo tres sorteos y más temprano (así salieron en los extractos oficiales de 2025 y 2026).
-const HORARIO_FIESTAS = { 'La Previa': 615, 'Primera': 780, 'Nocturna': 900 };
-const esFiestas = (k) => /-12-(24|31)$/.test(k);
-const horarioDe = (k) => esFiestas(k) ? HORARIO_FIESTAS : HORARIO;
-const horaTxt = (m) => dos(Math.floor(m / 60)) + ':' + dos(m % 60);
+// Días con sorteos de menos y horarios adelantados (24 y 31 de diciembre). El 24/12 la Primera salió 13:00 y la Nocturna 15:00
+// según el extracto oficial. Para el 31/12 la Lotería lista los mismos tres sorteos: se cierra con el horario más temprano, por las dudas.
+const TRES = ['Previa', 'Primera', 'Nocturna'];
+const DIAS_CORTOS = {
+'2026-12-24': { sorteos: TRES, horas: { Primera: '13:00 hs', Nocturna: '15:00 hs' }, min: { Primera: 780, Nocturna: 900 }, cierres: { Primera: 690, Nocturna: 870 } },
+'2026-12-31': { sorteos: TRES, horas: { Primera: 'horario especial', Nocturna: 'horario especial' }, min: { Primera: 780, Nocturna: 900 }, cierres: { Primera: 690, Nocturna: 870 } }
+};
+const seSorteaEl = (k, n) => !DIAS_CORTOS[k] || DIAS_CORTOS[k].sorteos.indexOf(n === 'La Previa' ? 'Previa' : n) !== -1;
+const cierreDe = (k, n) => (DIAS_CORTOS[k] && DIAS_CORTOS[k].cierres[n]) || CIERRES[n];
 const haySorteos = (k) => diaSemana(k) !== 0 && SIN_SORTEOS.indexOf(k) === -1;
 const sumarDia = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const hoySortea = haySorteos(hoyKey);
 let proxKey = sumarDia(hoyKey, 1);
 while (!haySorteos(proxKey)) { proxKey = sumarDia(proxKey, 1); }
-const chipOff = (label) => ({ label: label, on: false, off: true, cursor: 'not-allowed', bg: '#F3F0E6', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} });
-// Cierre por la web: media hora antes de cada sorteo (en la agencia es 15 minutos antes).
-const CIERRE_WEB = 30;
+const chipOff = (label) => ({ label: label, on: false, off: true, cursor: 'not-allowed', bg: '#F3EFE5', fg: '#4A5650', borde: '#E2DCCD', toggle: () => {} });
+// Cierre por la web: media hora antes de cada sorteo (en la agencia es 15 minutos antes). Minutos desde las 00:00.
+const CIERRES = { 'La Previa': 585, 'Primera': 690, 'Matutina': 870, 'Vespertina': 1050, 'Nocturna': 1230 };
 const sorteosNom = ['La Previa', 'Primera', 'Matutina', 'Vespertina', 'Nocturna'];
 // Un sorteo se puede pedir si es de hoy y no cerró, o si es de un día que viene con sorteos.
-const abiertoEn = (k, n) => {
-const hora = horarioDe(k)[n];
-if (!hora || !haySorteos(k)) { return false; }
-return k > hoyKey || (k === hoyKey && minAhora < hora - CIERRE_WEB);
-};
+const abiertoEn = (k, n) => seSorteaEl(k, n) && (k > hoyKey ? haySorteos(k) : (k === hoyKey && hoySortea && minAhora < cierreDe(k, n)));
 const hoyAbiertos = sorteosNom.filter((n) => abiertoEn(hoyKey, n));
 // Día de la jugada: hoy, o el próximo día con sorteos (de noche, o si hoy ya cerró todo, queda solo el próximo).
 const diaQ = st.diaQ === 'prox' || !hoyAbiertos.length ? 'prox' : 'hoy';
@@ -185,7 +281,7 @@ Object.assign({ label: (proxEsManana ? 'Mañana · ' : '') + fechaCorta(proxKey)
 const sorteoAbierto = (n) => abiertoEn(diaKey, n);
 const sorteosAbiertos = sorteosNom.filter(sorteoAbierto);
 const sorteosSel = (st.sorteos || []).filter(sorteoAbierto);
-const sorteosChips = sorteosNom.map((n) => !sorteoAbierto(n) ? chipOff(n + (horarioDe(diaKey)[n] ? ' · cerró' : ' · no sortea')) : Object.assign({ label: n, off: false, cursor: 'pointer' }, chip(sorteosSel.indexOf(n) !== -1), {
+const sorteosChips = sorteosNom.map((n) => !sorteoAbierto(n) ? chipOff(n + (seSorteaEl(diaKey, n) ? ' · cerró' : ' · no sortea')) : Object.assign({ label: n, off: false, cursor: 'pointer' }, chip(sorteosSel.indexOf(n) !== -1), {
 toggle: () => this.setState({ sorteos: sorteosSel.indexOf(n) !== -1 ? sorteosSel.filter((x) => x !== n) : sorteosNom.filter((x) => x === n || sorteosSel.indexOf(x) !== -1) })
 }));
 // Quinielas que no sortean en todos los turnos.
@@ -337,12 +433,11 @@ detalleIt = 'Para ' + diaTexto(fechaIt) + '\n' + (it.lineas || []).map((l) => '�
 const cerrado = js.find((j) => !abiertoEn(fechaIt, j.s));
 if (fechaIt < hoyKey) { error = 'Esta jugada era para el ' + fechaCorta(fechaIt) + ' y ya pasó. Quitala o editala.'; }
 else if (!haySorteos(fechaIt)) { error = 'El ' + fechaCorta(fechaIt) + ' no hay sorteos de Quiniela. Quitá esta jugada o editala.'; }
-else if (cerrado && !horarioDe(fechaIt)[cerrado.s]) { error = 'El ' + fechaCorta(fechaIt) + ' no se sortea la ' + cerrado.s + '. Quitá esta jugada o editala.'; }
 else if (cerrado) { error = 'El sorteo ' + cerrado.s + ' ya cerró. Quitá esta jugada o editala.'; }
 } else {
 detalleIt = typeof it.detalle === 'string' && it.detalle ? it.detalle : 'Números: ' + it.numeros;
-// Jugadas guardadas de un sorteo especial que ya no se ofrece.
-if (!otros.some((o) => o.id === it.juego)) { error = 'Este sorteo ya pasó. Quitá esta jugada.'; }
+// Un juego que ya no se ofrece (por ejemplo, un extraordinario que ya se sorteó) no se puede mandar.
+if (ORDEN_JUEGO.indexOf(it.juego) === -1) { error = 'Ese sorteo ya pasó. Quitá esta jugada.'; }
 }
 return {
 repetir: it.raw ? repetirEn(otros.find((o) => o.id === it.juego), it.raw.sel, true) : [],
@@ -391,10 +486,12 @@ const ext = this.extractos();
 const cab = (typeof this.cabezas === 'function' ? this.cabezas() : null) || {};
 const OTRAS_LOTERIAS = ['Ciudad', 'Santa Fe', 'Córdoba', 'Entre Ríos', 'Montevideo'];
 const anteriorKey = Object.keys(ext).filter((k) => k < hoyKey).sort().pop() || null;
+const SORTEOS_BASE = [{ nombre: 'Previa', largo: 'La Previa', hora: '10:15', min: 615 }, { nombre: 'Primera', largo: 'Primera', hora: '12:00', min: 720 }, { nombre: 'Matutina', largo: 'Matutina', hora: '15:00', min: 900 }, { nombre: 'Vespertina', largo: 'Vespertina', hora: '18:00', min: 1080 }, { nombre: 'Nocturna', largo: 'Nocturna', hora: '21:00', min: 1260 }];
 const resTab = st.resTab || (hoySortea || !anteriorKey ? 'hoy' : 'anterior');
 const verKey = resTab === 'anterior' && anteriorKey ? anteriorKey : hoyKey;
 const esHoy = verKey === hoyKey;
-const SORTEOS = sorteosNom.filter((n) => horarioDe(verKey)[n]).map((n) => ({ nombre: n === 'La Previa' ? 'Previa' : n, largo: n, hora: horaTxt(horarioDe(verKey)[n]), min: horarioDe(verKey)[n] }));
+const corto = DIAS_CORTOS[verKey] || { horas: {}, min: {} };
+const SORTEOS = SORTEOS_BASE.filter((so) => seSorteaEl(verKey, so.nombre)).map((so) => Object.assign({}, so, { min: corto.min[so.nombre] || so.min, hora: corto.horas[so.nombre] || (so.hora + ' hs') }));
 const datosDia = ext[verKey] || {};
 const estado = (so) => {
 const d = datosDia[so.nombre];
@@ -424,18 +521,18 @@ cabeza: nums[0] || '',
 resto: nums.slice(1).map((n, i) => ({ pos: i + 2, num: n })),
 esVivo: vivo,
 esGris: !nums.length && !vivo,
-aviso: e === 'futuro' ? ('Sortea a las ' + so.hora + ' hs.') : (e === 'camino' ? 'Ya se sorteó. Los números aparecen apenas los publique la Lotería.' : 'Sin datos de este sorteo.'),
+aviso: e === 'futuro' ? (/^\d/.test(so.hora) ? 'Sortea a las ' + so.hora + '.' : 'Hoy tiene horario especial por fin de año.') : (e === 'camino' ? 'Ya se sorteó. Los números aparecen apenas los publique la Lotería.' : 'Sin datos de este sorteo.'),
 fondo: nums.length || vivo ? '#FFFFFF' : 'transparent',
 trazo: nums.length || vivo ? 'solid' : 'dashed',
-borde: vivo ? '#9B1C1C' : (nums.length ? '#1F5135' : '#9AA59E')
+borde: vivo ? '#9B1C1C' : (nums.length ? '#1F5135' : '#7F8B84')
 };
 });
 const resSinSorteo = esHoy && !hoySortea;
 const resHayOtras = resCartas.some((c) => c.tieneOtras);
-const claveFiestas = [hoyKey, proxKey].find((k) => esFiestas(k) && haySorteos(k));
-const avisoFiestas = claveFiestas ? ('El ' + fechaCorta(claveFiestas) + ' hay horario especial: ' + sorteosNom.filter((n) => HORARIO_FIESTAS[n]).map((n) => n + ' ' + horaTxt(HORARIO_FIESTAS[n])).join(' · ') + ' hs. No hay Matutina ni Vespertina.') : '';
 return {
-fiesta: Date.now() < FIESTA_HASTA,
+...valoresFiesta(),
+anio: partes.year,
+serif: "'Libre Caslon Text', Georgia, serif",
 avisoComprobante: AVISO_COMPROBANTE,
 primary: this.props.primary ?? '#1F5135',
 palpito: palpito,
@@ -452,9 +549,6 @@ formasAccion: formasAbierta ? 'Cerrar' : 'Ver',
 formasRot: formasAbierta ? 'rotate(180deg)' : 'rotate(0deg)',
 toggleFormas: () => this.setState({ formas: !formasAbierta }),
 juegos: juegos,
-tablaSorteos: sorteosNom.map((n) => ({ nombre: n, hora: horaTxt(HORARIO[n]) })),
-hayAvisoFiestas: !!avisoFiestas,
-avisoFiestas: avisoFiestas,
 resDias: resDias,
 resFecha: fechaLarga(verKey),
 resHayVivo: esHoy && hoySortea && SORTEOS.some((so) => estado(so) === 'vivo'),
@@ -471,7 +565,7 @@ puedeAgregar: lineasSt.length < 8,
 agregarLinea: () => this.setState({ lineas: lineasSt.concat([nuevaLinea()]) }),
 sorteosChips: sorteosChips,
 diasChips: diasChips,
-sorteosAyuda: (esFiestas(diaKey) ? avisoFiestas + ' ' : '') + (diaQ === 'prox' ? ('Tu jugada queda para ' + diaTexto(proxKey) + '. La podés mandar ahora o dejarla en el carrito y mandarla antes del cierre.') : 'Por la web, cada sorteo cierra media hora antes. Los que ya cerraron no se pueden elegir.'),
+sorteosAyuda: DIAS_CORTOS[diaKey] ? 'Por las fiestas ese día sortean solo La Previa, Primera y Nocturna, y la Nocturna se adelanta a la tarde. Por eso cerramos antes.' : diaQ === 'prox' ? ('Tu jugada queda para ' + diaTexto(proxKey) + '. La podés mandar ahora o dejarla en el carrito y mandarla antes del cierre.') : 'Por la web, cada sorteo cierra media hora antes. Los que ya cerraron no se pueden elegir.',
 quinielasChips: quinielasChips,
 otrosChips: otrosChips,
 otroConsigna: otro.elige ? ('Elegí hasta ' + otro.elige + ' números del ' + dos(otro.min) + ' al ' + dos(otro.max) + ' o jugá al azar') : ('Elegí ' + otro.cant + ' números del ' + dos(otro.min) + ' al ' + dos(otro.max)),
@@ -554,12 +648,12 @@ chispas: [0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a, i) => ({ rot: a 
 }
 
 /* Resultados de la Quiniela: los actualiza solo el robot en data/extractos.json */
-var EXTRACTOS_INICIALES = {"2026-12-22":{"Previa":["7728","7636","2661","8763","8611","3879","4003","3841","5909","8887","6774","9021","7863","6845","6600","4056","6721","6999","7808","5084"],"Primera":["5710","9332","4923","9198","6643","0317","6494","1812","9498","4938","1400","2704","4878","2391","1804","5816","1935","0342","5277","9948"],"Matutina":["1584","1240","0780","8897","1400","5986","0000","1339","4926","4190","4319","6909","9409","5129","1615","9821","5803","4761","4660","0605"],"Vespertina":["2936","2445","4294","5600","8481","7222","2397","4127","3020","4060","2687","9143","9006","8561","5861","8359","4536","9904","9351","5621"]},"2026-12-23":{"Previa":["5347","6667","9155","6694","5077","6525","3520","7927","8489","5078","2144","2807","3136","5308","1271","2862","4733","0286","1151","7278"],"Primera":["7765","2324","2417","5049","8542","2677","4842","0373","0051","3405","1415","8876","6945","1718","1051","2130","8951","3754","6447","9007"],"Matutina":["5748","2001","1407","7041","8033","0930","8458","6366","6738","1693","2950","2810","8461","5770","3111","8348","4312","8951","2760","8921"],"Vespertina":["7340","8711","7649","9414","3661","8671","5446","6420","8387","8923","1459","4743","8420","3721","5079","8701","5348","5846","7574","3047"]},"2026-12-24":{"Previa":["3050","1742","9074","8302","0136","9936","3907","3437","1015","4022","2453","3033","8128","4344","7555","3494","7450","0811","2711","8231"],"Primera":["0996","9294","0012","1854","0198","7557","1005","7034","1848","5976","6429","0431","8209","9450","5133","9582","0041","7992","0212","3254"],"Nocturna":["5650","3152","8486","6766","1197","6782","7759","1416","7258","0924","5283","8545","2300","0727","3463","2304","7389","6088","8205","0923"]},"2026-12-26":{"Previa":["4149","0284","3712","7678","3885","4823","9990","1271","6081","6263","4618","7779","4860","9231","3838","4751","6072","8736","1685","8083"],"Primera":["9001","4422","8020","2086","1012","1662","1518","8345","9344","8370","4112","0026","1251","6168","5324","4911","5799","1605","1430","8714"],"Matutina":["0050","8012","6216","7083","1201","3350","4901","3738","2139","1695","7049","2320","6974","6511","8358","4828","0142","6742","9442","3605"],"Vespertina":["1321","3518","1114","5740","6524","6641","9969","1357","9166","4109","1866","9076","6542","3080","2981","6508","0800","5709","9474","5357"],"Nocturna":["4893","0854","6262","6494","2607","0048","8535","8591","2650","9078","5529","4053","1241","2873","5149","2162","3723","8060","2960","0687"]},"2026-12-28":{"Previa":["6970","4390","8870","7289","3819","3619","0715","5886","5047","6432","7988","7632","1436","2878","4152","7342","5533","6066","2740","5608"],"Primera":["7293","1701","3682","1769","5702","2408","1732","8966","9485","4564","5325","4823","2976","5975","7977","0266","4214","3704","5747","3117"],"Matutina":["6104","4078","8448","0217","0614","5861","8206","0530","1691","3543","0352","1017","2108","5571","4446","6487","3404","2616","5268","7642"],"Vespertina":["4238","1720","5636","9336","3964","8195","7228","9928","0037","9755","3186","7050","6319","9732","3979","8914","2107","8397","0964","3528"]},"2026-12-29":{"Previa":["5880","1057","3103","7797","8518","1605","3803","6422","9563","7453","1185","3637","2849","4903","3948","3153","8326","5514","2509","0303"],"Primera":["2756","8382","2212","7262","1811","3304","1304","5174","2407","5247","4945","4858","3427","1213","0205","3489","5645","6468","8971","6649"],"Matutina":["5632","8716","5427","3215","3900","7641","8932","2542","3687","3184","0558","0745","1235","7842","6453","8854","5212","8734","7835","2072"],"Vespertina":["5791","7556","6302","3188","5967","9394","9743","2935","4264","8815","2716","6975","8569","6879","0503","2466","1965","2813","9849","7894"],"Nocturna":["6715","7849","7773","8103","2496","8955","9117","2719","0022","2401","8048","9377","4139","2949","6513","5658","8369","7190","5549","2950"]},"2026-12-30":{"Previa":["6458","6296","9268","2312","6589","1653","7553","6306","3672","7253","2498","7191","4666","8323","3356","4552","0354","0245","8030","5235"],"Primera":["8770","1934","3870","0577","3526","6734","8365","6240","8750","7418","8141","0271","5748","3512","6479","6030","6794","8225","3714","0795"],"Matutina":["9003","0237","5590","4241","4308","4308","2703","2902","7113","7588","2346","2962","7566","2518","9101","4917","3295","5124","8129","1578"],"Vespertina":["2192","0099","3524","3742","8754","0524","1064","0116","2343","4539","6396","8720","0482","5881","1726","4146","4582","3278","7417","8273"]}};
+var EXTRACTOS_INICIALES = {"2026-12-22":{"Previa":["7728","7636","2661","8763","8611","3879","4003","3841","5909","8887","6774","9021","7863","6845","6600","4056","6721","6999","7808","5084"],"Primera":["5710","9332","4923","9198","6643","0317","6494","1812","9498","4938","1400","2704","4878","2391","1804","5816","1935","0342","5277","9948"],"Matutina":["1584","1240","0780","8897","1400","5986","0000","1339","4926","4190","4319","6909","9409","5129","1615","9821","5803","4761","4660","0605"],"Vespertina":["2936","2445","4294","5600","8481","7222","2397","4127","3020","4060","2687","9143","9006","8561","5861","8359","4536","9904","9351","5621"]},"2026-12-23":{"Previa":["5347","6667","9155","6694","5077","6525","3520","7927","8489","5078","2144","2807","3136","5308","1271","2862","4733","0286","1151","7278"],"Primera":["7765","2324","2417","5049","8542","2677","4842","0373","0051","3405","1415","8876","6945","1718","1051","2130","8951","3754","6447","9007"],"Matutina":["5748","2001","1407","7041","8033","0930","8458","6366","6738","1693","2950","2810","8461","5770","3111","8348","4312","8951","2760","8921"],"Vespertina":["7340","8711","7649","9414","3661","8671","5446","6420","8387","8923","1459","4743","8420","3721","5079","8701","5348","5846","7574","3047"],"Nocturna":["5552","9570","7999","2414","9520","1171","1601","7763","3507","1959","5848","8600","4317","3474","7749","2140","5509","3205","4706","6064"]},"2026-12-24":{"Previa":["3050","1742","9074","8302","0136","9936","3907","3437","1015","4022","2453","3033","8128","4344","7555","3494","7450","0811","2711","8231"],"Primera":["0996","9294","0012","1854","0198","7557","1005","7034","1848","5976","6429","0431","8209","9450","5133","9582","0041","7992","0212","3254"],"Nocturna":["5650","3152","8486","6766","1197","6782","7759","1416","7258","0924","5283","8545","2300","0727","3463","2304","7389","6088","8205","0923"]},"2026-12-26":{"Previa":["4149","0284","3712","7678","3885","4823","9990","1271","6081","6263","4618","7779","4860","9231","3838","4751","6072","8736","1685","8083"],"Primera":["9001","4422","8020","2086","1012","1662","1518","8345","9344","8370","4112","0026","1251","6168","5324","4911","5799","1605","1430","8714"],"Matutina":["0050","8012","6216","7083","1201","3350","4901","3738","2139","1695","7049","2320","6974","6511","8358","4828","0142","6742","9442","3605"],"Vespertina":["1321","3518","1114","5740","6524","6641","9969","1357","9166","4109","1866","9076","6542","3080","2981","6508","0800","5709","9474","5357"],"Nocturna":["4893","0854","6262","6494","2607","0048","8535","8591","2650","9078","5529","4053","1241","2873","5149","2162","3723","8060","2960","0687"]},"2026-12-28":{"Previa":["6970","4390","8870","7289","3819","3619","0715","5886","5047","6432","7988","7632","1436","2878","4152","7342","5533","6066","2740","5608"],"Primera":["7293","1701","3682","1769","5702","2408","1732","8966","9485","4564","5325","4823","2976","5975","7977","0266","4214","3704","5747","3117"],"Matutina":["6104","4078","8448","0217","0614","5861","8206","0530","1691","3543","0352","1017","2108","5571","4446","6487","3404","2616","5268","7642"],"Vespertina":["4238","1720","5636","9336","3964","8195","7228","9928","0037","9755","3186","7050","6319","9732","3979","8914","2107","8397","0964","3528"],"Nocturna":["8795","5919","7453","7138","6966","3445","1538","7356","5822","1914","3466","0015","5962","8227","3268","4118","9359","6517","6855","6004"]},"2026-12-29":{"Previa":["5880","1057","3103","7797","8518","1605","3803","6422","9563","7453","1185","3637","2849","4903","3948","3153","8326","5514","2509","0303"],"Primera":["2756","8382","2212","7262","1811","3304","1304","5174","2407","5247","4945","4858","3427","1213","0205","3489","5645","6468","8971","6649"],"Matutina":["5632","8716","5427","3215","3900","7641","8932","2542","3687","3184","0558","0745","1235","7842","6453","8854","5212","8734","7835","2072"],"Vespertina":["5791","7556","6302","3188","5967","9394","9743","2935","4264","8815","2716","6975","8569","6879","0503","2466","1965","2813","9849","7894"],"Nocturna":["6715","7849","7773","8103","2496","8955","9117","2719","0022","2401","8048","9377","4139","2949","6513","5658","8369","7190","5549","2950"]},"2026-12-30":{"Previa":["6458","6296","9268","2312","6589","1653","7553","6306","3672","7253","2498","7191","4666","8323","3356","4552","0354","0245","8030","5235"],"Primera":["8770","1934","3870","0577","3526","6734","8365","6240","8750","7418","8141","0271","5748","3512","6479","6030","6794","8225","3714","0795"],"Matutina":["9003","0237","5590","4241","4308","4308","2703","2902","7113","7588","2346","2962","7566","2518","9101","4917","3295","5124","8129","1578"],"Vespertina":["2192","0099","3524","3742","8754","0524","1064","0116","2343","4539","6396","8720","0482","5881","1726","4146","4582","3278","7417","8273"],"Nocturna":["9283","6456","7640","1515","9463","3462","6697","9586","9868","8730","6706","4500","2867","1413","3866","9398","7421","4393","1843","0713"]}};
 Component.prototype.extractos = function () {
   return (this.state && this.state._ext) || EXTRACTOS_INICIALES;
 };
 /* Cabezas de las otras loterías (información): las actualiza el robot en data/cabezas.json */
-var CABEZAS_INICIALES = {"2026-12-19":{"Ciudad":{"Previa":"5014","Primera":"9267","Matutina":"3348","Vespertina":"9937","Nocturna":"2265"},"Santa Fe":{"Previa":"4328","Primera":"6337","Matutina":"1838","Vespertina":"6764","Nocturna":"0599"},"Córdoba":{"Previa":"3414","Primera":"1800","Matutina":"7238","Vespertina":"8940","Nocturna":"6519"},"Entre Ríos":{"Previa":"4635","Primera":"8621","Matutina":"4253","Vespertina":"1921","Nocturna":"4456"},"Montevideo":{"Nocturna":"2856"}},"2026-12-21":{"Ciudad":{"Previa":"3630","Primera":"0475","Matutina":"0297","Vespertina":"6064","Nocturna":"2575"},"Santa Fe":{"Previa":"6585","Primera":"0531","Matutina":"9519","Vespertina":"1957","Nocturna":"6010"},"Córdoba":{"Previa":"5778","Primera":"9745","Matutina":"8981","Vespertina":"1315","Nocturna":"1864"},"Entre Ríos":{"Previa":"9335","Primera":"7429","Matutina":"2019","Vespertina":"1820","Nocturna":"1686"},"Montevideo":{"Matutina":"0371","Nocturna":"2409"}},"2026-12-22":{"Ciudad":{"Previa":"2724","Primera":"4470","Matutina":"8072","Vespertina":"2675","Nocturna":"6593"},"Santa Fe":{"Previa":"6701","Primera":"7620","Matutina":"4010","Vespertina":"3752","Nocturna":"0831"},"Córdoba":{"Previa":"2258","Primera":"5052","Matutina":"8582","Vespertina":"2810","Nocturna":"8498"},"Entre Ríos":{"Previa":"8617","Primera":"7629","Matutina":"5442","Vespertina":"5912","Nocturna":"7519"},"Montevideo":{"Matutina":"8261","Nocturna":"6212"}},"2026-12-23":{"Ciudad":{"Previa":"0406","Primera":"6807","Matutina":"2220","Vespertina":"4195","Nocturna":"9924"},"Santa Fe":{"Previa":"1209","Primera":"2895","Matutina":"2770","Vespertina":"7761","Nocturna":"9402"},"Córdoba":{"Previa":"4124","Primera":"8569","Matutina":"3380","Vespertina":"6150","Nocturna":"3767"},"Entre Ríos":{"Previa":"5509","Primera":"0945","Matutina":"6883","Vespertina":"5254","Nocturna":"4706"},"Montevideo":{"Matutina":"2496","Nocturna":"9686"}},"2026-12-24":{"Ciudad":{"Previa":"5707","Primera":"1744","Nocturna":"9831"},"Santa Fe":{"Previa":"9499","Primera":"1108","Nocturna":"4103"},"Córdoba":{"Previa":"2378","Primera":"2353","Nocturna":"4412"},"Entre Ríos":{"Previa":"8344","Primera":"2784","Nocturna":"2434"},"Montevideo":{"Nocturna":"9849"}},"2026-12-26":{"Ciudad":{"Previa":"8128","Primera":"1854","Matutina":"4828","Vespertina":"3233","Nocturna":"7495"},"Santa Fe":{"Previa":"9426","Primera":"7338","Matutina":"8468","Vespertina":"8153","Nocturna":"3483"},"Córdoba":{"Previa":"5809","Primera":"6367","Matutina":"1488","Vespertina":"7926","Nocturna":"3293"},"Entre Ríos":{"Previa":"0528","Primera":"8484","Matutina":"5835","Vespertina":"6544","Nocturna":"5105"},"Montevideo":{"Nocturna":"4766"}},"2026-12-28":{"Ciudad":{"Previa":"4151","Primera":"9229","Matutina":"4783","Vespertina":"7034"},"Santa Fe":{"Previa":"5981","Primera":"4794","Matutina":"6987","Vespertina":"1624"},"Córdoba":{"Previa":"5080","Primera":"2234","Matutina":"0093","Vespertina":"0186"},"Entre Ríos":{"Previa":"4929","Primera":"2892","Matutina":"8238","Vespertina":"0423"},"Montevideo":{"Matutina":"4475"}}};
+var CABEZAS_INICIALES = {"2026-12-22":{"Ciudad":{"Previa":"2724","Primera":"4470","Matutina":"8072","Vespertina":"2675","Nocturna":"6593"},"Santa Fe":{"Previa":"6701","Primera":"7620","Matutina":"4010","Vespertina":"3752","Nocturna":"0831"},"Córdoba":{"Previa":"2258","Primera":"5052","Matutina":"8582","Vespertina":"2810","Nocturna":"8498"},"Entre Ríos":{"Previa":"8617","Primera":"7629","Matutina":"5442","Vespertina":"5912","Nocturna":"7519"},"Montevideo":{"Matutina":"8261","Nocturna":"6212"}},"2026-12-23":{"Ciudad":{"Previa":"0406","Primera":"6807","Matutina":"2220","Vespertina":"4195","Nocturna":"9924"},"Santa Fe":{"Previa":"1209","Primera":"2895","Matutina":"2770","Vespertina":"7761","Nocturna":"9402"},"Córdoba":{"Previa":"4124","Primera":"8569","Matutina":"3380","Vespertina":"6150","Nocturna":"7674"},"Entre Ríos":{"Previa":"5509","Primera":"0945","Matutina":"6883","Vespertina":"5254","Nocturna":"4706"},"Montevideo":{"Matutina":"2496","Nocturna":"9686"}},"2026-12-24":{"Ciudad":{"Previa":"5707","Primera":"1744","Nocturna":"9831"},"Santa Fe":{"Previa":"9499","Primera":"1108","Nocturna":"4103"},"Córdoba":{"Previa":"2378","Primera":"2353","Nocturna":"4412"},"Entre Ríos":{"Previa":"8344","Primera":"2784","Nocturna":"2434"},"Montevideo":{"Nocturna":"9849"}},"2026-12-26":{"Ciudad":{"Previa":"8128","Primera":"1854","Matutina":"4828","Vespertina":"3233","Nocturna":"4959"},"Santa Fe":{"Previa":"9426","Primera":"7338","Matutina":"8468","Vespertina":"8153","Nocturna":"4838"},"Córdoba":{"Previa":"5809","Primera":"6367","Matutina":"1488","Vespertina":"7926","Nocturna":"3293"},"Entre Ríos":{"Previa":"0528","Primera":"8484","Matutina":"5835","Vespertina":"6544","Nocturna":"5105"},"Montevideo":{"Nocturna":"4766"}},"2026-12-28":{"Ciudad":{"Previa":"4151","Primera":"9229","Matutina":"4783","Vespertina":"7034","Nocturna":"0883"},"Santa Fe":{"Previa":"5981","Primera":"4794","Matutina":"6987","Vespertina":"1624","Nocturna":"6880"},"Córdoba":{"Previa":"5080","Primera":"2234","Matutina":"0093","Vespertina":"0186","Nocturna":"7362"},"Entre Ríos":{"Previa":"4929","Primera":"2892","Matutina":"8238","Vespertina":"0423","Nocturna":"9753"},"Montevideo":{"Matutina":"4475","Nocturna":"0488"}},"2026-12-29":{"Ciudad":{"Previa":"1670","Primera":"8298","Matutina":"3572","Vespertina":"7670","Nocturna":"6527"},"Santa Fe":{"Previa":"6301","Primera":"7510","Matutina":"6887","Vespertina":"4309","Nocturna":"6234"},"Córdoba":{"Previa":"4397","Primera":"3170","Matutina":"7456","Vespertina":"9459","Nocturna":"8771"},"Entre Ríos":{"Previa":"1261","Primera":"7379","Matutina":"0118","Vespertina":"2492","Nocturna":"7563"},"Montevideo":{"Matutina":"3496","Nocturna":"6002"}},"2026-12-30":{"Ciudad":{"Previa":"5076","Primera":"3875","Matutina":"3396","Vespertina":"4820","Nocturna":"3825"},"Santa Fe":{"Previa":"2371","Primera":"9601","Matutina":"9388","Vespertina":"0267","Nocturna":"0773"},"Córdoba":{"Previa":"9810","Primera":"3357","Matutina":"9808","Vespertina":"1495","Nocturna":"3559"},"Entre Ríos":{"Previa":"8754","Primera":"7441","Matutina":"4352","Vespertina":"3359","Nocturna":"5088"},"Montevideo":{"Matutina":"3687","Nocturna":"3597"}}};
 Component.prototype.cabezas = function () {
   return (this.state && this.state._cab) || CABEZAS_INICIALES;
 };

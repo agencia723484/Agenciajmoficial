@@ -8,9 +8,9 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Libre+Caslon+Text:wght@400;700&amp;family=Rye&amp;display=swap">
 <style>
-body{margin:0;background:#FAF8F2}
+body{margin:0;background:#FBF9F4}
 a{color:#1F5135}a:hover{color:#123222}
 @keyframes pal-latido{0%,100%{transform:scale(1);box-shadow:0 0 0 10px rgba(227,179,65,.25),0 0 0 22px rgba(227,179,65,.12)}50%{transform:scale(1.04);box-shadow:0 0 0 16px rgba(227,179,65,.32),0 0 0 34px rgba(227,179,65,.14),0 0 60px rgba(227,179,65,.45)}}
 @keyframes pal-giro{to{transform:rotate(360deg)}}
@@ -34,89 +34,158 @@ a{color:#1F5135}a:hover{color:#123222}
 .barra-carrito{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:8px 10px 8px 14px;box-sizing:border-box;border-radius:16px;background:#17211B;color:#FFFFFF;border:2px solid #F2C14E;box-shadow:0 10px 24px rgba(0,0,0,.35);text-decoration:none}
 .barra-espacio{display:block;height:84px}
 }
-/* Títulos: serif clásica */
-.serif{font-family:'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums}
+h1,h2{font-family:'Libre Caslon Text',Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+a:focus-visible,button:focus-visible{outline:3px solid #E3B341;outline-offset:3px}
 /* Portada */
-.portada{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#24603F 0%,#173F2A 48%,#0D2619 100%);color:#FFFFFF}
-.fuegos{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.portada-texto{position:relative;max-width:1100px;margin:0 auto;padding:clamp(34px,5vw,60px) 20px clamp(34px,4.5vw,52px);display:flex;flex-direction:column;align-items:center;text-align:center}
-.filete{display:flex;align-items:center;gap:12px;width:min(300px,70%)}
-.filete::before,.filete::after{content:"";flex:1 1 auto;height:1px;background:#C9A24A}
-.filete i{width:7px;height:7px;background:#E3B341;transform:rotate(45deg)}
-.saludo{margin:clamp(20px,3vw,30px) 0 0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-variant-numeric:lining-nums;font-size:clamp(54px,13vw,124px);line-height:1.08;white-space:nowrap;color:#F2C14E;text-shadow:0 2px 18px rgba(8,26,17,.75)}
-/* Botón principal: brillo que pasa cada tanto y un halo suave */
-.btn-jugada{position:relative;overflow:hidden;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:14px;width:min(100%,460px);min-height:84px;padding:14px 30px;border-radius:14px;background:linear-gradient(180deg,#FFE08A 0%,#F2C14E 45%,#DDA52F 100%);color:#17211B;border:1px solid #FFF0BF;font-size:clamp(25px,6.6vw,32px);line-height:1.1;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35);animation:btn-halo 3.2s ease-in-out infinite;transition:transform .15s}
-.btn-jugada:hover{color:#17211B;transform:translateY(-2px)}
-.btn-jugada:active{transform:translateY(1px)}
-.btn-jugada:focus-visible{outline:4px solid #FFFFFF;outline-offset:4px}
-.btn-jugada::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:translateX(-160%) skewX(-18deg);animation:btn-destello 4.2s ease-in-out infinite;pointer-events:none}
-@keyframes btn-destello{0%,35%{transform:translateX(-160%) skewX(-18deg)}75%,100%{transform:translateX(420%) skewX(-18deg)}}
-@keyframes btn-halo{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 0 rgba(242,193,78,.0)}50%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 34px 6px rgba(242,193,78,.5)}}
-.dato{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 6px;color:#FFFFFF;font-size:16px;font-weight:600;text-decoration:none;text-shadow:0 1px 6px rgba(8,26,17,.8)}
-a.dato:hover{color:#F2C14E}
-.sello{width:220px;height:220px;box-sizing:border-box;border-radius:50%;border:1px solid #C9A24A;outline:4px double #C9A24A;outline-offset:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1F5135}
-@media (prefers-reduced-motion: reduce){.btn-jugada,.btn-jugada::after{animation:none}.btn-jugada{transition:none}}
+.portada{position:relative;overflow:hidden}
+.fuegos{position:absolute;left:0;top:0;width:100%;height:240px;pointer-events:none}
+@media (min-width:1330px){.portada>.fuegos{height:100%}}
+.fiesta{position:relative;box-sizing:border-box;min-height:176px;padding:26px 20px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.fiesta p{margin:0}
+.fiesta-titulo{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:clamp(46px,8vw,84px);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:#F6D47C;text-shadow:0 2px 18px rgba(10,30,20,.75)}
+.fiesta-bajada{font-size:clamp(16px,2vw,20px);font-weight:600;color:#FFF6DC;text-shadow:0 1px 8px rgba(10,30,20,.9)}
+.cierre-fiesta{position:relative;overflow:hidden;background:#10291C}
+.cierre-fiesta .fiesta-titulo{font-size:clamp(38px,6vw,60px)}
+.cartel{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:clamp(18px,2vw,24px) 16px;background:#FBF3DC;color:#1F5135;border-radius:6px;text-align:center;box-shadow:inset 0 0 0 5px #FBF3DC,inset 0 0 0 6px #B8862A}
+.cartel-chico{font-size:clamp(12px,1.5vw,16px);font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.cartel-pie{font-size:clamp(11px,1.3vw,14px);letter-spacing:.14em}
+.cartel-nombre{font-family:'Rye',Georgia,serif;font-size:clamp(34px,6.4vw,72px);line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.cartel-filete{width:min(220px,50%);height:1px;background:#B8862A}
+.contacto{max-width:1100px;margin:0 auto;padding:0 20px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
+.contacto>*{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#FFFFFF;font-size:16px;font-weight:600;text-decoration:none}
+.contacto>a:hover{color:#F6D47C}
+.hero{max-width:1100px;margin:0 auto;padding:22px 20px 52px;display:flex;align-items:center;gap:40px}
+.hero-texto{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.hero h1{margin:0;font-size:clamp(34px,5.6vw,58px);line-height:1.1;font-weight:700}
+.hero-parrafo{margin:0;font-size:19px;max-width:560px}
+.medalla{flex:0 0 260px}
+/* Botón principal */
+.cta{position:relative;align-self:flex-start;box-sizing:border-box;display:inline-flex;align-items:center;gap:18px;min-height:96px;margin:6px 0;padding:16px 44px 16px 34px;border-radius:12px;background:linear-gradient(100deg,#EDBD4A,#FFE08A 50%,#EDBD4A);color:#17211B;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .2s}
+.cta:hover{color:#17211B;transform:translateY(-2px)}
+.cta:active{transform:translateY(1px)}
+.cta::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 3px rgba(255,224,138,.55),0 0 38px 8px rgba(255,214,110,.5);animation:cta-halo 3.2s ease-in-out infinite}
+.cta-brillo{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.cta-brillo::before{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));transform:translateX(-130%);animation:cta-pasada 4.2s ease-in-out infinite}
+.cta-estrella{position:absolute;color:#FFFFFF;animation:cta-estrella 2.8s ease-in-out infinite}
+.cta-icono,.cta-texto{position:relative;flex:0 0 auto}
+.cta-texto{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cta-titulo{font-family:'Libre Caslon Text',Georgia,serif;font-size:32px;font-weight:700;line-height:1.1}
+.cta-sub{font-size:16px;font-weight:600;line-height:1.3}
+@keyframes cta-halo{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes cta-pasada{0%,45%{transform:translateX(-130%)}85%,100%{transform:translateX(330%)}}
+@keyframes cta-estrella{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@media (max-width:700px){
+.fiesta{min-height:132px;padding:18px 16px 16px}
+.fiesta-bajada{font-size:15px}
+.cartel-pie{letter-spacing:.06em}
+.contacto{gap:0 14px;padding:0 12px}
+.contacto>*{font-size:14.5px;gap:6px;min-height:44px}
+.contacto>span{order:1}
+.hero{flex-direction:column;align-items:stretch;padding:14px 20px 40px;gap:28px}
+.hero h1{font-size:clamp(27px,8.6vw,40px)}
+.medalla{flex:none;display:flex;justify-content:center}
+.cta{align-self:stretch;gap:14px;padding:16px 18px;min-height:100px}
+.cta-titulo{font-size:28px}
+.hero-parrafo{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.cta,.cta-brillo::before,.cta-estrella{animation:none;transition:none}.cta::after{animation:none;opacity:.6}.cta-brillo::before{opacity:0}.cta-estrella{opacity:.9}}
 </style>
 </helmet>
-<div style="width: 100%; background: #FAF8F2; color: #17211B; font-family: 'Archivo', system-ui, sans-serif; font-size: 18px; line-height: 1.55">
+<div style="width: 100%; background: #FBF9F4; color: #17211B; font-family: 'Archivo', system-ui, sans-serif; font-size: 18px; line-height: 1.55">
 
-<header class="portada">
+<div class="portada" style="background: {{primary}}; color: #FFFFFF">
 <sc-if value="{{fiesta}}" hint-placeholder-val="{{ true }}">
-<canvas id="fuegos" class="fuegos" aria-hidden="true"></canvas>
+<canvas class="fuegos" aria-hidden="true"></canvas>
 </sc-if>
-<div class="portada-texto">
-<span style="font-size: clamp(14px, 1.8vw, 18px); font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #E3B341">Agencia Oficial</span>
-<h1 class="serif" style="margin: 6px 0 14px; font-size: clamp(38px, 8vw, 78px); line-height: 1.05; font-weight: 600; letter-spacing: 0.01em; color: #FFFFFF; text-shadow: 0 2px 14px rgba(8,26,17,0.7)">Juan Molina</h1>
-<div class="filete" aria-hidden="true"><i></i></div>
-<span style="padding-top: 14px; font-size: clamp(14px, 1.6vw, 16px); font-weight: 500; color: #E8EDE6">Lotería de la Provincia · Legajo N° 723484</span>
+<header style="position: relative">
 <sc-if value="{{fiesta}}" hint-placeholder-val="{{ true }}">
-<p class="saludo">¡Feliz 2027!</p>
-<p style="margin: 6px 0 0; max-width: 520px; font-size: clamp(18px, 2.4vw, 21px); font-weight: 500; text-shadow: 0 1px 8px rgba(8,26,17,0.9)">Gracias por acompañarnos un año más. ¡Que el nuevo venga con suerte!</p>
+<div class="fiesta">
+<p class="fiesta-titulo">¡Feliz 2027!</p>
+<p class="fiesta-bajada">Que sea un año con salud, trabajo y mucha suerte</p>
+</div>
 </sc-if>
-<a href="#jugada" class="btn-jugada" style="margin-top: clamp(24px, 3.4vw, 34px)">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
-Armá tu jugada
-</a>
-<div id="contacto" style="padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Juan+Molina+256+Bahia+Blanca" target="_blank" rel="noopener noreferrer" class="dato">
+<div style="max-width: 1100px; margin: 0 auto; padding: {{relleno}} 20px 16px">
+<div class="cartel">
+<span class="cartel-chico">Agencia Oficial</span>
+<span class="cartel-nombre">Juan Molina</span>
+<span class="cartel-filete" aria-hidden="true"></span>
+<span class="cartel-chico cartel-pie">Lotería de la Provincia · <span style="white-space: nowrap">Legajo N° 723484</span></span>
+</div>
+</div>
+<div id="contacto" class="contacto">
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Juan+Molina+256+Bahia+Blanca" target="_blank" rel="noopener noreferrer">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B341" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
 Juan Molina 256
 </a>
-<span class="dato">
+<span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B341" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 Lun a Vie 9 a 14 y 17 a 20 · Sáb 9 a 14
 </span>
-<a href="https://wa.me/5492914357210" target="_blank" rel="noopener noreferrer" class="dato">
+<a href="https://wa.me/5492914357210" target="_blank" rel="noopener noreferrer">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B341" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
 WhatsApp 291 435-7210
 </a>
 </div>
-</div>
 </header>
 
-<section style="background: #FFFFFF">
-<div style="max-width: 1100px; margin: 0 auto; padding: 60px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 44px">
-<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 16px; font-weight: 600; color: #7A5410">Desde 1972 en el barrio</span>
-<h2 class="serif" style="margin: 0; font-size: clamp(36px, 6vw, 58px); line-height: 1.08; font-weight: 700; color: {{primary}}">Más de 50 años juntos</h2>
-<p style="margin: 0; font-size: 20px; max-width: 600px; color: #3B4740">Somos Agencia Oficial Juan Molina, nos ubicamos en Juan Molina 256. Tres generaciones de vecinos jugando sus números con nosotros, con la misma atención de siempre.</p>
+<section style="position: relative">
+<div class="hero">
+<div class="hero-texto">
+<h1>Más de 50 años juntos</h1>
+<a href="#jugada" class="cta">
+<span class="cta-brillo" aria-hidden="true"></span>
+<svg class="cta-estrella" viewBox="0 0 24 24" aria-hidden="true" style="left: 12px; top: 9px; width: 13px; height: 13px"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"></path></svg>
+<svg class="cta-estrella" viewBox="0 0 24 24" aria-hidden="true" style="right: 14px; bottom: 9px; width: 16px; height: 16px; animation-delay: 1.4s"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="currentColor"></path></svg>
+<svg class="cta-icono" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+<span class="cta-texto"><span class="cta-titulo">Armá tu jugada</span><span class="cta-sub">Elegí tus números y mandala por WhatsApp</span></span>
+</a>
+<p class="hero-parrafo">Somos Agencia Oficial Juan Molina, nos ubicamos en Juan Molina 256. Tres generaciones de vecinos jugando sus números con nosotros, con la misma atención de siempre.</p>
 </div>
-<div style="flex: 1 1 260px; display: flex; justify-content: center; padding: 12px 0">
-<div class="sello" aria-hidden="true">
-<span style="font-size: 16px; font-weight: 500">Más de</span>
-<span class="serif" style="font-size: 92px; font-weight: 700; line-height: 0.95">50</span>
-<span style="font-size: 16px; font-weight: 500">años juntos</span>
-<span style="font-size: 14px; font-weight: 600; padding-top: 8px; color: #7A5410">Desde 1972</span>
+<div class="medalla">
+<div style="position: relative; width: 260px; height: 320px">
+<svg width="260" height="320" viewBox="0 0 260 320" aria-hidden="true" style="position: absolute; left: 0; top: 0; filter: drop-shadow(0 8px 14px rgba(0,0,0,0.35))">
+<defs>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFF1B0"></stop>
+<stop offset="0.28" stop-color="#E9C155"></stop>
+<stop offset="0.55" stop-color="#B8862A"></stop>
+<stop offset="0.8" stop-color="#F2D27A"></stop>
+<stop offset="1" stop-color="#9A6A14"></stop>
+</linearGradient>
+<linearGradient id="oroInterior" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F6DA86"></stop>
+<stop offset="0.5" stop-color="#D9AE45"></stop>
+<stop offset="1" stop-color="#F3D47C"></stop>
+</linearGradient>
+<linearGradient id="cinta" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2F7A50"></stop>
+<stop offset="1" stop-color="#123222"></stop>
+</linearGradient>
+</defs>
+<polygon points="78,200 120,232 98,318 80,296 54,306" fill="url(#cinta)"></polygon>
+<polygon points="182,200 140,232 162,318 180,296 206,306" fill="url(#cinta)"></polygon>
+<polygon fill="url(#oro)" points="130.0,2.0 140.2,13.4 152.2,3.9 160.3,17.0 173.8,9.7 179.4,24.0 194.0,19.1 197.1,34.2 212.3,31.9 212.7,47.3 228.1,47.7 225.8,62.9 240.9,66.0 236.0,80.6 250.3,86.2 243.0,99.7 256.1,107.8 246.6,119.8 258.0,130.0 246.6,140.2 256.1,152.2 243.0,160.3 250.3,173.8 236.0,179.4 240.9,194.0 225.8,197.1 228.1,212.3 212.7,212.7 212.3,228.1 197.1,225.8 194.0,240.9 179.4,236.0 173.8,250.3 160.3,243.0 152.2,256.1 140.2,246.6 130.0,258.0 119.8,246.6 107.8,256.1 99.7,243.0 86.2,250.3 80.6,236.0 66.0,240.9 62.9,225.8 47.7,228.1 47.3,212.7 31.9,212.3 34.2,197.1 19.1,194.0 24.0,179.4 9.7,173.8 17.0,160.3 3.9,152.2 13.4,140.2 2.0,130.0 13.4,119.8 3.9,107.8 17.0,99.7 9.7,86.2 24.0,80.6 19.1,66.0 34.2,62.9 31.9,47.7 47.3,47.3 47.7,31.9 62.9,34.2 66.0,19.1 80.6,24.0 86.2,9.7 99.7,17.0 107.8,3.9 119.8,13.4"></polygon>
+<circle cx="130" cy="130" r="104" fill="url(#oroInterior)" stroke="#8A5E10" stroke-width="2"></circle>
+<circle cx="130" cy="130" r="95" fill="none" stroke="#8A5E10" stroke-width="1.5" stroke-dasharray="2 4"></circle>
+<path d="M44 96 A92 92 0 0 1 216 96" fill="none" stroke="#FFF6CC" stroke-width="3" stroke-linecap="round" opacity="0.6"></path>
+</svg>
+<div style="position: absolute; left: 0; top: 0; width: 260px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #4A2F06">
+<span style="font-size: 14px; font-weight: 800; letter-spacing: 0.16em">MÁS DE</span>
+<span style="font-size: 88px; font-weight: 800; line-height: 0.95; text-shadow: 0 1px 0 #FFF3C4, 0 -1px 0 #8A5E10">50</span>
+<span style="font-size: 14px; font-weight: 800; letter-spacing: 0.16em">AÑOS JUNTOS</span>
+<span style="font-size: 13px; font-weight: 700; padding-top: 6px; letter-spacing: 0.08em">1972 · {{anio}}</span>
+</div>
 </div>
 </div>
 </div>
 </section>
+</div>
 
 <section id="historia">
 <div style="max-width: 1100px; margin: 0 auto; padding: 40px 20px; display: flex; flex-direction: column; gap: 28px">
-<button type="button" onClick="{{toggleHistoria}}" aria-expanded="{{historiaAbierta}}" style="width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-radius: 12px; border: 1px solid {{primary}}; background: #FFFFFF; color: {{primary}}; font-family: inherit; text-align: left; cursor: pointer">
+<button type="button" onClick="{{toggleHistoria}}" aria-expanded="{{historiaAbierta}}" style="width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-radius: 10px; border: 1px solid {{primary}}; background: #FFFFFF; color: {{primary}}; font-family: inherit; text-align: left; cursor: pointer">
 <span style="display: flex; flex-direction: column; gap: 2px">
-<span class="serif" style="font-size: clamp(24px, 4vw, 32px); font-weight: 700; line-height: 1.15">Nuestra historia</span>
+<span style="font-family: {{serif}}; font-size: clamp(22px, 3.4vw, 28px); font-weight: 700; line-height: 1.2">Nuestra historia</span>
 <span style="font-size: 16px; font-weight: 600; color: #4A5650">Más de 50 años en el barrio, desde 1972</span>
 </span>
 <span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800">
@@ -167,9 +236,9 @@ WhatsApp 291 435-7210
 </div>
 </sc-if>
 <div id="suenos" style="display: flex; flex-direction: column; gap: 14px; padding-top: 12px">
-<button type="button" onClick="{{toggleSuenos}}" aria-expanded="{{suenosAbierta}}" style="width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-radius: 12px; border: 1px solid {{primary}}; background: #FFFFFF; color: {{primary}}; font-family: inherit; text-align: left; cursor: pointer">
+<button type="button" onClick="{{toggleSuenos}}" aria-expanded="{{suenosAbierta}}" style="width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-radius: 10px; border: 1px solid {{primary}}; background: #FFFFFF; color: {{primary}}; font-family: inherit; text-align: left; cursor: pointer">
 <span style="display: flex; flex-direction: column; gap: 2px">
-<span class="serif" style="font-size: clamp(24px, 4vw, 32px); font-weight: 700; line-height: 1.15">Tabla de los sueños</span>
+<span style="font-family: {{serif}}; font-size: clamp(22px, 3.4vw, 28px); font-weight: 700; line-height: 1.2">Tabla de los sueños</span>
 <span style="font-size: 16px; font-weight: 600; color: #4A5650">¿Soñaste algo? Buscá qué número le corresponde, del 00 al 99.</span>
 </span>
 <span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800">
@@ -180,11 +249,11 @@ WhatsApp 291 435-7210
 <sc-if value="{{suenosAbierta}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 700; color: #4A5650">Buscá por número o por palabra
-<input type="search" placeholder="Ej: gato, 27" value="{{busqueda}}" onChange="{{buscar}}" style="width: 100%; max-width: 480px; min-height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; border: 2px solid #9AA59E; background: #FFFFFF; font-family: inherit; font-size: 19px; color: #17211B">
+<input type="search" placeholder="Ej: gato, 27" value="{{busqueda}}" onChange="{{buscar}}" style="width: 100%; max-width: 480px; min-height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 12px; border: 1px solid #7F8B84; background: #FFFFFF; font-family: inherit; font-size: 19px; color: #17211B">
 </label>
 <span aria-live="polite" style="font-size: 15px; font-weight: 700; color: #4A5650">{{resultadosTexto}}</span>
 <sc-if value="{{sinResultados}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 16px 18px; border-radius: 12px; background: #FFFFFF; border: 2px dashed #9AA59E; font-size: 17px; font-weight: 700; color: #4A5650">No encontramos ese sueño. Probá con otra palabra.</div>
+<div style="padding: 16px 18px; border-radius: 12px; background: #FFFFFF; border: 1px dashed #7F8B84; font-size: 17px; font-weight: 700; color: #4A5650">No encontramos ese sueño. Probá con otra palabra.</div>
 </sc-if>
 <div style="border: 1px solid {{primary}}; border-radius: 10px; overflow: hidden; background: {{primary}}">
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 1px">
@@ -206,18 +275,18 @@ WhatsApp 291 435-7210
 <section id="juegos">
 <div style="max-width: 1100px; margin: 0 auto; padding: 44px 20px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<h2 class="serif" style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Juegos que podés jugar acá</h2>
+<h2 style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Juegos que podés jugar acá</h2>
 <p style="margin: 0; color: #4A5650">Tocá un juego para ver cómo se juega.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; align-items: start">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 10px; align-items: start">
 <sc-for list="{{juegos}}" as="item" hint-placeholder-count="6">
-<button type="button" onClick="{{item.toggle}}" aria-expanded="{{item.abierto}}" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 12px; border-radius: 10px; border: 2px solid {{item.borde}}; background: #FFFFFF; color: #17211B; font-family: inherit; text-align: center; cursor: pointer">
+<button type="button" onClick="{{item.toggle}}" aria-expanded="{{item.abierto}}" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px; border-radius: 10px; border: 1px solid {{item.borde}}; background: #FFFFFF; color: #17211B; font-family: inherit; text-align: center; cursor: pointer">
 <span style="height: 64px; width: 100%; display: flex; align-items: center; justify-content: center">
 <sc-if value="{{item.tieneLogo}}" hint-placeholder-val="{{ true }}"><img src="{{item.logo}}" alt="{{item.alt}}" style="max-width: 100%; max-height: 64px; object-fit: contain"></sc-if>
-<sc-if value="{{item.sinLogo}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; height: 64px; box-sizing: border-box; border: 2px dashed #9AA59E; border-radius: 10px; background: #F3F0E6; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #4A5650">[Logo {{item.nombre}}]</span></sc-if>
+<sc-if value="{{item.sinLogo}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; height: 64px; box-sizing: border-box; border: 1px dashed #7F8B84; border-radius: 10px; background: #F3EFE5; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #4A5650">[Logo {{item.nombre}}]</span></sc-if>
 </span>
-<span style="font-size: 20px; font-weight: 800; line-height: 1.15">{{item.nombre}}</span>
-<span style="font-size: 16px; font-weight: 800; color: #4A2F06; background: #FFF4D6; border: 1px solid #E3B341; border-radius: 999px; padding: 3px 12px">{{item.precio}}</span>
+<span style="font-size: 18px; font-weight: 800; line-height: 1.15; white-space: nowrap">{{item.nombre}}</span>
+<span style="font-size: 15px; white-space: nowrap; font-weight: 800; color: #4A2F06; background: #FFF4D6; border: 1px solid #E3B341; border-radius: 999px; padding: 3px 12px">{{item.precio}}</span>
 <sc-if value="{{item.abierto}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 17px; line-height: 1.45; color: #4A5650; text-align: left">{{item.desc}}</span>
 </sc-if>
@@ -226,7 +295,7 @@ WhatsApp 291 435-7210
 </sc-for>
 </div>
 <button type="button" onClick="{{toggleFormas}}" aria-expanded="{{formasAbierta}}" style="width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; border-radius: 10px; border: 1px solid {{primary}}; background: #FFFFFF; color: {{primary}}; font-family: inherit; text-align: left; cursor: pointer">
-<span style="font-size: clamp(20px, 3vw, 24px); font-weight: 800; line-height: 1.15">Más formas de jugar a la Quiniela</span>
+<span style="font-family: {{serif}}; font-size: clamp(19px, 2.8vw, 22px); font-weight: 700; line-height: 1.15">Más formas de jugar a la Quiniela</span>
 <span style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800">
 {{formasAccion}}
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{formasRot}}; transition: transform 0.2s"><path d="M6 9l6 6 6-6"></path></svg>
@@ -251,10 +320,10 @@ WhatsApp 291 435-7210
 </div>
 </section>
 
-<section id="hoy" style="background: #F3F0E6">
+<section id="hoy" style="background: #F3EFE5">
 <div style="max-width: 1100px; margin: 0 auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 22px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h2 class="serif" style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Resultados de la Quiniela</h2>
+<h2 style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Resultados de la Quiniela</h2>
 <p style="margin: 0; color: #4A5650">Quiniela de la Provincia: los 20 números de cada sorteo, tal como figuran en el extracto oficial de la Lotería de la Provincia de Buenos Aires. Debajo, como información, las cabezas de Ciudad, Santa Fe, Córdoba, Entre Ríos y Montevideo.</p>
 </div>
 <div role="group" aria-label="Día de los resultados" style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -269,7 +338,7 @@ WhatsApp 291 435-7210
 </sc-if>
 </div>
 <sc-if value="{{resSinSorteo}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 18px 20px; border-radius: 10px; background: #FFFFFF; border: 2px dashed #9AA59E; font-size: 18px; font-weight: 700; color: #4A5650">Hoy no hay sorteos de Quiniela. Mirá los del último día en "{{resAnteriorLabel}}".</div>
+<div style="padding: 18px 20px; border-radius: 10px; background: #FFFFFF; border: 1px dashed #7F8B84; font-size: 18px; font-weight: 700; color: #4A5650">Hoy no hay sorteos de Quiniela. Mirá los del último día en "{{resAnteriorLabel}}".</div>
 </sc-if>
 <sc-if value="{{resConSorteo}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 22px">
@@ -279,7 +348,7 @@ WhatsApp 291 435-7210
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 10px; background: {{item.fondo}}; border: 2px {{item.trazo}} {{item.borde}}">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
 <span style="font-size: 20px; font-weight: 800; color: #17211B">{{item.nombre}}</span>
-<span style="font-size: 15px; font-weight: 700; color: #4A5650">{{item.hora}} hs</span>
+<span style="font-size: 15px; font-weight: 700; color: #4A5650">{{item.hora}}</span>
 </div>
 <sc-if value="{{item.tieneNums}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 12px">
@@ -289,7 +358,7 @@ WhatsApp 291 435-7210
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; font-size: 16px">
 <sc-for list="{{item.resto}}" as="n" hint-placeholder-count="19">
-<div style="display: flex; gap: 6px; align-items: baseline; padding: 4px 6px; border-radius: 6px; background: #FAF8F2"><span style="font-size: 12px; color: #4A5650; min-width: 18px">{{n.pos}}</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">{{n.num}}</span></div>
+<div style="display: flex; gap: 6px; align-items: baseline; padding: 4px 6px; border-radius: 6px; background: #FBF9F4"><span style="font-size: 12px; color: #4A5650; min-width: 18px">{{n.pos}}</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">{{n.num}}</span></div>
 </sc-for>
 </div>
 </div>
@@ -298,7 +367,7 @@ WhatsApp 291 435-7210
 <div style="display: flex; align-items: center; gap: 16px; padding: 8px 0">
 <span aria-hidden="true" style="position: relative; flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; background: #E3B341; display: flex; align-items: center; justify-content: center">
 <span class="pal-giro" style="position: absolute; inset: 6px; border-radius: 50%; border: 3px dashed #17211B"></span>
-<span style="font-weight: 800; font-size: 26px; color: #17211B">?</span>
+<span style="font-weight: 800; letter-spacing: -0.02em; font-size: 26px; color: #17211B">?</span>
 </span>
 <span style="display: flex; flex-direction: column; gap: 2px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; color: #9B1C1C; text-transform: uppercase"><span class="pal-guino" style="width: 10px; height: 10px; border-radius: 50%; background: #9B1C1C"></span>Sorteando</span>
@@ -310,11 +379,11 @@ WhatsApp 291 435-7210
 <span style="font-size: 17px; font-weight: 600; color: #4A5650">{{item.aviso}}</span>
 </sc-if>
 <sc-if value="{{item.tieneOtras}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px dashed #DDE2DA; padding-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px dashed #E2DCCD; padding-top: 12px">
 <span style="font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">Cabezas de otras loterías</span>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 6px">
 <sc-for list="{{item.otras}}" as="o" hint-placeholder-count="5">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #FAF8F2"><span style="min-width: 0; font-size: 14px; font-weight: 700; color: #4A5650">{{o.nombre}}</span><span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #17211B">{{o.num}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #FBF9F4"><span style="min-width: 0; font-size: 14px; font-weight: 700; color: #4A5650">{{o.nombre}}</span><span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #17211B">{{o.num}}</span></div>
 </sc-for>
 </div>
 </div>
@@ -331,24 +400,30 @@ WhatsApp 291 435-7210
 </div>
 </section>
 
-<section id="sorteos" style="background: #F3F0E6">
+<section id="sorteos" style="background: #F3EFE5">
 <div style="max-width: 1100px; margin: 0 auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h2 class="serif" style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Sorteos de la Quiniela</h2>
+<h2 style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Sorteos de la Quiniela</h2>
 <p style="margin: 0; color: #4A5650">De lunes a sábado. Horarios de referencia: la Lotería puede modificarlos.</p>
 </div>
-<div style="max-width: 600px; width: 100%; background: #FFFFFF; border-radius: 12px; border: 1px solid {{primary}}; overflow: hidden">
-<div role="table" aria-label="Horarios de los sorteos" style="font-size: 20px">
-<div role="row" style="display: flex; justify-content: space-between; padding: 14px 20px; background: {{primary}}; color: #FFFFFF; font-size: 16px; font-weight: 700"><span role="columnheader">Sorteo</span><span role="columnheader">Horario</span></div>
-<sc-for list="{{tablaSorteos}}" as="item" hint-placeholder-count="5">
-<div role="row" style="display: flex; justify-content: space-between; padding: 14px 20px; border-top: 1px solid #DDE2DA"><span role="cell" style="font-weight: 700">{{item.nombre}}</span><span role="cell" style="font-weight: 800; color: {{primary}}; font-variant-numeric: tabular-nums">{{item.hora}} hs</span></div>
-</sc-for>
+<div style="max-width: 600px; width: 100%; background: #FFFFFF; border-radius: 10px; border: 1px solid {{primary}}; overflow: hidden">
+<table style="width: 100%; border-collapse: collapse; font-size: 20px">
+<thead>
+<tr style="background: {{primary}}; color: #FFFFFF">
+<th scope="col" style="text-align: left; padding: 14px 20px; font-size: 16px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Sorteo</th>
+<th scope="col" style="text-align: right; padding: 14px 20px; font-size: 16px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">Horario</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #E2DCCD"><td style="padding: 14px 20px; font-weight: 700">La Previa</td><td style="padding: 14px 20px; text-align: right; font-weight: 800; color: {{primary}}; font-variant-numeric: tabular-nums">10:15 hs</td></tr>
+<tr style="border-bottom: 1px solid #E2DCCD"><td style="padding: 14px 20px; font-weight: 700">Primera</td><td style="padding: 14px 20px; text-align: right; font-weight: 800; color: {{primary}}; font-variant-numeric: tabular-nums">12:00 hs</td></tr>
+<tr style="border-bottom: 1px solid #E2DCCD"><td style="padding: 14px 20px; font-weight: 700">Matutina</td><td style="padding: 14px 20px; text-align: right; font-weight: 800; color: {{primary}}; font-variant-numeric: tabular-nums">15:00 hs</td></tr>
+<tr style="border-bottom: 1px solid #E2DCCD"><td style="padding: 14px 20px; font-weight: 700">Vespertina</td><td style="padding: 14px 20px; text-align: right; font-weight: 800; color: {{primary}}; font-variant-numeric: tabular-nums">18:00 hs</td></tr>
+<tr><td style="padding: 14px 20px; font-weight: 700">Nocturna</td><td style="padding: 14px 20px; text-align: right; font-weight: 800; color: {{primary}}; font-variant-numeric: tabular-nums">21:00 hs</td></tr>
+</tbody>
+</table>
 </div>
-</div>
-<sc-if value="{{hayAvisoFiestas}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; max-width: 600px; box-sizing: border-box; padding: 14px 18px; border-radius: 10px; background: #FFFFFF; border: 1px solid {{primary}}; font-size: 18px; font-weight: 700; color: #17211B">{{avisoFiestas}}</p>
-</sc-if>
-<div style="max-width: 600px; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; background: #FFF4D6; border: 2px solid #E3B341">
+<div style="max-width: 600px; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; background: #FFF4D6; border: 1px solid #E3B341">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A5410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span style="font-size: 18px; font-weight: 700; color: #4A2F06">El cierre de apuestas es 15 minutos antes de cada sorteo en la agencia y media hora antes por la web.</span>
 </div>
@@ -359,7 +434,7 @@ WhatsApp 291 435-7210
 <div style="max-width: 1100px; margin: 0 auto; padding: 72px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <span style="font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #E3B341">El pálpito de la agencia</span>
-<h2 class="serif" style="margin: 0; font-size: clamp(34px, 6vw, 56px); line-height: 1.05; font-weight: 700">¿No sabés qué jugar?</h2>
+<h2 style="margin: 0; font-size: clamp(34px, 6vw, 56px); line-height: 1.05; font-weight: 700">¿No sabés qué jugar?</h2>
 <p style="margin: 0; font-size: 20px; color: #FFFFFF">Hay un número esperándote. Tocá la bolilla y descubrilo.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px">
 <button type="button" onClick="{{revelar}}" aria-disabled="{{palGirando}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 0; background: #E3B341; color: #17211B; font-family: inherit; font-weight: 800; font-size: 18px; cursor: pointer">
@@ -367,7 +442,7 @@ WhatsApp 291 435-7210
 {{palBoton}}
 </button>
 <sc-if value="{{palListo}}" hint-placeholder-val="{{ false }}">
-<a href="#jugada" onClick="{{jugarPalpito}}" class="pal-pop" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 2px solid #E3B341; color: #FFFFFF; font-weight: 800; font-size: 18px; text-decoration: none">
+<a href="#jugada" onClick="{{jugarPalpito}}" class="pal-pop" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 1px solid #E3B341; color: #FFFFFF; font-weight: 800; font-size: 18px; text-decoration: none">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
 Jugarlo
 </a>
@@ -380,7 +455,7 @@ Jugarlo
 <span aria-hidden="true" class="{{palClaseAro}}" style="position: absolute; left: 22px; top: 22px; width: 236px; height: 236px; box-sizing: border-box; border-radius: 50%; border: 3px dashed #1F5135; z-index: 2"></span>
 <span style="width: 236px; height: 236px; border-radius: 50%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #17211B; box-sizing: border-box; overflow: hidden">
 <sc-if value="{{palOculto}}" hint-placeholder-val="{{ true }}">
-<span class="pal-guino" style="font-weight: 800; font-size: 140px; line-height: 1; color: #1F5135">?</span>
+<span class="pal-guino" style="font-weight: 800; letter-spacing: -0.02em; font-size: 140px; line-height: 1; color: #1F5135">?</span>
 </sc-if>
 <sc-if value="{{palGirando}}" hint-placeholder-val="{{ false }}">
 <span class="pal-temblor" style="font-size: 104px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: #7A5410">{{palGiro}}</span>
@@ -409,10 +484,10 @@ Jugarlo
 <div style="max-width: 1100px; margin: 0 auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7A5410">Desde tu celu</span>
-<h2 class="serif" style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Armá tu jugada</h2>
+<h2 style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Armá tu jugada</h2>
 <p style="margin: 0; color: #4A5650; max-width: 640px">Jugá sin moverte de tu casa. Elegí tus números y mandanos la jugada por WhatsApp: te confirmamos el total, transferís al alias de la agencia, la cargamos en el sistema y te enviamos tu ticket.</p>
 </div>
-<div role="alert" style="display: flex; gap: 14px; align-items: center; padding: clamp(16px, 3vw, 22px) clamp(16px, 3vw, 26px); border-radius: 12px; background: #17211B; border: 4px solid #F2C14E; box-shadow: 0 8px 20px rgba(0,0,0,0.18)">
+<div role="alert" style="display: flex; gap: 14px; align-items: center; padding: clamp(16px, 3vw, 22px) clamp(16px, 3vw, 26px); border-radius: 10px; background: #17211B; border: 1px solid #F2C14E">
 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>
 <span style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: clamp(22px, 4.2vw, 30px); line-height: 1.15; font-weight: 800; text-transform: uppercase; color: #F2C14E">{{avisoComprobante.principal}}</span>
@@ -425,7 +500,7 @@ Jugarlo
 </sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-<div style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; background: #FAF8F2; border: 2px solid #DDE2DA; border-radius: 12px; padding: clamp(16px, 3vw, 28px)">
+<div style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; background: #FBF9F4; border: 1px solid #E2DCCD; border-radius: 10px; padding: clamp(16px, 3vw, 28px)">
 
 <sc-if value="{{esQuiniela}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 22px">
@@ -435,10 +510,10 @@ Jugarlo
 <div style="display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; border-radius: 10px; padding: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px">
 <label style="flex: 1 1 110px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 700; color: #4A5650">Número
-<input type="text" inputmode="numeric" maxlength="4" placeholder="Ej: 27" value="{{item.num}}" onChange="{{item.setNum}}" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 2px solid #9AA59E; background: #FFFFFF; font-family: inherit; font-size: 26px; font-weight: 800; letter-spacing: 0.08em; color: #17211B; font-variant-numeric: tabular-nums">
+<input type="text" inputmode="numeric" maxlength="4" placeholder="Ej: 27" value="{{item.num}}" onChange="{{item.setNum}}" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #7F8B84; background: #FFFFFF; font-family: inherit; font-size: 26px; font-weight: 800; letter-spacing: 0.08em; color: #17211B; font-variant-numeric: tabular-nums">
 </label>
 <label style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 700; color: #4A5650">Ubicación
-<select value="{{item.ubic}}" onChange="{{item.setUbic}}" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 2px solid #9AA59E; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #17211B">
+<select value="{{item.ubic}}" onChange="{{item.setUbic}}" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1px solid #7F8B84; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #17211B">
 <option value="1">A la cabeza</option>
 <option value="5">A los 5</option>
 <option value="10">A los 10</option>
@@ -446,9 +521,9 @@ Jugarlo
 </select>
 </label>
 <label style="flex: 1 1 120px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 700; color: #4A5650"><span style="white-space: nowrap">Importe <span style="font-size: 13px; font-weight: 600; color: #5F6B64">· mínimo $100</span></span>
-<input type="text" inputmode="numeric" maxlength="6" placeholder="0" value="{{item.impVer}}" onChange="{{item.setImp}}" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 2px solid #9AA59E; background: #FFFFFF; font-family: inherit; font-size: 22px; font-weight: 800; color: #17211B; font-variant-numeric: tabular-nums"></label>
+<input type="text" inputmode="numeric" maxlength="6" placeholder="0" value="{{item.impVer}}" onChange="{{item.setImp}}" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #7F8B84; background: #FFFFFF; font-family: inherit; font-size: 22px; font-weight: 800; color: #17211B; font-variant-numeric: tabular-nums"></label>
 <sc-if value="{{item.puedeQuitar}}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{item.quitar}}" aria-label="Quitar este número" style="flex: 0 0 auto; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid #DDE2DA; background: #FFFFFF; color: #7A2E2E; cursor: pointer">
+<button type="button" onClick="{{item.quitar}}" aria-label="Quitar este número" style="flex: 0 0 auto; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #E2DCCD; background: #FFFFFF; color: #7A2E2E; cursor: pointer">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
 </button>
 </sc-if>
@@ -458,14 +533,14 @@ Jugarlo
 Redoblona
 </label>
 <sc-if value="{{item.redo}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px dashed #DDE2DA; padding-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px dashed #E2DCCD; padding-top: 12px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px">
 <label style="flex: 0 1 140px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 700; color: #4A5650">Segundo número
-<input type="text" inputmode="numeric" maxlength="2" placeholder="Ej: 45" value="{{item.num2}}" onChange="{{item.setNum2}}" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 2px solid #9AA59E; background: #FFFFFF; font-family: inherit; font-size: 26px; font-weight: 800; letter-spacing: 0.08em; color: #17211B; font-variant-numeric: tabular-nums">
+<input type="text" inputmode="numeric" maxlength="2" placeholder="Ej: 45" value="{{item.num2}}" onChange="{{item.setNum2}}" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; border: 1px solid #7F8B84; background: #FFFFFF; font-family: inherit; font-size: 26px; font-weight: 800; letter-spacing: 0.08em; color: #17211B; font-variant-numeric: tabular-nums">
 </label>
 <div role="group" aria-label="Ubicación del segundo número" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{item.ubic2Chips}}" as="op" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{op.on}}" aria-disabled="{{op.off}}" onClick="{{op.toggle}}" style="min-height: 52px; padding: 0 14px; border-radius: 10px; border: 2px solid {{op.borde}}; background: {{op.bg}}; color: {{op.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{op.cursor}}">{{op.label}}</button>
+<button type="button" aria-pressed="{{op.on}}" aria-disabled="{{op.off}}" onClick="{{op.toggle}}" style="min-height: 52px; padding: 0 14px; border-radius: 10px; border: 1px solid {{op.borde}}; background: {{op.bg}}; color: {{op.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{op.cursor}}">{{op.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -478,7 +553,7 @@ Redoblona
 </div>
 </sc-for>
 <sc-if value="{{puedeAgregar}}" hint-placeholder-val="{{ true }}">
-<button type="button" onClick="{{agregarLinea}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 10px; border: 2px dashed {{primary}}; background: transparent; color: {{primary}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">
+<button type="button" onClick="{{agregarLinea}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 10px; border: 1px dashed {{primary}}; background: transparent; color: {{primary}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
 Agregar otro número
 </button>
@@ -489,7 +564,7 @@ Agregar otro número
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">2 · Quinielas</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{quinielasChips}}" as="item" hint-placeholder-count="6">
-<button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
+<button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
 </sc-for>
 </div>
 <span style="font-size: 15px; color: #4A5650">Montevideo sortea solo en la Matutina y la Nocturna.</span>
@@ -498,12 +573,12 @@ Agregar otro número
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">3 · Día y sorteos</span>
 <div role="group" aria-label="Día de la jugada" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{diasChips}}" as="item" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 999px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
+<button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
 </sc-for>
 </div>
 <div role="group" aria-label="Sorteos" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{sorteosChips}}" as="item" hint-placeholder-count="5">
-<button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
+<button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
 </sc-for>
 </div>
 <span style="font-size: 15px; color: #4A5650">{{sorteosAyuda}}</span>
@@ -517,7 +592,7 @@ Agregar otro número
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">1 · Elegí el juego</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{otrosChips}}" as="item" hint-placeholder-count="5">
-<button type="button" aria-pressed="{{item.on}}" onClick="{{item.pick}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">{{item.label}}</button>
+<button type="button" aria-pressed="{{item.on}}" onClick="{{item.pick}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">{{item.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -527,22 +602,22 @@ Agregar otro número
 <span aria-live="polite" style="font-size: 17px; font-weight: 800; color: {{primary}}">{{otroContador}}</span>
 </div>
 <sc-if value="{{hayAvisoRepetir}}" hint-placeholder-val="{{ false }}">
-<span role="status" style="display: block; padding: 10px 12px; border-radius: 10px; background: #FFF4D6; border: 2px solid #E3B341; font-size: 15px; font-weight: 700; line-height: 1.4; color: #4A2F06">{{avisoRepetir}}</span>
+<span role="status" style="display: block; padding: 10px 12px; border-radius: 10px; background: #FFF4D6; border: 1px solid #E3B341; font-size: 15px; font-weight: 700; line-height: 1.4; color: #4A2F06">{{avisoRepetir}}</span>
 </sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px">
 <sc-for list="{{bolillas}}" as="item" hint-placeholder-count="46">
-<button type="button" aria-pressed="{{item.on}}" aria-label="Número {{item.label}}" onClick="{{item.toggle}}" style="height: 50px; border-radius: 50%; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer">{{item.label}}</button>
+<button type="button" aria-pressed="{{item.on}}" aria-label="Número {{item.label}}" onClick="{{item.toggle}}" style="height: 50px; border-radius: 50%; border: 1px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer">{{item.label}}</button>
 </sc-for>
 </div>
 <sc-if value="{{tienePlus}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #FFFFFF; border: 2px dashed #C9B98F">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #FFFFFF; border: 1px dashed #C9B98F">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">3 · Número Plus · del 0 al 9</span>
 <span aria-live="polite" style="font-size: 17px; font-weight: 800; color: {{primary}}">{{plusTexto}}</span>
 </div>
 <div role="group" aria-label="Número Plus" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px">
 <sc-for list="{{plusChips}}" as="item" hint-placeholder-count="10">
-<button type="button" aria-pressed="{{item.on}}" aria-label="Número Plus {{item.label}}" onClick="{{item.toggle}}" style="height: 46px; border-radius: 10px; border: 2px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer">{{item.label}}</button>
+<button type="button" aria-pressed="{{item.on}}" aria-label="Número Plus {{item.label}}" onClick="{{item.toggle}}" style="height: 46px; border-radius: 10px; border: 1px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer">{{item.label}}</button>
 </sc-for>
 </div>
 <button type="button" onClick="{{plusAzar}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #E3B341; color: #17211B; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Extra al azar</button>
@@ -553,7 +628,7 @@ Agregar otro número
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle></svg>
 {{azarTexto}}
 </button>
-<button type="button" onClick="{{borrarBolillas}}" style="min-height: 48px; padding: 0 18px; border-radius: 10px; border: 2px solid #9AA59E; background: #FFFFFF; color: #17211B; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Borrar</button>
+<button type="button" onClick="{{borrarBolillas}}" style="min-height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid #7F8B84; background: #FFFFFF; color: #17211B; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Borrar</button>
 <sc-for list="{{repetirActual}}" as="rp" hint-placeholder-count="0">
 <button type="button" onClick="{{rp.ir}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 10px; border: 1px solid {{primary}}; background: #FFFFFF; color: {{primary}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"></path><path d="M20 3.5v5.2h-5.2"></path><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"></path><path d="M4 20.5v-5.2h5.2"></path></svg>
@@ -567,7 +642,7 @@ Agregar otro número
 
 </div>
 
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; background: #FFF4D6; border: 2px solid #E3B341; border-radius: 12px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; background: #FFF4D6; border: 1px solid #E3B341; border-radius: 10px">
 <div style="padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #7A5410">Tu boleta · {{boletaJuego}}</span>
 <sc-for list="{{resumen}}" as="item" hint-placeholder-count="1">
@@ -584,7 +659,7 @@ Agregar otro número
 <div aria-hidden="true" style="margin: 0 18px; border-top: 3px dashed #C9B98F"></div>
 <div style="padding: 16px 22px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
 <span style="font-size: 18px; font-weight: 800">Esta jugada</span>
-<span style="font-weight: 800; font-size: 40px; line-height: 1; color: #17211B; font-variant-numeric: tabular-nums">{{totalTexto}}</span>
+<span style="font-weight: 800; letter-spacing: -0.02em; font-size: 40px; line-height: 1; color: #17211B; font-variant-numeric: tabular-nums">{{totalTexto}}</span>
 </div>
 <div style="padding: 0 22px 22px; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{mostrarAvisoVacio}}" hint-placeholder-val="{{ false }}">
@@ -601,7 +676,7 @@ Agregar a mi jugada
 <span aria-live="polite" style="font-size: 16px; font-weight: 700; color: #7A2E2E">{{faltaItem}}</span>
 </sc-if>
 <sc-if value="{{agregadoAviso}}" hint-placeholder-val="{{ false }}">
-<a href="#carrito" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #E5F2E8; border: 2px solid #1F5135; color: #17211B; font-size: 16px; font-weight: 700; text-decoration: none">
+<a href="#carrito" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #E5F2E8; border: 1px solid #1F5135; color: #17211B; font-size: 16px; font-weight: 700; text-decoration: none">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F5135" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
 Listo, se agregó a tu carrito. Podés armar otra o bajar a enviarla.
 </a>
@@ -610,7 +685,7 @@ Listo, se agregó a tu carrito. Podés armar otra o bajar a enviarla.
 </div>
 </div>
 
-<div id="carrito" style="scroll-margin-top: 12px; display: flex; flex-wrap: wrap; background: #FFF4D6; border: 2px solid #E3B341; border-radius: 12px; overflow: hidden">
+<div id="carrito" style="scroll-margin-top: 12px; display: flex; flex-wrap: wrap; background: #FFF4D6; border: 1px solid #E3B341; border-radius: 10px; overflow: hidden">
 <div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 3vw, 24px); display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 10px">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A5410" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"></path><circle cx="9.5" cy="19.5" r="1.4"></circle><circle cx="17" cy="19.5" r="1.4"></circle></svg>
@@ -620,7 +695,7 @@ Listo, se agregó a tu carrito. Podés armar otra o bajar a enviarla.
 <span style="font-size: 17px; color: #4A2F06">Todavía no agregaste jugadas. Armá una arriba y tocá «Agregar a mi jugada». Podés sumar Quiniela, Quini 6, Loto y los demás juegos, y mandar todo junto.</span>
 </sc-if>
 <sc-for list="{{carritoItems}}" as="it" hint-placeholder-count="2">
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 10px; background: #FFFFFF; border: 2px solid {{it.borde}}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 10px; background: #FFFFFF; border: 1px solid {{it.borde}}">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
 <span style="font-size: 19px; font-weight: 800; color: #17211B">{{it.titulo}}</span>
 <span style="font-size: 19px; font-weight: 800; color: #17211B; font-variant-numeric: tabular-nums">{{it.subtotalTexto}}</span>
@@ -630,13 +705,13 @@ Listo, se agregó a tu carrito. Podés armar otra o bajar a enviarla.
 <span style="font-size: 15px; font-weight: 800; color: #9B1C1C">{{it.error}}</span>
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" onClick="{{it.editar}}" aria-label="{{it.editarAria}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #1F5135; background: #FFFFFF; color: #1F5135; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Editar</button>
-<button type="button" onClick="{{it.quitar}}" aria-label="{{it.quitarAria}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #DDE2DA; background: #FFFFFF; color: #7A2E2E; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">
+<button type="button" onClick="{{it.editar}}" aria-label="{{it.editarAria}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #1F5135; background: #FFFFFF; color: #1F5135; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Editar</button>
+<button type="button" onClick="{{it.quitar}}" aria-label="{{it.quitarAria}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #E2DCCD; background: #FFFFFF; color: #7A2E2E; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
 Quitar
 </button>
 <sc-for list="{{it.repetir}}" as="rp" hint-placeholder-count="0">
-<button type="button" onClick="{{rp.ir}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #C9B98F; background: #FFF4D6; color: #17211B; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{rp.label}}</button>
+<button type="button" onClick="{{rp.ir}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #C9B98F; background: #FFF4D6; color: #17211B; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{rp.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -644,9 +719,9 @@ Quitar
 <div aria-hidden="true" style="border-top: 3px dashed #C9B98F"></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
 <span style="font-size: 20px; font-weight: 800">Total</span>
-<span style="font-weight: 800; font-size: 44px; line-height: 1; color: #17211B; font-variant-numeric: tabular-nums">{{carritoTotalTexto}}</span>
+<span style="font-weight: 800; letter-spacing: -0.02em; font-size: 44px; line-height: 1; color: #17211B; font-variant-numeric: tabular-nums">{{carritoTotalTexto}}</span>
 </div>
-<div role="note" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #17211B; border: 2px solid #F2C14E">
+<div role="note" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #17211B; border: 1px solid #F2C14E">
 <span style="font-size: 17px; line-height: 1.25; font-weight: 800; text-transform: uppercase; color: #F2C14E">{{avisoComprobante.principal}}</span>
 <span style="font-size: 15px; line-height: 1.35; font-weight: 700; color: #FFFFFF">{{avisoComprobante.apoyo}}</span>
 </div>
@@ -663,22 +738,22 @@ Quitar
 <input id="jm-mayor" type="checkbox" checked="{{mayor}}" onChange="{{toggleMayor}}" aria-invalid="{{marcaMayor}}" style="flex: 0 0 auto; width: 24px; height: 24px; margin: 0; accent-color: #1F5135">
 Soy mayor de 18 años
 </label>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 10px; background: #FFFFFF; border: 2px solid #C9B98F">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #C9B98F">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #7A5410">Pagá por transferencia</span>
 <span style="font-size: 15px; font-weight: 700; color: #4A2F06">Alias · Banco Provincia</span>
 <span style="font-size: 24px; font-weight: 800; color: #17211B; word-break: break-all; user-select: all">Agencia.juan.molina</span>
 <span style="font-size: 16px; font-weight: 700; color: #4A2F06">A nombre de Néstor Osvaldo Nóbile</span>
-<button type="button" onClick="{{copiarCbu}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #17211B; background: #FFFFFF; color: #17211B; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">
+<button type="button" onClick="{{copiarCbu}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #17211B; background: #FFFFFF; color: #17211B; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
 <span aria-live="polite">{{copiarTexto}}</span>
 </button>
 <span style="font-size: 14px; color: #4A2F06">Esperá que te confirmemos el total por WhatsApp, transferí a este alias y mandanos el comprobante.</span>
-<span role="note" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #17211B; border: 2px solid #F2C14E">
+<span role="note" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #17211B; border: 1px solid #F2C14E">
 <span style="font-size: 17px; line-height: 1.25; font-weight: 800; text-transform: uppercase; color: #F2C14E">{{avisoComprobante.principal}}</span>
 <span style="font-size: 15px; line-height: 1.35; font-weight: 700; color: #FFFFFF">{{avisoComprobante.apoyo}}</span>
 </span>
 </div>
-<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 10px; background: #FFFFFF; border: 2px solid #1F5135">
+<div role="note" style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #1F5135">
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5135" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
 <span style="display: flex; flex-direction: column; gap: 4px">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #1F5135">Cuidate de las estafas</span>
@@ -723,7 +798,7 @@ Enviar mi jugada por WhatsApp
 <section id="resultados" style="background: {{primary}}; color: #FFFFFF">
 <div style="max-width: 1100px; margin: 0 auto; padding: 56px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
 <div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<h2 class="serif" style="margin: 0; font-size: clamp(28px, 4.5vw, 38px); font-weight: 700">Resultados oficiales</h2>
+<h2 style="margin: 0; font-size: clamp(28px, 4.5vw, 38px); font-weight: 700">Resultados oficiales</h2>
 <p style="margin: 0; color: #FFFFFF">Los extractos los publica la Lotería de la Provincia de Buenos Aires. Controlá siempre tu ticket con el resultado oficial.</p>
 </div>
 <a href="https://www.loteria.gba.gob.ar" target="_blank" rel="noopener noreferrer" style="flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 12px; background: #E3B341; color: #17211B; font-weight: 800; font-size: 19px; text-decoration: none">Ver resultados oficiales</a>
@@ -732,17 +807,17 @@ Enviar mi jugada por WhatsApp
 
 <section id="premios">
 <div style="max-width: 1100px; margin: 0 auto; padding: 64px 20px; display: flex; flex-direction: column; gap: 16px">
-<h2 class="serif" style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Cobro de premios</h2>
+<h2 style="margin: 0; font-size: clamp(30px, 5vw, 42px); font-weight: 700; color: {{primary}}">Cobro de premios</h2>
 <p style="margin: 0; max-width: 760px">Si tu ticket salió premiado, acercate con el ticket original en buen estado.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 300px; background: #FFFFFF; border-radius: 10px; border: 1px solid {{primary}}; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5650">Quiniela</span>
-<span style="font-size: clamp(24px, 4vw, 30px); font-weight: 800; line-height: 1.15; color: {{primary}}">Sin tope: cobrás todo acá</span>
+<span style="font-family: {{serif}}; font-size: clamp(22px, 3.4vw, 27px); font-weight: 700; line-height: 1.15; color: {{primary}}">Sin tope: cobrás todo acá</span>
 <p style="margin: 0; color: #4A5650">El premio de la Quiniela se paga en la agencia, sea el monto que sea.</p>
 </div>
-<div style="flex: 1 1 300px; background: #FFFFFF; border-radius: 10px; border: 2px solid #E3B341; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<div style="flex: 1 1 300px; background: #FFFFFF; border-radius: 10px; border: 1px solid #E3B341; padding: 22px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #4A5650">Juegos con pozo</span>
-<span style="font-size: clamp(24px, 4vw, 30px); font-weight: 800; line-height: 1.15; color: #4A2F06">Hasta $5 millones, acá</span>
+<span style="font-family: {{serif}}; font-size: clamp(22px, 3.4vw, 27px); font-weight: 700; line-height: 1.15; color: #4A2F06">Hasta $5 millones, acá</span>
 <p style="margin: 0; color: #4A5650">Quini 6, Loto Plus, Loto 5, Brinco y Telekino: los premios de hasta $5.000.000 se cobran en la agencia. Si es más, se cobra donde indique el organismo y te orientamos en el trámite.</p>
 </div>
 </div>
@@ -750,6 +825,15 @@ Enviar mi jugada por WhatsApp
 </section>
 
 <footer style="background: #17211B; color: #FFFFFF">
+<sc-if value="{{fiesta}}" hint-placeholder-val="{{ true }}">
+<div class="cierre-fiesta">
+<canvas class="fuegos" aria-hidden="true"></canvas>
+<div class="fiesta">
+<p class="fiesta-titulo">¡Feliz 2027!</p>
+<p class="fiesta-bajada">Gracias por acompañarnos otro año</p>
+</div>
+</div>
+</sc-if>
 <div style="max-width: 1100px; margin: 0 auto; padding: 40px 20px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <span style="display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #E3B341; color: #E3B341; font-weight: 800; font-size: 18px">+18</span>
@@ -772,11 +856,102 @@ const AVISO_COMPROBANTE = {
 principal: 'Sin comprobante, tu jugada NO se carga.',
 apoyo: 'Enviá tu comprobante apenas te confirmemos el monto.'
 };
-// ===== SALUDO DE AÑO NUEVO =====
-// El cartel "¡Feliz 2027!" y los fuegos artificiales se muestran hasta esta fecha y después se van solos.
+// ===== FIESTA DE AÑO NUEVO (inicio) =====
+// El cartel y los fuegos artificiales se ven hasta el 31/1/2027 inclusive (hora de Argentina) y se van solos.
 const FIESTA_HASTA = new Date('2027-02-01T00:00:00-03:00').getTime();
-// Los fuegos se dibujan en src/fuegos.js.
-const encenderFuegos = () => { if (window.FuegosJM) { window.FuegosJM.iniciar(document.getElementById('fuegos')); } };
+const valoresFiesta = () => ({ fiesta: Date.now() < FIESTA_HASTA, relleno: Date.now() < FIESTA_HASTA ? '0' : '28px' });
+// Fuegos artificiales livianos: pocas partículas, frenan cuando no se ven y van siempre detrás del contenido.
+// Con "reducir movimiento" se dibuja una sola imagen quieta.
+const COLORES_FUEGOS = ['#FFE9A8', '#F2C14E', '#FFF6DC', '#FF9E7A', '#8FE0B0', '#9CC7FF'];
+const prenderFuegos = (cv) => {
+const ctx = cv.getContext('2d');
+if (cv._fuegos || !ctx || typeof ResizeObserver === 'undefined' || typeof IntersectionObserver === 'undefined') { return; }
+cv._fuegos = true;
+const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+const chico = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+let ancho = 0, alto = 0, visible = false, cuadro = 0, antes = 0, proximo = 0, cohetes = [], chispas = [];
+const azar = (a, b) => a + Math.random() * (b - a);
+// Los estallidos van en la franja del cartel; en pantallas anchas, también a los costados del contenido.
+const lugar = () => {
+const franja = cv.parentNode.querySelector('.fiesta');
+const h = franja ? franja.offsetHeight : alto;
+const margen = (ancho - 1100) / 2;
+if (margen > 110 && alto > h * 1.5 && Math.random() < 0.4) { return { x: Math.random() < 0.5 ? azar(margen * 0.25, margen * 0.7) : ancho - azar(margen * 0.25, margen * 0.7), y: azar(h, Math.min(alto * 0.7, 560)), r: Math.min(margen * 0.6, 110) }; }
+return { x: azar(0.06, 0.94) * ancho, y: azar(0.2, 0.62) * h, r: azar(0.4, 0.62) * h };
+};
+const estallar = (x, y, radio) => {
+const n = chico ? 32 : 44, c = COLORES_FUEGOS[Math.floor(Math.random() * COLORES_FUEGOS.length)], c2 = Math.random() < 0.4 ? '#FFF6DC' : c;
+for (let i = 0; i < n; i++) {
+const a = (i / n) * Math.PI * 2 + azar(-0.06, 0.06), v = radio * (i % 3 ? azar(1.7, 2) : azar(0.8, 1.2));
+chispas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, vida: azar(1.4, 2.1), c: i % 3 ? c : c2 });
+}
+};
+const mover = (dt) => {
+cohetes = cohetes.filter((k) => {
+k.t += dt / k.dura;
+if (k.t >= 1) { estallar(k.x, k.hasta, k.r); return false; }
+return true;
+});
+const freno = Math.pow(0.22, dt);
+chispas = chispas.filter((p) => {
+p.t += dt; p.vx *= freno; p.vy = p.vy * freno + 26 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+return p.t < p.vida;
+});
+};
+const pintar = () => {
+ctx.clearRect(0, 0, ancho, alto);
+ctx.lineCap = 'round';
+cohetes.forEach((k) => {
+const y = k.desde + (k.hasta - k.desde) * (1 - Math.pow(1 - k.t, 2));
+ctx.globalAlpha = 0.7; ctx.strokeStyle = '#FFE9A8'; ctx.lineWidth = 1.6;
+ctx.beginPath(); ctx.moveTo(k.x, y); ctx.lineTo(k.x, y + 12 * (1 - k.t)); ctx.stroke();
+});
+chispas.forEach((p) => {
+ctx.globalAlpha = Math.max(0, 1 - Math.pow(p.t / p.vida, 2)); ctx.strokeStyle = p.c; ctx.lineWidth = 2.4;
+ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.17, p.y - p.vy * 0.17); ctx.stroke();
+});
+ctx.globalAlpha = 1;
+};
+const fotoFija = () => {
+const h = (cv.parentNode.querySelector('.fiesta') || cv).offsetHeight;
+cohetes = []; chispas = [];
+[[0.1, 0.42], [0.27, 0.2], [0.75, 0.22], [0.9, 0.46]].forEach((q) => estallar(ancho * q[0], h * q[1], h * 0.42));
+for (let i = 0; i < 14; i++) { mover(0.04); }
+pintar();
+};
+const parar = () => { cancelAnimationFrame(cuadro); cuadro = 0; };
+const paso = (t) => {
+cuadro = requestAnimationFrame(paso);
+if (t - antes < (chico ? 30 : 14)) { return; }
+const dt = Math.min((t - antes) / 1000, 0.05);
+antes = t;
+if (t > proximo && cohetes.length < 3 && chispas.length < (chico ? 130 : 260)) {
+const l = lugar();
+cohetes.push({ x: l.x, desde: Math.min(alto, l.y + 130), hasta: l.y, r: l.r, t: 0, dura: azar(0.5, 0.8) });
+proximo = t + (Math.random() < 0.35 ? 180 : azar(450, 1000));
+}
+mover(dt); pintar();
+};
+const revisar = () => {
+parar();
+if (!ancho) { return; }
+if (quieto.matches) { fotoFija(); } else if (visible) { antes = performance.now(); cuadro = requestAnimationFrame(paso); }
+};
+const alCambiar = () => revisar();
+const tam = new ResizeObserver(() => {
+const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, chico ? 1.5 : 2);
+if (w === ancho && h === alto) { return; }
+ancho = w; alto = h;
+cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+revisar();
+});
+const vista = new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; revisar(); });
+tam.observe(cv); vista.observe(cv);
+quieto.addEventListener('change', alCambiar);
+cv._apagar = () => { parar(); tam.disconnect(); vista.disconnect(); quieto.removeEventListener('change', alCambiar); };
+};
+// ===== FIESTA DE AÑO NUEVO (fin) =====
 class Component extends DCLogic {
 roll() {
 return String(Math.floor(Math.random() * 100)).padStart(2, '0');
@@ -794,8 +969,15 @@ this._palTimers.push(setTimeout(() => this.setState({ palGiro: this.roll() }), e
 }
 this._palTimers.push(setTimeout(() => this.setState({ palFase: 'listo', palpito: final }), espera + 250));
 }
+fuegos() {
+const hay = Array.prototype.slice.call(document.querySelectorAll('canvas.fuegos'));
+(this._cvFuegos || []).forEach((c) => { if (hay.indexOf(c) === -1 && c._apagar) { c._apagar(); } });
+hay.forEach(prenderFuegos);
+this._cvFuegos = hay;
+}
+componentDidUpdate() { this.fuegos(); }
 componentDidMount() {
-encenderFuegos();
+this.fuegos();
 this._reloj = setInterval(() => this.forceUpdate(), 30000);
 // Carrito: se recupera del navegador (no se guarda en ningún servidor).
 try {
@@ -850,8 +1032,8 @@ return Object.assign({}, j, {
 abierto: abierto,
 tieneLogo: !!j.logo,
 sinLogo: !j.logo,
-borde: abierto ? primaryColor : '#FFFFFF',
-accion: abierto ? 'Cerrar' : 'Ver cómo se juega',
+borde: abierto ? primaryColor : '#E2DCCD',
+accion: abierto ? 'Cerrar' : 'Cómo se juega',
 toggle: () => this.setState({ juego: abierto ? null : j.id })
 });
 });
@@ -863,7 +1045,7 @@ const suenosLista = suenos.map((t, i) => ({ num: String(i).padStart(2, '0'), tex
 const st = this.state || {};
 const fmt = (n) => '$' + Number(n).toLocaleString('es-AR');
 const dos = (n) => String(n).padStart(2, '0');
-const chip = (on) => ({ on: on, bg: on ? primaryColor : '#FFFFFF', fg: on ? '#FFFFFF' : '#17211B', borde: on ? primaryColor : '#9AA59E' });
+const chip = (on) => ({ on: on, bg: on ? primaryColor : '#FFFFFF', fg: on ? '#FFFFFF' : '#17211B', borde: on ? primaryColor : '#7F8B84' });
 const modo = st.modo === 'otros' ? 'otros' : 'quiniela';
 const modos = [{ id: 'quiniela', label: 'Quiniela' }, { id: 'otros', label: 'Quini 6, Loto y otros' }].map((m) => Object.assign({}, m, chip(modo === m.id), {
 bg: modo === m.id ? primaryColor : '#FFFFFF', fg: modo === m.id ? '#FFFFFF' : primaryColor,
@@ -895,7 +1077,7 @@ tieneError: !!error,
 puedeQuitar: lineasSt.length > 1,
 toggleRedo: () => setCampos(l.id, { redo: !redo, ubic2: ubic2 }),
 setNum2: (e) => setLinea(l.id, 'num2', e.target.value.replace(/\D/g, '').slice(0, 2)),
-ubic2Chips: ['5', '10', '20'].map((u) => parseInt(u, 10) < parseInt(ubic2Min(l.ubic), 10) ? { label: 'A los ' + u, on: false, off: true, cursor: 'not-allowed', bg: '#F3F0E6', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} } : Object.assign({ label: 'A los ' + u, off: false, cursor: 'pointer' }, chip(u === ubic2), {
+ubic2Chips: ['5', '10', '20'].map((u) => parseInt(u, 10) < parseInt(ubic2Min(l.ubic), 10) ? { label: 'A los ' + u, on: false, off: true, cursor: 'not-allowed', bg: '#F3EFE5', fg: '#4A5650', borde: '#E2DCCD', toggle: () => {} } : Object.assign({ label: 'A los ' + u, off: false, cursor: 'pointer' }, chip(u === ubic2), {
 toggle: () => setLinea(l.id, 'ubic2', u)
 })),
 setNum: (e) => setLinea(l.id, 'num', e.target.value.replace(/\D/g, '').slice(0, 4)),
@@ -918,28 +1100,26 @@ const fechaLarga = (k) => { const d = diaSemana(k); const p = k.split('-'); cons
 const fechaCorta = (k) => { const p = k.split('-'); return DIAS[diaSemana(k)] + ' ' + parseInt(p[2], 10) + '/' + parseInt(p[1], 10); };
 // Días sin sorteos de Quiniela: domingos y estos feriados.
 const SIN_SORTEOS = ['2026-12-25', '2027-01-01'];
-// Horario de cada sorteo, en minutos desde las 00:00.
-const HORARIO = { 'La Previa': 615, 'Primera': 720, 'Matutina': 900, 'Vespertina': 1080, 'Nocturna': 1260 };
-// El 24 y el 31 de diciembre hay solo tres sorteos y más temprano (así salieron en los extractos oficiales de 2025 y 2026).
-const HORARIO_FIESTAS = { 'La Previa': 615, 'Primera': 780, 'Nocturna': 900 };
-const esFiestas = (k) => /-12-(24|31)$/.test(k);
-const horarioDe = (k) => esFiestas(k) ? HORARIO_FIESTAS : HORARIO;
-const horaTxt = (m) => dos(Math.floor(m / 60)) + ':' + dos(m % 60);
+// Días con sorteos de menos y horarios adelantados (24 y 31 de diciembre). El 24/12 la Primera salió 13:00 y la Nocturna 15:00
+// según el extracto oficial. Para el 31/12 la Lotería lista los mismos tres sorteos: se cierra con el horario más temprano, por las dudas.
+const TRES = ['Previa', 'Primera', 'Nocturna'];
+const DIAS_CORTOS = {
+'2026-12-24': { sorteos: TRES, horas: { Primera: '13:00 hs', Nocturna: '15:00 hs' }, min: { Primera: 780, Nocturna: 900 }, cierres: { Primera: 690, Nocturna: 870 } },
+'2026-12-31': { sorteos: TRES, horas: { Primera: 'horario especial', Nocturna: 'horario especial' }, min: { Primera: 780, Nocturna: 900 }, cierres: { Primera: 690, Nocturna: 870 } }
+};
+const seSorteaEl = (k, n) => !DIAS_CORTOS[k] || DIAS_CORTOS[k].sorteos.indexOf(n === 'La Previa' ? 'Previa' : n) !== -1;
+const cierreDe = (k, n) => (DIAS_CORTOS[k] && DIAS_CORTOS[k].cierres[n]) || CIERRES[n];
 const haySorteos = (k) => diaSemana(k) !== 0 && SIN_SORTEOS.indexOf(k) === -1;
 const sumarDia = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const hoySortea = haySorteos(hoyKey);
 let proxKey = sumarDia(hoyKey, 1);
 while (!haySorteos(proxKey)) { proxKey = sumarDia(proxKey, 1); }
-const chipOff = (label) => ({ label: label, on: false, off: true, cursor: 'not-allowed', bg: '#F3F0E6', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} });
-// Cierre por la web: media hora antes de cada sorteo (en la agencia es 15 minutos antes).
-const CIERRE_WEB = 30;
+const chipOff = (label) => ({ label: label, on: false, off: true, cursor: 'not-allowed', bg: '#F3EFE5', fg: '#4A5650', borde: '#E2DCCD', toggle: () => {} });
+// Cierre por la web: media hora antes de cada sorteo (en la agencia es 15 minutos antes). Minutos desde las 00:00.
+const CIERRES = { 'La Previa': 585, 'Primera': 690, 'Matutina': 870, 'Vespertina': 1050, 'Nocturna': 1230 };
 const sorteosNom = ['La Previa', 'Primera', 'Matutina', 'Vespertina', 'Nocturna'];
 // Un sorteo se puede pedir si es de hoy y no cerró, o si es de un día que viene con sorteos.
-const abiertoEn = (k, n) => {
-const hora = horarioDe(k)[n];
-if (!hora || !haySorteos(k)) { return false; }
-return k > hoyKey || (k === hoyKey && minAhora < hora - CIERRE_WEB);
-};
+const abiertoEn = (k, n) => seSorteaEl(k, n) && (k > hoyKey ? haySorteos(k) : (k === hoyKey && hoySortea && minAhora < cierreDe(k, n)));
 const hoyAbiertos = sorteosNom.filter((n) => abiertoEn(hoyKey, n));
 // Día de la jugada: hoy, o el próximo día con sorteos (de noche, o si hoy ya cerró todo, queda solo el próximo).
 const diaQ = st.diaQ === 'prox' || !hoyAbiertos.length ? 'prox' : 'hoy';
@@ -953,7 +1133,7 @@ Object.assign({ label: (proxEsManana ? 'Mañana · ' : '') + fechaCorta(proxKey)
 const sorteoAbierto = (n) => abiertoEn(diaKey, n);
 const sorteosAbiertos = sorteosNom.filter(sorteoAbierto);
 const sorteosSel = (st.sorteos || []).filter(sorteoAbierto);
-const sorteosChips = sorteosNom.map((n) => !sorteoAbierto(n) ? chipOff(n + (horarioDe(diaKey)[n] ? ' · cerró' : ' · no sortea')) : Object.assign({ label: n, off: false, cursor: 'pointer' }, chip(sorteosSel.indexOf(n) !== -1), {
+const sorteosChips = sorteosNom.map((n) => !sorteoAbierto(n) ? chipOff(n + (seSorteaEl(diaKey, n) ? ' · cerró' : ' · no sortea')) : Object.assign({ label: n, off: false, cursor: 'pointer' }, chip(sorteosSel.indexOf(n) !== -1), {
 toggle: () => this.setState({ sorteos: sorteosSel.indexOf(n) !== -1 ? sorteosSel.filter((x) => x !== n) : sorteosNom.filter((x) => x === n || sorteosSel.indexOf(x) !== -1) })
 }));
 // Quinielas que no sortean en todos los turnos.
@@ -1105,12 +1285,11 @@ detalleIt = 'Para ' + diaTexto(fechaIt) + '\n' + (it.lineas || []).map((l) => '�
 const cerrado = js.find((j) => !abiertoEn(fechaIt, j.s));
 if (fechaIt < hoyKey) { error = 'Esta jugada era para el ' + fechaCorta(fechaIt) + ' y ya pasó. Quitala o editala.'; }
 else if (!haySorteos(fechaIt)) { error = 'El ' + fechaCorta(fechaIt) + ' no hay sorteos de Quiniela. Quitá esta jugada o editala.'; }
-else if (cerrado && !horarioDe(fechaIt)[cerrado.s]) { error = 'El ' + fechaCorta(fechaIt) + ' no se sortea la ' + cerrado.s + '. Quitá esta jugada o editala.'; }
 else if (cerrado) { error = 'El sorteo ' + cerrado.s + ' ya cerró. Quitá esta jugada o editala.'; }
 } else {
 detalleIt = typeof it.detalle === 'string' && it.detalle ? it.detalle : 'Números: ' + it.numeros;
-// Jugadas guardadas de un sorteo especial que ya no se ofrece.
-if (!otros.some((o) => o.id === it.juego)) { error = 'Este sorteo ya pasó. Quitá esta jugada.'; }
+// Un juego que ya no se ofrece (por ejemplo, un extraordinario que ya se sorteó) no se puede mandar.
+if (ORDEN_JUEGO.indexOf(it.juego) === -1) { error = 'Ese sorteo ya pasó. Quitá esta jugada.'; }
 }
 return {
 repetir: it.raw ? repetirEn(otros.find((o) => o.id === it.juego), it.raw.sel, true) : [],
@@ -1159,10 +1338,12 @@ const ext = this.extractos();
 const cab = (typeof this.cabezas === 'function' ? this.cabezas() : null) || {};
 const OTRAS_LOTERIAS = ['Ciudad', 'Santa Fe', 'Córdoba', 'Entre Ríos', 'Montevideo'];
 const anteriorKey = Object.keys(ext).filter((k) => k < hoyKey).sort().pop() || null;
+const SORTEOS_BASE = [{ nombre: 'Previa', largo: 'La Previa', hora: '10:15', min: 615 }, { nombre: 'Primera', largo: 'Primera', hora: '12:00', min: 720 }, { nombre: 'Matutina', largo: 'Matutina', hora: '15:00', min: 900 }, { nombre: 'Vespertina', largo: 'Vespertina', hora: '18:00', min: 1080 }, { nombre: 'Nocturna', largo: 'Nocturna', hora: '21:00', min: 1260 }];
 const resTab = st.resTab || (hoySortea || !anteriorKey ? 'hoy' : 'anterior');
 const verKey = resTab === 'anterior' && anteriorKey ? anteriorKey : hoyKey;
 const esHoy = verKey === hoyKey;
-const SORTEOS = sorteosNom.filter((n) => horarioDe(verKey)[n]).map((n) => ({ nombre: n === 'La Previa' ? 'Previa' : n, largo: n, hora: horaTxt(horarioDe(verKey)[n]), min: horarioDe(verKey)[n] }));
+const corto = DIAS_CORTOS[verKey] || { horas: {}, min: {} };
+const SORTEOS = SORTEOS_BASE.filter((so) => seSorteaEl(verKey, so.nombre)).map((so) => Object.assign({}, so, { min: corto.min[so.nombre] || so.min, hora: corto.horas[so.nombre] || (so.hora + ' hs') }));
 const datosDia = ext[verKey] || {};
 const estado = (so) => {
 const d = datosDia[so.nombre];
@@ -1192,18 +1373,18 @@ cabeza: nums[0] || '',
 resto: nums.slice(1).map((n, i) => ({ pos: i + 2, num: n })),
 esVivo: vivo,
 esGris: !nums.length && !vivo,
-aviso: e === 'futuro' ? ('Sortea a las ' + so.hora + ' hs.') : (e === 'camino' ? 'Ya se sorteó. Los números aparecen apenas los publique la Lotería.' : 'Sin datos de este sorteo.'),
+aviso: e === 'futuro' ? (/^\d/.test(so.hora) ? 'Sortea a las ' + so.hora + '.' : 'Hoy tiene horario especial por fin de año.') : (e === 'camino' ? 'Ya se sorteó. Los números aparecen apenas los publique la Lotería.' : 'Sin datos de este sorteo.'),
 fondo: nums.length || vivo ? '#FFFFFF' : 'transparent',
 trazo: nums.length || vivo ? 'solid' : 'dashed',
-borde: vivo ? '#9B1C1C' : (nums.length ? '#1F5135' : '#9AA59E')
+borde: vivo ? '#9B1C1C' : (nums.length ? '#1F5135' : '#7F8B84')
 };
 });
 const resSinSorteo = esHoy && !hoySortea;
 const resHayOtras = resCartas.some((c) => c.tieneOtras);
-const claveFiestas = [hoyKey, proxKey].find((k) => esFiestas(k) && haySorteos(k));
-const avisoFiestas = claveFiestas ? ('El ' + fechaCorta(claveFiestas) + ' hay horario especial: ' + sorteosNom.filter((n) => HORARIO_FIESTAS[n]).map((n) => n + ' ' + horaTxt(HORARIO_FIESTAS[n])).join(' · ') + ' hs. No hay Matutina ni Vespertina.') : '';
 return {
-fiesta: Date.now() < FIESTA_HASTA,
+...valoresFiesta(),
+anio: partes.year,
+serif: "'Libre Caslon Text', Georgia, serif",
 avisoComprobante: AVISO_COMPROBANTE,
 primary: this.props.primary ?? '#1F5135',
 palpito: palpito,
@@ -1220,9 +1401,6 @@ formasAccion: formasAbierta ? 'Cerrar' : 'Ver',
 formasRot: formasAbierta ? 'rotate(180deg)' : 'rotate(0deg)',
 toggleFormas: () => this.setState({ formas: !formasAbierta }),
 juegos: juegos,
-tablaSorteos: sorteosNom.map((n) => ({ nombre: n, hora: horaTxt(HORARIO[n]) })),
-hayAvisoFiestas: !!avisoFiestas,
-avisoFiestas: avisoFiestas,
 resDias: resDias,
 resFecha: fechaLarga(verKey),
 resHayVivo: esHoy && hoySortea && SORTEOS.some((so) => estado(so) === 'vivo'),
@@ -1239,7 +1417,7 @@ puedeAgregar: lineasSt.length < 8,
 agregarLinea: () => this.setState({ lineas: lineasSt.concat([nuevaLinea()]) }),
 sorteosChips: sorteosChips,
 diasChips: diasChips,
-sorteosAyuda: (esFiestas(diaKey) ? avisoFiestas + ' ' : '') + (diaQ === 'prox' ? ('Tu jugada queda para ' + diaTexto(proxKey) + '. La podés mandar ahora o dejarla en el carrito y mandarla antes del cierre.') : 'Por la web, cada sorteo cierra media hora antes. Los que ya cerraron no se pueden elegir.'),
+sorteosAyuda: DIAS_CORTOS[diaKey] ? 'Por las fiestas ese día sortean solo La Previa, Primera y Nocturna, y la Nocturna se adelanta a la tarde. Por eso cerramos antes.' : diaQ === 'prox' ? ('Tu jugada queda para ' + diaTexto(proxKey) + '. La podés mandar ahora o dejarla en el carrito y mandarla antes del cierre.') : 'Por la web, cada sorteo cierra media hora antes. Los que ya cerraron no se pueden elegir.',
 quinielasChips: quinielasChips,
 otrosChips: otrosChips,
 otroConsigna: otro.elige ? ('Elegí hasta ' + otro.elige + ' números del ' + dos(otro.min) + ' al ' + dos(otro.max) + ' o jugá al azar') : ('Elegí ' + otro.cant + ' números del ' + dos(otro.min) + ' al ' + dos(otro.max)),
