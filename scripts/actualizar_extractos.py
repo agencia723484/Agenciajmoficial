@@ -9,7 +9,7 @@ guardado. Conserva los últimos DIAS_A_GUARDAR días.
 import json, re, sys, urllib.request
 from pathlib import Path
 
-URL = "https://www.loteria.gba.gob.ar/index.php/resultados"
+URL = "https://loteria.gba.gob.ar/index.php/resultados"
 ARCHIVO = Path(__file__).resolve().parent.parent / "data" / "extractos.json"
 DIAS_A_GUARDAR = 7
 NOMBRES = {
@@ -52,14 +52,27 @@ def leer(html):
     return salida
 
 
-def main():
+def sorteos_del_dia(html, fecha):
+    """Sorteos que la página oficial lista para esa fecha (AAAA-MM-DD), estén o no publicados."""
+    a, m, d = fecha.split("-")
+    vistos = []
+    for bloque in re.split(r'<div class="sorteo">', html.split('class="contenedorExtractos"')[0])[1:]:
+        titulo = re.search(r"<h3>\s*(.*?)\s*<", bloque, re.S)
+        dia = re.search(r'class="fechaSorteo">\s*(\d{2}/\d{2}/\d{4})\s*<', bloque)
+        nombre = titulo and NOMBRES.get(re.sub(r"^quiniela\s+", "", titulo.group(1).strip(), flags=re.I).lower())
+        if nombre and dia and dia.group(1) == f"{d}/{m}/{a}":
+            vistos.append(nombre)
+    return vistos
+
+
+def main(html=None):
     actual = {}
     if ARCHIVO.exists():
         try:
             actual = json.loads(ARCHIVO.read_text(encoding="utf-8"))
         except ValueError:
             actual = {}
-    nuevos = leer(bajar(URL))
+    nuevos = leer(html if html is not None else bajar(URL))
     cambios = 0
     for fecha, sorteos in nuevos.items():
         for sorteo, lista in sorteos.items():
