@@ -89,6 +89,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #E3B341;outline-offset:3p
 .hero-parrafo{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.cta,.cta-brillo::before,.cta-estrella{animation:none;transition:none}.cta::after{animation:none;opacity:.6}.cta-brillo::before{opacity:0}.cta-estrella{opacity:.9}}
+/* Botón flotante de WhatsApp: se mueve con src/whatsapp.js */
+.wa-flota{position:fixed;right:12px;bottom:12px;z-index:60;box-sizing:border-box;width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#1E9E4C;border:2px solid #FFFFFF;box-shadow:0 6px 18px rgba(0,0,0,.35);color:#FFFFFF;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;transition:left .2s ease-out,top .2s ease-out}
+.wa-flota:hover{color:#FFFFFF;background:#178A40}
+.wa-arrastrando{cursor:grabbing;transition:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.wa-cartel{position:absolute;right:68px;top:50%;transform:translateY(-50%);padding:8px 12px;border-radius:8px;background:#17211B;color:#FFFFFF;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;animation:wa-cartel 7s ease 2.5s 1}
+.wa-izq .wa-cartel{right:auto;left:68px}
+.wa-conocido .wa-cartel,.wa-arrastrando .wa-cartel{display:none}
+@keyframes wa-cartel{0%,100%{opacity:0;visibility:hidden}8%,92%{opacity:1;visibility:visible}}
+@media (prefers-reduced-motion: reduce){.wa-flota{transition:none}}
 </style>
 </helmet>
 <div style="width: 100%; background: #FBF9F4; color: #17211B; font-family: 'Archivo', system-ui, sans-serif; font-size: 18px; line-height: 1.55">
@@ -567,7 +576,7 @@ Agregar otro número
 <button type="button" aria-pressed="{{item.on}}" aria-disabled="{{item.off}}" onClick="{{item.toggle}}" style="min-height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid {{item.borde}}; background: {{item.bg}}; color: {{item.fg}}; font-family: inherit; font-size: 17px; font-weight: 800; cursor: {{item.cursor}}">{{item.label}}</button>
 </sc-for>
 </div>
-<span style="font-size: 15px; color: #4A5650">Montevideo sortea solo en la Matutina y la Nocturna.</span>
+<span style="font-size: 15px; color: #4A5650">Montevideo sortea solo en la Matutina y la Nocturna. Los sábados, solo en la Nocturna.</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5650">3 · Día y sorteos</span>
@@ -845,6 +854,10 @@ Enviar mi jugada por WhatsApp
 </div>
 </footer>
 
+<a id="wa-flota" class="wa-flota" href="https://wa.me/5492914357210" target="_blank" rel="noopener noreferrer" draggable="false" aria-label="Escribinos por WhatsApp. Podés mover este botón arrastrándolo o con las flechas.">
+<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3A13 13 0 0 0 4.9 22.7L3 29l6.5-1.8A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.8 1 1-3.700-.2-.4A10.700 10.700 0 1 1 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2l-1 1.200c-.2.2-.4.3-.7.1-1.900-.9-3.100-1.700-4.400-3.800-.3-.6.3-.5 1-1.800.1-.2.1-.4 0-.6l-1-2.400c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.100 1.100-1.100 2.700s1.200 3.100 1.300 3.300c.2.2 2.300 3.500 5.600 4.900 2.100.9 2.900 1 3.900.8.6-.1 1.900-.8 2.200-1.500.3-.8.3-1.400.2-1.500-.1-.2-.3-.3-.6-.5z"></path></svg>
+<span class="wa-cartel" aria-hidden="true">¿Te tapa algo? Arrastrame</span>
+</a>
 <sc-if value="{{barraVisible}}" hint-placeholder-val="{{ false }}">
 <div class="barra-espacio" aria-hidden="true"></div>
 </sc-if>
@@ -1138,7 +1151,11 @@ toggle: () => this.setState({ sorteos: sorteosSel.indexOf(n) !== -1 ? sorteosSel
 }));
 // Quinielas que no sortean en todos los turnos.
 const SOLO_EN = { 'Montevideo': ['Matutina', 'Nocturna'] };
-const juegaEn = (q, s) => !SOLO_EN[q] || SOLO_EN[q].indexOf(s) !== -1;
+// Montevideo: los sábados sortea solo en la Nocturna, y hay fechas sueltas sin sorteo (programa mensual de la Lotería).
+const MONTEVIDEO_NO = ['2027-01-06'];
+const libraEl = (k, q, s) => q === 'Montevideo' && (MONTEVIDEO_NO.indexOf(k) !== -1 || (diaSemana(k) === 6 && s !== 'Nocturna'));
+const juegaEnDia = (k, q, s) => !libraEl(k, q, s) && (!SOLO_EN[q] || SOLO_EN[q].indexOf(s) !== -1);
+const juegaEn = (q, s) => juegaEnDia(diaKey, q, s);
 const baseSorteos = sorteosSel.length ? sorteosSel : sorteosAbiertos;
 const quinielaDisponible = (q) => !baseSorteos.length || baseSorteos.some((s) => juegaEn(q, s));
 const quinielasNom = ['Provincia', 'Ciudad', 'Córdoba', 'Santa Fe', 'Entre Ríos', 'Montevideo'];
@@ -1286,6 +1303,7 @@ const cerrado = js.find((j) => !abiertoEn(fechaIt, j.s));
 if (fechaIt < hoyKey) { error = 'Esta jugada era para el ' + fechaCorta(fechaIt) + ' y ya pasó. Quitala o editala.'; }
 else if (!haySorteos(fechaIt)) { error = 'El ' + fechaCorta(fechaIt) + ' no hay sorteos de Quiniela. Quitá esta jugada o editala.'; }
 else if (cerrado) { error = 'El sorteo ' + cerrado.s + ' ya cerró. Quitá esta jugada o editala.'; }
+else if (js.some((j) => (j.qs || []).some((q) => libraEl(fechaIt, q, j.s)))) { error = 'Montevideo no sortea ' + (diaSemana(fechaIt) === 6 ? 'en la Matutina de los sábados' : 'el ' + fechaCorta(fechaIt)) + '. Quitá esta jugada o editala.'; }
 } else {
 detalleIt = typeof it.detalle === 'string' && it.detalle ? it.detalle : 'Números: ' + it.numeros;
 // Un juego que ya no se ofrece (por ejemplo, un extraordinario que ya se sorteó) no se puede mandar.
