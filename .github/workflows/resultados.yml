@@ -1,11 +1,15 @@
 name: Actualizar resultados de la Quiniela
-# Lee el extracto oficial de la Lotería de la Provincia y lo guarda en
-# data/extractos.json. Corre cada 10 minutos en el horario de los sorteos
-# (de lunes a sábado, de 10 a 22 hs de Argentina).
+# Lee los resultados y los guarda en data/. Una corrida se queda vigilando y
+# publica cada 5 minutos entre las 9 y las 23 hs (ver scripts/vigilar.sh).
 on:
   schedule:
-    - cron: '*/10 13-23 * * 1-6'   # 10:00 a 20:59 hs (Argentina = UTC-3)
-    - cron: '*/10 0-1 * * 0,2-6'   # 21:00 a 22:59 hs (ya es el día siguiente en UTC)
+    # Hora UTC (Argentina = UTC-3). Muchas chances de arranque porque GitHub atrasa
+    # u omite corridas; si ya hay una vigilando, la nueva espera y toma la posta.
+    - cron: '13 8-23 * * 1-6'     # 5:13 a 20:13 hs
+    - cron: '13 0-4 * * 0,2-6'    # 21:13 a 1:13 hs
+  push:                           # al publicar un cambio del robot, corre enseguida
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/resultados.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,20 +19,13 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - name: Leer el extracto oficial
-        run: python3 scripts/actualizar_extractos.py
-      - name: Leer las cabezas de las otras loterías
-        run: python3 scripts/actualizar_cabezas.py || true
-      - name: Rearmar la página
-        run: python3 scripts/construir.py
-      - name: Guardar si hay números nuevos
+        with:
+          ref: main
+      - name: Preparar el lector de PDF
         run: |
-          if git diff --quiet; then echo "Sin cambios"; exit 0; fi
-          git config user.name "robot-resultados"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/extractos.json data/cabezas.json app.js
-          git commit -m "Resultados de la Quiniela $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
-          git push
+          pip install --quiet pypdf==6.21.4 || echo "AVISO: sin pypdf no se puede repasar con los PDF oficiales"
+      - name: Vigilar los sorteos y publicar
+        run: bash scripts/vigilar.sh

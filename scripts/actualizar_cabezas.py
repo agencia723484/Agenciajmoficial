@@ -3,8 +3,9 @@
 agencia (Ciudad, Santa Fe, Córdoba, Entre Ríos y Montevideo) y las guarda en
 data/cabezas.json para que la web las muestre como información.
 
-Fuente: la tabla "Quiniela de hoy · todas las cabezas" de numerosconsuerte.com.ar
-(no es una página oficial). Para no mostrar datos equivocados, el día se toma
+Fuente durante el día: la tabla de cabezas de la portada de numerosconsuerte.com.ar
+(no es una página oficial; al día siguiente completar_oficiales.py la repasa con los
+PDF de la Lotería). Para no mostrar datos equivocados, el día se toma
 solo si la fila de Provincia de esa tabla coincide con el extracto oficial que
 ya guardó actualizar_extractos.py.
 
@@ -25,8 +26,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 ARCHIVO = RAIZ / "data" / "cabezas.json"
 EXTRACTOS = RAIZ / "data" / "extractos.json"
 DIAS_A_GUARDAR = 7
-# Columnas de la tabla → sorteo.
-COLUMNAS = {"10 a 11": "Previa", "11 a 14": "Primera", "14 a 16": "Matutina", "17 a 20": "Vespertina", "21 a 23": "Nocturna"}
+# Columnas de la tabla → sorteo (el encabezado dice "PREV hasta 11", "PRIM 11 a 14", etc.).
+COLUMNAS = {"prev": "Previa", "prim": "Primera", "mat": "Matutina", "vesp": "Vespertina", "noct": "Nocturna"}
 # Filas de la tabla → nombre en la web (solo las quinielas que se juegan en la agencia).
 LOTERIAS = {"ciudad": "Ciudad", "provincia": "Provincia", "santa fe": "Santa Fe", "cordoba": "Córdoba", "entre rios": "Entre Ríos", "montevideo": "Montevideo"}
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -50,13 +51,13 @@ def texto_celda(celda):
 def leer(html):
     """Devuelve (fecha AAAA-MM-DD, {lotería: {sorteo: cabeza}}) o (None, {})."""
     m = re.search(r"resultados del \w+ (\d{1,2}) de (\w+) de (\d{4})", simple(html))
-    tabla = re.search(r'<table class="tabla-quinielas">(.*?)</table>', html, re.S)
+    tabla = re.search(r'<table class="ncs-t">(.*?)</table>', html, re.S)
     if not m or not tabla or m.group(2) not in MESES:
         return None, {}
     fecha = f"{m.group(3)}-{MESES.index(m.group(2)) + 1:02d}-{int(m.group(1)):02d}"
     tabla = tabla.group(1)
     encabezado = [simple(texto_celda(c)) for c in re.findall(r"<th[^>]*>(.*?)</th>", tabla, re.S)]
-    sorteos = [COLUMNAS.get(c) for c in encabezado[1:]]
+    sorteos = [COLUMNAS.get(c.split(" ")[0]) for c in encabezado[1:]]
     if sorted(s for s in sorteos if s) != sorted(COLUMNAS.values()):
         return None, {}  # cambió la tabla: mejor no adivinar
     datos = {}
@@ -64,7 +65,9 @@ def leer(html):
         celdas = [simple(texto_celda(c)) for c in re.findall(r"<td[^>]*>(.*?)</td>", fila, re.S)]
         if len(celdas) != len(sorteos) + 1 or celdas[0] not in LOTERIAS:
             continue
-        cabezas = {s: v for s, v in zip(sorteos, celdas[1:]) if s and re.fullmatch(r"\d{4}", v)}
+        # Una celda puede traer un sorteo extra después ("3559 Turista 4962"): vale el primer número.
+        # Montevideo sale acá con 3 cifras: se espera al extracto oficial, que trae las 4.
+        cabezas = {s: v[:4] for s, v in zip(sorteos, celdas[1:]) if s and re.match(r"\d{4}(?!\d)", v)}
         if cabezas:
             datos[LOTERIAS[celdas[0]]] = cabezas
     return fecha, datos
@@ -85,6 +88,13 @@ def main():
     if not fecha or not datos:
         print("AVISO: no se encontró la tabla de cabezas", file=sys.stderr)
         return
+    # Un día ya repasado con los PDF oficiales no se toca: esta tabla puede traer errores.
+    try:
+        if fecha in json.loads((RAIZ / "data" / "repasados.json").read_text(encoding="utf-8")):
+            print(f"Cabezas del {fecha}: ya están repasadas con los extractos oficiales.")
+            return
+    except (OSError, ValueError):
+        pass
     # Control: la fila de Provincia tiene que coincidir con el extracto oficial.
     try:
         oficial = json.loads(EXTRACTOS.read_text(encoding="utf-8")).get(fecha, {})

@@ -13,9 +13,17 @@ Juan Molina 256, Bahía Blanca. Se publica en **https://agenciajmoficial.com.ar*
 
 ## Resultados automáticos
 
-El robot `.github/workflows/resultados.yml` corre cada 10 minutos de lunes a sábado,
-de 10 a 23 hs, lee el extracto oficial en loteria.gba.gob.ar y guarda los números nuevos.
-La página los vuelve a pedir cada 2 minutos.
+El robot `.github/workflows/resultados.yml` corre de lunes a sábado. Una vez en marcha se queda
+vigilando de 9 a 23 hs: cada 5 minutos lee el extracto oficial en loteria.gba.gob.ar y publica los
+números nuevos. La página los vuelve a pedir cada 2 minutos.
+
+Además repasa los días anteriores con los extractos oficiales en PDF (`scripts/completar_oficiales.py`)
+y completa o corrige lo que haya faltado. Si los datos quedan atrasados, la corrida termina en rojo y
+GitHub avisa por correo.
+
+Los precios no los carga ningún robot: están en `fuente/Main.dc.html` (lista `juegos`).
+
+El saludo de Año Nuevo y los fuegos (`src/fuegos.js`) se van solos en la fecha `FIESTA_HASTA`.
 
 **Plan B:** si algún día el robot no lee bien, en GitHub entrá a
 *Actions → Cargar un sorteo a mano → Run workflow*, elegí el sorteo y pegá los 20 números.

@@ -4,76 +4,11 @@ const AVISO_COMPROBANTE = {
 principal: 'Sin comprobante, tu jugada NO se carga.',
 apoyo: 'Enviá tu comprobante apenas te confirmemos el monto.'
 };
-// ===== GUIRNALDAS NAVIDEÑAS (inicio) =====
-// Para sacarlas después de las fiestas: poner GUIRNALDAS = false (o borrar los bloques marcados "GUIRNALDAS").
-const GUIRNALDAS = true;
-const GUIR_VALORES = (function () {
-// Azar con semilla fija: la tira sale siempre igual (curvas y colores irregulares pero estables).
-let s = 20261225;
-const r = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-const n1 = (v) => Math.round(v * 10) / 10;
-// Paleta cálida clásica: predomina el blanco cálido / ámbar.
-const COLORES = [
-{ k: 'calido', claro: '#FFF8E6', medio: '#FFDC96', borde: '#D9A040', luz: '#FFD98A' },
-{ k: 'ambar', claro: '#FFE9BC', medio: '#F2B552', borde: '#B9701C', luz: '#FFC163' },
-{ k: 'rojo', claro: '#FFC9B8', medio: '#CF4B3C', borde: '#7E1D17', luz: '#FF7A5C' },
-{ k: 'verde', claro: '#D3F0CF', medio: '#3F9A5A', borde: '#1C5530', luz: '#7EE09A' },
-{ k: 'azul', claro: '#D5E3FF', medio: '#4F7FC9', borde: '#233F78', luz: '#8FB4FF' },
-{ k: 'dorado', claro: '#FFF2C2', medio: '#DDB04A', borde: '#9C6E17', luz: '#FFD766' }
-];
-const PESOS = ['calido', 'calido', 'calido', 'ambar', 'ambar', 'rojo', 'verde', 'azul', 'dorado'];
-const col = (k) => COLORES.find((c) => c.k === k);
-const elegirColor = () => col(PESOS[Math.floor(r() * PESOS.length)]);
-const elegirGrupo = () => { const v = r(); return v < 0.07 ? 4 : [0, 1, 2, 3, 5][Math.floor(r() * 5)]; };
-const foco = (x, y, ang) => { const c = elegirColor(); return { tf: 'translate(' + n1(x) + ' ' + n1(y) + ') rotate(' + n1(ang) + ')', vidrio: 'url(#guir-v-' + c.k + ')', halo: 'url(#guir-h-' + c.k + ')', g: elegirGrupo() }; };
-const agrupar = (focos) => [0, 1, 2, 3, 4, 5].map((g) => ({ clase: 'guir-g' + g, focos: focos.filter((f) => f.g === g) })).filter((x) => x.focos.length);
-// Tira de arriba: tramos que cuelgan por su peso, de largo y caída distintos.
-let x0 = -30, y0 = 4 + r() * 3, cable = 'M' + n1(x0) + ' ' + n1(y0);
-const focos = [];
-while (x0 < 2430) {
-const x1 = x0 + 150 + r() * 60, y1 = 4 + r() * 3, caida = 14 + r() * 9;
-const cx = (x0 + x1) / 2 + (r() - 0.5) * 14, cy = (y0 + y1) / 2 + 2 * caida;
-cable += ' Q' + n1(cx) + ' ' + n1(cy) + ' ' + n1(x1) + ' ' + n1(y1);
-[0.2, 0.5, 0.8].forEach((tb) => {
-const t = tb + (r() - 0.5) * 0.09, u = 1 - t;
-const px = u * u * x0 + 2 * u * t * cx + t * t * x1, py = u * u * y0 + 2 * u * t * cy + t * t * y1;
-const dx = 2 * u * (cx - x0) + 2 * t * (x1 - cx), dy = 2 * u * (cy - y0) + 2 * t * (y1 - cy);
-focos.push(foco(px, py + 0.5, Math.atan2(dy, dx) * 180 / Math.PI * 0.4 + (r() - 0.5) * 12));
-});
-x0 = x1; y0 = y1;
-}
-// Tiras de los costados (solo compu grande): bajan por el marco y se comban hacia adentro.
-const lado = () => {
-let yA = 0, c = 'M6 0';
-const fs = [];
-while (yA < 320) {
-const yB = yA + 58 + r() * 22, comba = 7 + r() * 4, ccx = 6 + 2 * comba, ccy = (yA + yB) / 2;
-c += ' Q' + n1(ccx) + ' ' + n1(ccy) + ' 6 ' + n1(yB);
-[0.34, 0.72].forEach((tb) => {
-const t = tb + (r() - 0.5) * 0.08, u = 1 - t;
-const px = u * u * 6 + 2 * u * t * ccx + t * t * 6, py = u * u * yA + 2 * u * t * ccy + t * t * yB;
-fs.push(foco(px, py, (r() - 0.5) * 16));
-});
-yA = yB;
-}
-return { cable: c, focos: fs };
-};
-const izq = lado(), der = lado();
-return {
-guirnaldas: GUIRNALDAS,
-guirColores: COLORES.map((c) => ({ idV: 'guir-v-' + c.k, idH: 'guir-h-' + c.k, claro: c.claro, medio: c.medio, borde: c.borde, luz: c.luz })),
-guirCable: cable,
-guirFocos: focos,
-guirGrupos: agrupar(focos),
-guirLadoCable: izq.cable,
-guirLadoFocos: izq.focos,
-guirLadoGrupos: agrupar(izq.focos),
-guirLadoCable2: der.cable,
-guirLadoFocos2: der.focos,
-guirLadoGrupos2: agrupar(der.focos)
-};
-})();
-// ===== GUIRNALDAS NAVIDEÑAS (fin) =====
+// ===== SALUDO DE AÑO NUEVO =====
+// El cartel "¡Feliz 2027!" y los fuegos artificiales se muestran hasta esta fecha y después se van solos.
+const FIESTA_HASTA = new Date('2027-02-01T00:00:00-03:00').getTime();
+// Los fuegos se dibujan en src/fuegos.js.
+const encenderFuegos = () => { if (window.FuegosJM) { window.FuegosJM.iniciar(document.getElementById('fuegos')); } };
 class Component extends DCLogic {
 roll() {
 return String(Math.floor(Math.random() * 100)).padStart(2, '0');
@@ -92,6 +27,7 @@ this._palTimers.push(setTimeout(() => this.setState({ palGiro: this.roll() }), e
 this._palTimers.push(setTimeout(() => this.setState({ palFase: 'listo', palpito: final }), espera + 250));
 }
 componentDidMount() {
+encenderFuegos();
 this._reloj = setInterval(() => this.forceUpdate(), 30000);
 // Carrito: se recupera del navegador (no se guarda en ningún servidor).
 try {
@@ -132,12 +68,10 @@ const suenosAbierta = !!(this.state && this.state.suenos);
 const formasAbierta = !!(this.state && this.state.formas);
 const primaryColor = this.props.primary ?? '#1F5135';
 const juegoAbierto = (this.state && this.state.juego) || null;
-// Esta semana el Quini 6 es el sorteo extraordinario de Navidad (Tradicional + Revancha + Siempre Sale).
-const q6SemanaNavidad = Date.now() < new Date('2026-12-20T21:00:00-03:00').getTime();
 const juegos = [
 { id: 'quiniela', nombre: 'Quiniela', alt: 'Logo de Quiniela Provincia', logo: 'img/quiniela.png', precio: 'Mínimo $100', desc: 'Elegís un número de una a cuatro cifras y en qué ubicación lo jugás. No tiene tope, y el premio lo cobrás acá, sea el monto que sea.' },
 { id: 'quinielaplus', nombre: 'Quiniela Plus', alt: 'Logo de Quiniela Plus', logo: 'img/quiniela-plus.png', precio: '$1.000', desc: 'Elegís 8 números del 00 al 99 y con la misma jugada participás en Plus, Súper Plus y Chance Plus. Tiene premio con 5, 6, 7 y 8 aciertos. Sale con la Nocturna.' },
-{ id: 'quini6', nombre: 'Quini 6', alt: 'Logo de Quini 6', logo: 'img/quini6.png', precio: q6SemanaNavidad ? '$8.000' : '$4.000', desc: q6SemanaNavidad ? 'Elegís 6 números del 00 al 45. Esta semana se juega el sorteo extraordinario de Navidad (domingo 20/12): Tradicional $2.000 + Revancha $1.000 + Siempre Sale $5.000 = $8.000.' : 'Elegís 6 números del 00 al 45 y participás en cuatro modalidades. Sortea miércoles y domingos.' },
+{ id: 'quini6', nombre: 'Quini 6', alt: 'Logo de Quini 6', logo: 'img/quini6.png', precio: '$4.000', desc: 'Elegís 6 números del 00 al 45 y participás en cuatro modalidades. Sortea miércoles y domingos.' },
 { id: 'telekino', nombre: 'Telekino', alt: 'Logo de Telekino', logo: 'img/telekino.png', precio: '$4.000', desc: 'Elegís hasta 3 números del 1 al 25 y el resto sale al azar, o lo jugás todo al azar. Sortea los domingos.' },
 { id: 'loto', nombre: 'Loto Plus', alt: 'Logo de Loto Plus', logo: 'img/loto-plus.png', precio: '$4.000', desc: 'Elegís 6 números y además se sortea un Número Plus: si lo acertás, triplica el monto de tu premio. Sortea miércoles y sábados.' },
 { id: 'loto5', nombre: 'Loto 5', alt: 'Logo de Loto 5 Plus', logo: 'img/loto5.png', precio: '$1.200', desc: 'Elegís 5 números del 0 al 36 y salen con ruleta. Sortea los sábados.' },
@@ -162,47 +96,8 @@ const st = this.state || {};
 const fmt = (n) => '$' + Number(n).toLocaleString('es-AR');
 const dos = (n) => String(n).padStart(2, '0');
 const chip = (on) => ({ on: on, bg: on ? primaryColor : '#FFFFFF', fg: on ? '#FFFFFF' : '#17211B', borde: on ? primaryColor : '#9AA59E' });
-// ===== SORTEOS DE NAVIDAD (inicio) =====
-// Se dejan de ofrecer solos: el aviso se ve hasta la hora del sorteo y por la web las jugadas se toman hasta media hora antes (igual que la Quiniela).
-const ahoraNav = Date.now();
-const CIERRE_PREVIO = 30 * 60000;
-const Q6NAV_SORTEO = new Date('2026-12-20T21:00:00-03:00').getTime();
-const GORDO_SORTEO = new Date('2026-12-23T21:00:00-03:00').getTime();
-const q6navVigente = ahoraNav < Q6NAV_SORTEO;
-const q6navAbierto = ahoraNav < Q6NAV_SORTEO - CIERRE_PREVIO;
-const gordoVigente = ahoraNav < GORDO_SORTEO;
-const gordoAbierto = ahoraNav < GORDO_SORTEO - CIERRE_PREVIO;
-const faltanPara = (fecha) => {
-const d = Math.ceil((new Date(fecha + 'T00:00:00-03:00').getTime() - ahoraNav) / 86400000);
-return d > 1 ? ('Faltan ' + d + ' días') : (d === 1 ? 'Falta 1 día' : '¡Es hoy a las 21!');
-};
-// Quini 6 de Navidad: Tradicional $2.000 + Revancha $1.000 + Siempre Sale $5.000 = $8.000 (la jugada completa, marcada de entrada).
-// Como en el Quini 6 de siempre, Siempre Sale va con Revancha: sacar la Revancha saca también Siempre Sale.
-const Q6NAV_PRECIOS = { tradicional: 2000, revancha: 1000, siempreSale: 5000 };
-const q6Rev = st.q6Rev !== false;
-const q6Sale = q6Rev && st.q6Sale !== false;
-const q6navPrecio = Q6NAV_PRECIOS.tradicional + (q6Rev ? Q6NAV_PRECIOS.revancha : 0) + (q6Sale ? Q6NAV_PRECIOS.siempreSale : 0);
-const q6navModalidades = ['Tradicional ' + fmt(Q6NAV_PRECIOS.tradicional)].concat(q6Rev ? ['Revancha ' + fmt(Q6NAV_PRECIOS.revancha)] : [], q6Sale ? ['Siempre Sale ' + fmt(Q6NAV_PRECIOS.siempreSale)] : []).join(' + ');
-// Gordo de Navidad: billete entero (10 fracciones) o fracciones sueltas, del mismo número.
-const GORDO_PRECIOS = { entero: 80000, fraccion: 8000 };
-const GORDO_MAX = { entero: 5, fraccion: 9 };
-const gTipo = st.gTipo === 'entero' || st.gTipo === 'fraccion' ? st.gTipo : null;
-const gCant = Math.min(Math.max(parseInt(st.gCant, 10) || 1, 1), gTipo ? GORDO_MAX[gTipo] : 9);
-const gNum = typeof st.gNum === 'string' ? st.gNum.replace(/\D/g, '').slice(0, 5) : '';
-const gordoTipoTxt = (t, n) => t === 'entero' ? (n === 1 ? '1 billete entero' : n + ' billetes enteros') : (n === 1 ? '1 fracción (décimo)' : n + ' fracciones (décimos)');
-const gordoNumTxt = gNum.length === 5 ? ('Número: ' + gNum) : (gNum ? ('Que termine en ' + gNum) : 'Número: el que tengan disponible');
-const gordoTipos = ['entero', 'fraccion'].map((t) => Object.assign({
-titulo: t === 'entero' ? 'Billete entero' : 'Fracción',
-sub: t === 'entero' ? 'Las 10 fracciones de un número' : 'Un décimo del billete',
-precio: fmt(GORDO_PRECIOS[t])
-}, chip(gTipo === t), {
-subColor: gTipo === t ? '#FFF4D6' : '#4A5650',
-precioColor: gTipo === t ? '#F2C14E' : '#A3101A',
-pick: () => this.setState({ gTipo: t, gCant: Math.min(gCant, GORDO_MAX[t]) })
-}));
-// ===== SORTEOS DE NAVIDAD (fin) =====
-const modo = st.modo === 'gordo' && !gordoAbierto ? 'quiniela' : (st.modo || 'quiniela');
-const modos = [{ id: 'quiniela', label: 'Quiniela' }, { id: 'otros', label: 'Quini 6, Loto y otros' }].concat(gordoAbierto ? [{ id: 'gordo', label: 'Gordo de Navidad' }] : []).map((m) => Object.assign({}, m, chip(modo === m.id), {
+const modo = st.modo === 'otros' ? 'otros' : 'quiniela';
+const modos = [{ id: 'quiniela', label: 'Quiniela' }, { id: 'otros', label: 'Quini 6, Loto y otros' }].map((m) => Object.assign({}, m, chip(modo === m.id), {
 bg: modo === m.id ? primaryColor : '#FFFFFF', fg: modo === m.id ? '#FFFFFF' : primaryColor,
 pick: () => this.setState({ modo: m.id })
 }));
@@ -232,7 +127,7 @@ tieneError: !!error,
 puedeQuitar: lineasSt.length > 1,
 toggleRedo: () => setCampos(l.id, { redo: !redo, ubic2: ubic2 }),
 setNum2: (e) => setLinea(l.id, 'num2', e.target.value.replace(/\D/g, '').slice(0, 2)),
-ubic2Chips: ['5', '10', '20'].map((u) => parseInt(u, 10) < parseInt(ubic2Min(l.ubic), 10) ? { label: 'A los ' + u, on: false, off: true, cursor: 'not-allowed', bg: '#ECEEE7', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} } : Object.assign({ label: 'A los ' + u, off: false, cursor: 'pointer' }, chip(u === ubic2), {
+ubic2Chips: ['5', '10', '20'].map((u) => parseInt(u, 10) < parseInt(ubic2Min(l.ubic), 10) ? { label: 'A los ' + u, on: false, off: true, cursor: 'not-allowed', bg: '#F3F0E6', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} } : Object.assign({ label: 'A los ' + u, off: false, cursor: 'pointer' }, chip(u === ubic2), {
 toggle: () => setLinea(l.id, 'ubic2', u)
 })),
 setNum: (e) => setLinea(l.id, 'num', e.target.value.replace(/\D/g, '').slice(0, 4)),
@@ -255,17 +150,28 @@ const fechaLarga = (k) => { const d = diaSemana(k); const p = k.split('-'); cons
 const fechaCorta = (k) => { const p = k.split('-'); return DIAS[diaSemana(k)] + ' ' + parseInt(p[2], 10) + '/' + parseInt(p[1], 10); };
 // Días sin sorteos de Quiniela: domingos y estos feriados.
 const SIN_SORTEOS = ['2026-12-25', '2027-01-01'];
+// Horario de cada sorteo, en minutos desde las 00:00.
+const HORARIO = { 'La Previa': 615, 'Primera': 720, 'Matutina': 900, 'Vespertina': 1080, 'Nocturna': 1260 };
+// El 24 y el 31 de diciembre hay solo tres sorteos y más temprano (así salieron en los extractos oficiales de 2025 y 2026).
+const HORARIO_FIESTAS = { 'La Previa': 615, 'Primera': 780, 'Nocturna': 900 };
+const esFiestas = (k) => /-12-(24|31)$/.test(k);
+const horarioDe = (k) => esFiestas(k) ? HORARIO_FIESTAS : HORARIO;
+const horaTxt = (m) => dos(Math.floor(m / 60)) + ':' + dos(m % 60);
 const haySorteos = (k) => diaSemana(k) !== 0 && SIN_SORTEOS.indexOf(k) === -1;
 const sumarDia = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const hoySortea = haySorteos(hoyKey);
 let proxKey = sumarDia(hoyKey, 1);
 while (!haySorteos(proxKey)) { proxKey = sumarDia(proxKey, 1); }
-const chipOff = (label) => ({ label: label, on: false, off: true, cursor: 'not-allowed', bg: '#ECEEE7', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} });
-// Cierre por la web: media hora antes de cada sorteo (en la agencia es 15 minutos antes). Minutos desde las 00:00.
-const CIERRES = { 'La Previa': 585, 'Primera': 690, 'Matutina': 870, 'Vespertina': 1050, 'Nocturna': 1230 };
+const chipOff = (label) => ({ label: label, on: false, off: true, cursor: 'not-allowed', bg: '#F3F0E6', fg: '#4A5650', borde: '#DDE2DA', toggle: () => {} });
+// Cierre por la web: media hora antes de cada sorteo (en la agencia es 15 minutos antes).
+const CIERRE_WEB = 30;
 const sorteosNom = ['La Previa', 'Primera', 'Matutina', 'Vespertina', 'Nocturna'];
 // Un sorteo se puede pedir si es de hoy y no cerró, o si es de un día que viene con sorteos.
-const abiertoEn = (k, n) => k > hoyKey ? haySorteos(k) : (k === hoyKey && hoySortea && minAhora < CIERRES[n]);
+const abiertoEn = (k, n) => {
+const hora = horarioDe(k)[n];
+if (!hora || !haySorteos(k)) { return false; }
+return k > hoyKey || (k === hoyKey && minAhora < hora - CIERRE_WEB);
+};
 const hoyAbiertos = sorteosNom.filter((n) => abiertoEn(hoyKey, n));
 // Día de la jugada: hoy, o el próximo día con sorteos (de noche, o si hoy ya cerró todo, queda solo el próximo).
 const diaQ = st.diaQ === 'prox' || !hoyAbiertos.length ? 'prox' : 'hoy';
@@ -279,7 +185,7 @@ Object.assign({ label: (proxEsManana ? 'Mañana · ' : '') + fechaCorta(proxKey)
 const sorteoAbierto = (n) => abiertoEn(diaKey, n);
 const sorteosAbiertos = sorteosNom.filter(sorteoAbierto);
 const sorteosSel = (st.sorteos || []).filter(sorteoAbierto);
-const sorteosChips = sorteosNom.map((n) => !sorteoAbierto(n) ? chipOff(n + ' · cerró') : Object.assign({ label: n, off: false, cursor: 'pointer' }, chip(sorteosSel.indexOf(n) !== -1), {
+const sorteosChips = sorteosNom.map((n) => !sorteoAbierto(n) ? chipOff(n + (horarioDe(diaKey)[n] ? ' · cerró' : ' · no sortea')) : Object.assign({ label: n, off: false, cursor: 'pointer' }, chip(sorteosSel.indexOf(n) !== -1), {
 toggle: () => this.setState({ sorteos: sorteosSel.indexOf(n) !== -1 ? sorteosSel.filter((x) => x !== n) : sorteosNom.filter((x) => x === n || sorteosSel.indexOf(x) !== -1) })
 }));
 // Quinielas que no sortean en todos los turnos.
@@ -296,19 +202,18 @@ const jugadas = sorteosSel.map((s) => ({ s: s, qs: quinielasSel.filter((q) => ju
 const sorteoVacio = jugadas.find((x) => !x.qs.length);
 const jugadasOk = jugadas.filter((x) => x.qs.length);
 const precioDe = (id) => { const j = juegos.find((x) => x.id === id); return j ? (parseInt(String(j.precio).replace(/\D/g, ''), 10) || 0) : 0; };
-const otros = (q6navAbierto ? [{ id: 'quini6nav', nombre: 'Quini 6 de Navidad', cant: 6, min: 0, max: 45, repite: 'seis-00-45', navidad: true }] : []).concat([
+const otros = [
 // repite: los juegos con la misma marca usan la misma cantidad y rango de números, y se pueden "repetir" entre sí.
-{ id: 'quini6', nombre: 'Quini 6', cant: 6, min: 0, max: 45, repite: 'seis-00-45', oculto: q6navVigente },
+{ id: 'quini6', nombre: 'Quini 6', cant: 6, min: 0, max: 45, repite: 'seis-00-45' },
 { id: 'loto', nombre: 'Loto Plus', cant: 6, min: 0, max: 45, plus: true, repite: 'seis-00-45' },
 { id: 'telekino', nombre: 'Telekino', cant: 15, elige: 3, min: 1, max: 25 },
 { id: 'brinco', nombre: 'Brinco', cant: 6, min: 0, max: 39 },
 { id: 'loto5', nombre: 'Loto 5', cant: 5, min: 0, max: 36 },
 { id: 'quinielaplus', nombre: 'Quiniela Plus', cant: 8, min: 0, max: 99 }
-]).filter((o) => !o.oculto);
+];
 const otroId = st.otro || otros[0].id;
 const otro = otros.find((o) => o.id === otroId) || otros[0];
-const esQ6Nav = !!otro.navidad;
-const otroPrecio = esQ6Nav ? q6navPrecio : precioDe(otro.id);
+const otroPrecio = precioDe(otro.id);
 const sel = (st.sel || []).filter((n) => n >= otro.min && n <= otro.max);
 const limiteSel = otro.elige || otro.cant;
 const tkAzar = !!otro.elige && !!st.tkAzar && !sel.length;
@@ -374,19 +279,11 @@ this.setState({ sel: lista, plus: otro.plus ? (plusSel !== null ? plusSel : Math
 };
 const selOrden = sel.slice().sort((a, b) => a - b);
 const esQuiniela = modo === 'quiniela';
-const esGordo = modo === 'gordo';
 const validas = lineas.filter((l) => l.valida);
 const nombre = st.nombre || '';
 const mayor = !!st.mayor;
-let resumen, detalle, total, falta, boletaJuego, msg, numerosTxtOtro = '', detalleItem = '';
-if (esGordo) {
-boletaJuego = 'Gordo de Navidad';
-total = gTipo ? GORDO_PRECIOS[gTipo] * gCant : 0;
-resumen = gTipo ? [{ izq: gordoTipoTxt(gTipo, gCant), der: fmt(total) }] : [];
-detalle = gTipo ? (gordoNumTxt + '\nSorteo: miércoles 23/12 a las 21 hs') : '';
-detalleItem = gTipo ? (gordoTipoTxt(gTipo, gCant) + ' del mismo número\n' + gordoNumTxt + (gNum ? ' (si no está, que me ofrezcan otro)' : '') + '\nSorteo extraordinario: miércoles 23/12 a las 21 hs') : '';
-falta = gTipo ? '' : 'Elegí billete entero o fracción.';
-} else if (esQuiniela) {
+let resumen, detalle, total, falta, boletaJuego, msg, numerosTxtOtro = '';
+if (esQuiniela) {
 boletaJuego = 'Quiniela';
 // Cada número se juega una vez por cada par sorteo + quiniela que realmente sortea.
 const mult = jugadasOk.reduce((a, x) => a + x.qs.length, 0);
@@ -403,15 +300,8 @@ const otroCompleto = numerosOk && (!otro.plus || plusSel !== null);
 const numerosTxt = (tkAzar ? 'al azar' : (selOrden.map(dos).join(' - ') + (otro.elige ? ' (el resto, al azar)' : ''))) + (otro.plus && plusSel !== null ? ' · Número Plus: ' + plusSel : '');
 numerosTxtOtro = numerosTxt;
 total = otroCompleto ? otroPrecio : 0;
-if (esQ6Nav) {
-// El desglose de precios se ve siempre, así se entiende cuánto suma cada modalidad.
-resumen = [{ izq: 'Tradicional', der: fmt(Q6NAV_PRECIOS.tradicional) }].concat(q6Rev ? [{ izq: 'Revancha', der: fmt(Q6NAV_PRECIOS.revancha) }] : [], q6Sale ? [{ izq: 'Siempre Sale', der: fmt(Q6NAV_PRECIOS.siempreSale) }] : []);
-detalle = (sel.length ? 'Números: ' + numerosTxt + '\n' : '') + 'Sorteo extraordinario 3436: domingo 20/12 a las 21 hs';
-detalleItem = 'Números: ' + numerosTxt + '\n' + q6navModalidades + '\nSorteo extraordinario 3436: domingo 20/12 a las 21 hs';
-} else {
 resumen = (sel.length || tkAzar) ? [{ izq: otro.nombre, der: otroPrecio ? fmt(otroPrecio) : 'Consultá' }] : [];
 detalle = (sel.length || tkAzar) ? 'Números: ' + numerosTxt : '';
-}
 falta = otro.elige ? (numerosOk ? '' : 'Elegí hasta ' + otro.elige + ' números o tocá "Jugar al azar".') : (sel.length < otro.cant ? ('Te ' + (otro.cant - sel.length === 1 ? 'falta 1 número' : 'faltan ' + (otro.cant - sel.length) + ' números') + '.') : '');
 if (!falta && otro.plus && plusSel === null) { falta = 'Elegí el Número Plus (del 0 al 9).'; }
 }
@@ -426,16 +316,14 @@ const guardarCarrito = (c, extra) => {
 this.setState(Object.assign({ carrito: c }, extra || {}));
 try { localStorage.setItem('agenciajm-carrito', JSON.stringify(c)); } catch (e) {}
 };
-const ORDEN_JUEGO = ['quini6nav', 'gordo', 'quiniela', 'quini6', 'loto', 'telekino', 'brinco', 'loto5', 'quinielaplus'];
+const ORDEN_JUEGO = ['quiniela', 'quini6', 'loto', 'telekino', 'brinco', 'loto5', 'quinielaplus'];
 const agregarAlCarrito = () => {
 if (faltaItem) { return; }
 const id = Date.now() + '-' + Math.floor(Math.random() * 1e6);
-const item = esGordo
-? { id: id, juego: 'gordo', nombre: 'Gordo de Navidad', detalle: detalleItem, total: total, raw: { modo: 'gordo', gTipo: gTipo, gCant: gCant, gNum: gNum } }
-: (esQuiniela
+const item = esQuiniela
 ? { id: id, juego: 'quiniela', nombre: 'Quiniela', fecha: diaKey, lineas: validas.map((l) => ({ txt: l.txt, imp: l.impNum })), jugadas: jugadasOk.map((x) => ({ s: x.s, qs: x.qs.slice() })), total: total, raw: { modo: 'quiniela', lineas: lineasSt, quinielas: quinielasSel, sorteos: sorteosSel } }
-: { id: id, juego: otro.id, nombre: otro.nombre, numeros: numerosTxtOtro, detalle: detalleItem || undefined, total: total, raw: { modo: 'otros', otro: otro.id, sel: sel.slice(), tkAzar: tkAzar, plus: plusSel, q6Sale: esQ6Nav ? q6Sale : undefined, q6Rev: esQ6Nav ? q6Rev : undefined } });
-const limpio = esGordo ? { gNum: '', gCant: 1 } : (esQuiniela ? { lineas: [nuevaLinea()] } : { sel: [], tkAzar: false, plus: null });
+: { id: id, juego: otro.id, nombre: otro.nombre, numeros: numerosTxtOtro, total: total, raw: { modo: 'otros', otro: otro.id, sel: sel.slice(), tkAzar: tkAzar, plus: plusSel } };
+const limpio = esQuiniela ? { lineas: [nuevaLinea()] } : { sel: [], tkAzar: false, plus: null };
 guardarCarrito(carrito.concat([item]), Object.assign(limpio, { agregado: true, avisoRepetir: '' }));
 };
 const carritoItems = carrito.map((it, i) => ({ it: it, i: i })).sort((a, b) => (ORDEN_JUEGO.indexOf(a.it.juego) - ORDEN_JUEGO.indexOf(b.it.juego)) || (a.i - b.i)).map((x) => {
@@ -449,11 +337,12 @@ detalleIt = 'Para ' + diaTexto(fechaIt) + '\n' + (it.lineas || []).map((l) => '�
 const cerrado = js.find((j) => !abiertoEn(fechaIt, j.s));
 if (fechaIt < hoyKey) { error = 'Esta jugada era para el ' + fechaCorta(fechaIt) + ' y ya pasó. Quitala o editala.'; }
 else if (!haySorteos(fechaIt)) { error = 'El ' + fechaCorta(fechaIt) + ' no hay sorteos de Quiniela. Quitá esta jugada o editala.'; }
+else if (cerrado && !horarioDe(fechaIt)[cerrado.s]) { error = 'El ' + fechaCorta(fechaIt) + ' no se sortea la ' + cerrado.s + '. Quitá esta jugada o editala.'; }
 else if (cerrado) { error = 'El sorteo ' + cerrado.s + ' ya cerró. Quitá esta jugada o editala.'; }
 } else {
 detalleIt = typeof it.detalle === 'string' && it.detalle ? it.detalle : 'Números: ' + it.numeros;
-if (it.juego === 'quini6nav' && !q6navAbierto) { error = 'El Quini 6 de Navidad ya cerró. Quitá esta jugada.'; }
-if (it.juego === 'gordo' && !gordoAbierto) { error = 'El Gordo de Navidad ya cerró. Quitá esta jugada.'; }
+// Jugadas guardadas de un sorteo especial que ya no se ofrece.
+if (!otros.some((o) => o.id === it.juego)) { error = 'Este sorteo ya pasó. Quitá esta jugada.'; }
 }
 return {
 repetir: it.raw ? repetirEn(otros.find((o) => o.id === it.juego), it.raw.sel, true) : [],
@@ -502,10 +391,10 @@ const ext = this.extractos();
 const cab = (typeof this.cabezas === 'function' ? this.cabezas() : null) || {};
 const OTRAS_LOTERIAS = ['Ciudad', 'Santa Fe', 'Córdoba', 'Entre Ríos', 'Montevideo'];
 const anteriorKey = Object.keys(ext).filter((k) => k < hoyKey).sort().pop() || null;
-const SORTEOS = [{ nombre: 'Previa', largo: 'La Previa', hora: '10:15', min: 615 }, { nombre: 'Primera', largo: 'Primera', hora: '12:00', min: 720 }, { nombre: 'Matutina', largo: 'Matutina', hora: '15:00', min: 900 }, { nombre: 'Vespertina', largo: 'Vespertina', hora: '18:00', min: 1080 }, { nombre: 'Nocturna', largo: 'Nocturna', hora: '21:00', min: 1260 }];
 const resTab = st.resTab || (hoySortea || !anteriorKey ? 'hoy' : 'anterior');
 const verKey = resTab === 'anterior' && anteriorKey ? anteriorKey : hoyKey;
 const esHoy = verKey === hoyKey;
+const SORTEOS = sorteosNom.filter((n) => horarioDe(verKey)[n]).map((n) => ({ nombre: n === 'La Previa' ? 'Previa' : n, largo: n, hora: horaTxt(horarioDe(verKey)[n]), min: horarioDe(verKey)[n] }));
 const datosDia = ext[verKey] || {};
 const estado = (so) => {
 const d = datosDia[so.nombre];
@@ -543,47 +432,12 @@ borde: vivo ? '#9B1C1C' : (nums.length ? '#1F5135' : '#9AA59E')
 });
 const resSinSorteo = esHoy && !hoySortea;
 const resHayOtras = resCartas.some((c) => c.tieneOtras);
-const irAJugada = (cambios) => {
-this.setState(Object.assign({ agregado: false }, cambios));
-setTimeout(() => { const el = document.getElementById('jugada'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 30);
-};
+const claveFiestas = [hoyKey, proxKey].find((k) => esFiestas(k) && haySorteos(k));
+const avisoFiestas = claveFiestas ? ('El ' + fechaCorta(claveFiestas) + ' hay horario especial: ' + sorteosNom.filter((n) => HORARIO_FIESTAS[n]).map((n) => n + ' ' + horaTxt(HORARIO_FIESTAS[n])).join(' · ') + ' hs. No hay Matutina ni Vespertina.') : '';
 return {
-...GUIR_VALORES,
+fiesta: Date.now() < FIESTA_HASTA,
 avisoComprobante: AVISO_COMPROBANTE,
-navidadVigente: gordoVigente,
-navidadFaltan: faltanPara('2026-12-23'),
-gordoAbierto: gordoAbierto,
-gordoCerrado: !gordoAbierto,
-jugarGordo: (e) => { if (e && e.preventDefault) { e.preventDefault(); } irAJugada({ modo: 'gordo' }); },
-q6navVigente: q6navVigente,
-q6navFaltan: faltanPara('2026-12-20'),
-q6navAbierto: q6navAbierto,
-q6navCerrado: !q6navAbierto,
-jugarQ6nav: (e) => { if (e && e.preventDefault) { e.preventDefault(); } irAJugada(otro.id === 'quini6nav' && modo === 'otros' ? { modo: 'otros' } : { modo: 'otros', otro: 'quini6nav', sel: [], tkAzar: false, plus: null, avisoRepetir: '' }); },
-esQ6Nav: esQ6Nav,
-q6Sale: q6Sale,
-q6Rev: q6Rev,
-toggleQ6Sale: () => this.setState(q6Sale ? { q6Sale: false } : { q6Sale: true, q6Rev: true }),
-toggleQ6Rev: () => this.setState(q6Rev ? { q6Rev: false, q6Sale: false } : { q6Rev: true }),
-q6navPrecioTexto: fmt(q6navPrecio),
-q6navSinSale: !q6Sale,
-esGordo: esGordo,
-gordoTipos: gordoTipos,
-gordoHayTipo: !!gTipo,
-gordoCant: gCant,
-gordoCantTxt: gTipo === 'entero' ? (gCant === 1 ? 'billete entero' : 'billetes enteros') : (gCant === 1 ? 'fracción' : 'fracciones'),
-gordoMenos: () => this.setState({ gCant: Math.max(1, gCant - 1) }),
-gordoMas: () => this.setState({ gCant: Math.min(gTipo ? GORDO_MAX[gTipo] : 9, gCant + 1) }),
-gordoPuedeMenos: gCant > 1,
-gordoPuedeMas: gCant < (gTipo ? GORDO_MAX[gTipo] : 9),
-gordoMenosColor: gCant > 1 ? primaryColor : '#9AA59E',
-gordoMasColor: gCant < (gTipo ? GORDO_MAX[gTipo] : 9) ? primaryColor : '#9AA59E',
-gordoCantAyuda: gTipo === 'fraccion' ? 'Hasta 9 fracciones del mismo número. Si querés las 10, elegí el billete entero.' : 'Hasta 5 billetes. Si querés más, escribinos.',
-gordoNum: gNum,
-setGordoNum: (e) => this.setState({ gNum: e.target.value.replace(/\D/g, '').slice(0, 5) }),
 primary: this.props.primary ?? '#1F5135',
-cartelA: (this.props.cartel ?? 'B') === 'A',
-cartelB: (this.props.cartel ?? 'B') !== 'A',
 palpito: palpito,
 historiaAbierta: historiaAbierta,
 historiaAccion: historiaAbierta ? 'Cerrar' : 'Leer',
@@ -598,6 +452,9 @@ formasAccion: formasAbierta ? 'Cerrar' : 'Ver',
 formasRot: formasAbierta ? 'rotate(180deg)' : 'rotate(0deg)',
 toggleFormas: () => this.setState({ formas: !formasAbierta }),
 juegos: juegos,
+tablaSorteos: sorteosNom.map((n) => ({ nombre: n, hora: horaTxt(HORARIO[n]) })),
+hayAvisoFiestas: !!avisoFiestas,
+avisoFiestas: avisoFiestas,
 resDias: resDias,
 resFecha: fechaLarga(verKey),
 resHayVivo: esHoy && hoySortea && SORTEOS.some((so) => estado(so) === 'vivo'),
@@ -614,7 +471,7 @@ puedeAgregar: lineasSt.length < 8,
 agregarLinea: () => this.setState({ lineas: lineasSt.concat([nuevaLinea()]) }),
 sorteosChips: sorteosChips,
 diasChips: diasChips,
-sorteosAyuda: diaQ === 'prox' ? ('Tu jugada queda para ' + diaTexto(proxKey) + '. La podés mandar ahora o dejarla en el carrito y mandarla antes del cierre.') : 'Por la web, cada sorteo cierra media hora antes. Los que ya cerraron no se pueden elegir.',
+sorteosAyuda: (esFiestas(diaKey) ? avisoFiestas + ' ' : '') + (diaQ === 'prox' ? ('Tu jugada queda para ' + diaTexto(proxKey) + '. La podés mandar ahora o dejarla en el carrito y mandarla antes del cierre.') : 'Por la web, cada sorteo cierra media hora antes. Los que ya cerraron no se pueden elegir.'),
 quinielasChips: quinielasChips,
 otrosChips: otrosChips,
 otroConsigna: otro.elige ? ('Elegí hasta ' + otro.elige + ' números del ' + dos(otro.min) + ' al ' + dos(otro.max) + ' o jugá al azar') : ('Elegí ' + otro.cant + ' números del ' + dos(otro.min) + ' al ' + dos(otro.max)),
@@ -652,7 +509,7 @@ barraVisible: carritoItems.length > 0 && !st.carritoEnVista,
 boletaJuego: boletaJuego,
 resumen: resumen,
 resumenVacio: resumen.length === 0,
-resumenVacioTxt: esGordo ? 'Todavía no elegiste entero o fracción.' : 'Todavía no elegiste ningún número.',
+resumenVacioTxt: 'Todavía no elegiste ningún número.',
 detalle: detalle,
 totalTexto: fmt(total),
 nombre: nombre,

@@ -18,7 +18,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: resultados
+  group: carga-manual   # aparte del robot, que puede estar horas vigilando
   cancel-in-progress: false
 jobs:
   cargar:
@@ -38,6 +38,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/extractos.json app.js
           git commit -m "Carga manual: $SORTEO" || exit 0
-          git push
+          git push || { git fetch origin main; git rebase -X theirs origin/main && python3 scripts/construir.py && { git diff --quiet || git commit -qam "Rearmar la página"; git push; }; }
         env:
           SORTEO: ${{ inputs.sorteo }}
