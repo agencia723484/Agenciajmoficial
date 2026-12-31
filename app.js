@@ -286,7 +286,11 @@ toggle: () => this.setState({ sorteos: sorteosSel.indexOf(n) !== -1 ? sorteosSel
 }));
 // Quinielas que no sortean en todos los turnos.
 const SOLO_EN = { 'Montevideo': ['Matutina', 'Nocturna'] };
-const juegaEn = (q, s) => !SOLO_EN[q] || SOLO_EN[q].indexOf(s) !== -1;
+// Días en que una quiniela no se toma: Montevideo, los sábados y las fechas sueltas del programa mensual de la Lotería.
+const MONTEVIDEO_NO = ['2027-01-06'];
+const libraEl = (k, q) => q === 'Montevideo' && (diaSemana(k) === 6 || MONTEVIDEO_NO.indexOf(k) !== -1);
+const juegaEnDia = (k, q, s) => !libraEl(k, q) && (!SOLO_EN[q] || SOLO_EN[q].indexOf(s) !== -1);
+const juegaEn = (q, s) => juegaEnDia(diaKey, q, s);
 const baseSorteos = sorteosSel.length ? sorteosSel : sorteosAbiertos;
 const quinielaDisponible = (q) => !baseSorteos.length || baseSorteos.some((s) => juegaEn(q, s));
 const quinielasNom = ['Provincia', 'Ciudad', 'Córdoba', 'Santa Fe', 'Entre Ríos', 'Montevideo'];
@@ -434,6 +438,7 @@ const cerrado = js.find((j) => !abiertoEn(fechaIt, j.s));
 if (fechaIt < hoyKey) { error = 'Esta jugada era para el ' + fechaCorta(fechaIt) + ' y ya pasó. Quitala o editala.'; }
 else if (!haySorteos(fechaIt)) { error = 'El ' + fechaCorta(fechaIt) + ' no hay sorteos de Quiniela. Quitá esta jugada o editala.'; }
 else if (cerrado) { error = 'El sorteo ' + cerrado.s + ' ya cerró. Quitá esta jugada o editala.'; }
+else if (js.some((j) => (j.qs || []).some((q) => libraEl(fechaIt, q)))) { error = 'Montevideo no se juega el ' + fechaCorta(fechaIt) + '. Quitá esta jugada o editala.'; }
 } else {
 detalleIt = typeof it.detalle === 'string' && it.detalle ? it.detalle : 'Números: ' + it.numeros;
 // Un juego que ya no se ofrece (por ejemplo, un extraordinario que ya se sorteó) no se puede mandar.
